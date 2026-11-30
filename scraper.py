@@ -9,7 +9,25 @@ import requests
 
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
-# Thêm 'when:7d' để CHỈ lấy tin tức/văn bản trong 7 ngày gần nhất
+
+def get_working_model():
+    """Tự động tìm model Gemini Flash mới nhất đang khả dụng trên tài khoản"""
+    try:
+        for m in client.models.list():
+            name = m.name.replace("models/", "")
+            if (
+                "flash" in name
+                and "embedding" not in name
+                and "vision" not in name
+            ):
+                return name
+    except Exception:
+        pass
+    return "gemini-2.5-flash"
+
+
+ACTIVE_MODEL = get_working_model()
+
 SOURCES = [
     {
         "category": "Bộ Y tế",
@@ -53,36 +71,29 @@ def load_existing_articles():
 
 
 def extract_article_content(url):
-    """Truy cập vào link bài viết để lấy nội dung chi tiết cho AI đọc"""
     try:
         headers = {
             "User-Agent": (
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
             )
         }
-        # Cho phép redirect từ link Google News sang trang gốc
         resp = requests.get(
             url, headers=headers, timeout=12, allow_redirects=True
         )
         soup = BeautifulSoup(resp.text, "html.parser")
-
-        # Xóa các thẻ rác (menu, script, style)
         for tag in soup(["script", "style", "nav", "header", "footer"]):
             tag.decompose()
-
         paragraphs = [
             p.get_text(strip=True)
             for p in soup.find_all("p")
             if len(p.get_text(strip=True)) > 40
         ]
-        full_text = "\n".join(paragraphs)
-        return full_text[:3500]  # Lấy 3500 ký tự đầu tiên chứa nội dung chính
+        return "\n".join(paragraphs)[:3500]
     except Exception:
         return ""
 
 
 def summarize_with_ai(title, content, source_name):
-    """Phân tích chuyên sâu dưới góc độ chuyên viên pháp chế ATTP"""
     context_text = (
         f"Nội dung trích xuất từ bài viết:\n{content}"
         if content
@@ -104,19 +115,20 @@ def summarize_with_ai(title, content, source_name):
     """
     try:
         response = client.models.generate_content(
-            model="gemini-2.5-flash", contents=prompt
+            model=ACTIVE_MODEL, contents=prompt
         )
         return response.text.strip()
     except Exception as e:
-        return (
-            f"⚠️ Lỗi gọi AI ({str(e)[:80]}). Bấm 'Đọc văn bản gốc' bên dưới để"
-            " xem chi tiết."
-        )
+        return f"⚠️ Lỗi gọi AI ({ACTIVE_MODEL}): {str(e)[:100]}"
 
 
 def fetch_news():
     old_articles = load_existing_articles()
-    seen_titles = {a["title"] for a in old_articles}
+    # Chỉ giữ lại các bài cũ hợp lệ (không dính lỗi AI)
+    valid_old = [
+        a for a in old_articles if not a.get("summary", "").startswith("⚠️")
+    ]
+    seen_titles = {a["title"] for a in valid_old}
     today_str = datetime.now().strftime("%d/%m/%Y")
     new_articles = []
 
@@ -129,16 +141,20 @@ def fetch_news():
             root = ET.fromstring(resp.content)
 
             for item in root.findall(".//item")[:5]:
-                title = item.find("title").text
-                link = item.find("link").text
-                pub_date = item.find("pubDate").text
+                title = item.find("title").text or ""
+                link = item.find("link").text or ""
+                pub_date = item.find("pubDate").text or ""
 
                 clean_title = title.rsplit(" - ", 1)[0].strip()
-                if clean_title in seen_titles:
+                # Bỏ qua tiêu đề rác quá ngắn hoặc Untitled
+                if (
+                    len(clean_title) < 15
+                    or clean_title.lower() == "untitled"
+                    or clean_title in seen_titles
+                ):
                     continue
                 seen_titles.add(clean_title)
 
-                # Cào nội dung ruột bài báo trước khi tóm tắt
                 article_body = extract_article_content(link)
                 summary = summarize_with_ai(
                     clean_title, article_body, src["category"]
@@ -155,7 +171,7 @@ def fetch_news():
         except Exception as e:
             print(f"Lỗi nguồn {src['category']}: {e}")
 
-    combined = (new_articles + old_articles)[:300]
+    combined = (new_articles + valid_old)[:300]
     return combined, len(new_articles)
 
 
@@ -163,6 +179,7 @@ if __name__ == "__main__":
     articles, new_count = fetch_news()
     output = {
         "updated_at": datetime.now().strftime("%H:%M ngày %d/%m/%Y"),
+        "model_used": ACTIVE_MODEL,
         "new_today": new_count,
         "articles": articles,
     }
