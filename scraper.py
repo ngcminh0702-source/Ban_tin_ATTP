@@ -9,33 +9,8 @@ import requests
 
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
-
-def get_working_model():
-    """Lọc bỏ các model cũ (1.5, 2.0, 2.5) và tự động chọn model Gemini mới nhất"""
-    valid_models = []
-    try:
-        for m in client.models.list():
-            name = m.name.replace("models/", "")
-            # Chỉ lấy dòng gemini-flash mới, loại bỏ triệt để các bản cũ đã khai tử
-            if (
-                "gemini" in name
-                and "flash" in name
-                and not any(
-                    old in name
-                    for old in ["1.0", "1.5", "2.0", "2.5", "embedding", "vision"]
-                )
-            ):
-                valid_models.append(name)
-        if valid_models:
-            # Sắp xếp để ưu tiên bản mới nhất (vd: gemini-3.x-flash hoặc gemini-flash-latest)
-            valid_models.sort(reverse=True)
-            return valid_models[0]
-    except Exception:
-        pass
-    return "gemini-flash-latest"
-
-
-ACTIVE_MODEL = get_working_model()
+# Sử dụng trực tiếp gemini-3.8-flash
+ACTIVE_MODEL = "gemini-3.8-flash"
 
 SOURCES = [
     {
