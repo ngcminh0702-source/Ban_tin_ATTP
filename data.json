@@ -1,10 +1,74 @@
 {
-  "updated_at": "08:51 ngày 30/11/2026",
+  "updated_at": "08:58 ngày 30/11/2026",
   "models_used": [
-    "gemini-4-hydrogen"
+    "gemini-3.5-flash-lite"
   ],
-  "new_today": 3,
+  "new_today": 8,
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "THÔNG TIN Độc lập - Tự do - Hạnh phúc Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc",
+      "summary": "Bộ Y tế vừa phát đi cảnh báo nóng về thủ tục pháp lý khiến cộng đồng doanh nghiệp sản xuất và kinh doanh thực phẩm phải đặc biệt chú trọng khâu chuẩn bị hồ sơ.\n\n+ **Điểm cốt lõi:** Quy định siết chặt việc chuẩn hóa hồ sơ công bố tiêu chuẩn áp dụng đối với các sản phẩm đặc thù giáp ranh thiết bị y tế.\n+ **Góc nhìn thực chiến:** Doanh nghiệp thực phẩm cần rà soát ngay tiêu chuẩn cơ sở (TCCS) và kết quả kiểm nghiệm để tránh bị trả hồ sơ hoặc xử phạt do nhầm lẫn phân loại sản phẩm.",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbXZMSV83UzRtV2Y0VldEa2NLWHhBa3FteURlajFGTVNoSFc0dVNVaWRtRW9GSUtnMGxWaXVFNGxaSjRvQUI1QkdyUkFFQXNPSnJVUmpWMzlVX0lTdGNoMEN5c3NkLS1hQUFSUnlmLW5sNW1KS1pmdWZTdnNfLTdsbHNmWDNhVjljUkF6dW5PT2NOSVBWaG5uOWdRVHZpR3ZyZ2VjU1J5R2tweXIzMkhHNg?oc=5",
+      "pub_date": "Tue, 24 Nov 2026",
+      "fetched_date": "30/11/2026"
+    },
+    {
+      "category": "Bộ Công Thương",
+      "title": "Bộ Công Thương lấy ý kiến dự thảo Thông tư quy định Danh mục chi tiết hàng dự trữ quốc gia",
+      "summary": "Siết chặt quản lý chuỗi cung ứng, Bộ Công Thương vừa chính thức lấy ý kiến về dự thảo Thông tư quy định Danh mục chi tiết hàng dự trữ quốc gia, đòi hỏi doanh nghiệp thực phẩm phải chủ động rà soát lại tiêu chuẩn kỹ thuật.\n\n- **Điểm cốt lõi:** Xây dựng danh mục hàng dự trữ quốc gia thuộc quản lý nhà nước của Bộ Công Thương, làm căn cứ pháp lý để hoạch định nguồn lực và quản lý chất lượng hàng chiến lược.\n- **Góc nhìn thực chiến:** Dù chưa áp dụng ngay với hàng thương mại đại trà, các cơ sở sản xuất cần bám sát tiêu chuẩn kỹ thuật này để chuẩn hóa chỉ tiêu kiểm nghiệm và hoàn thiện hồ sơ TCCS, đón đầu các yêu cầu đấu thầu hoặc cung ứng công.",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPUjFITXl6Y3hrVE9oWTBYWmYxcFkxa1lXSFBIXzJRRVlTcGR5bV93dVZiTjFSTWxvcmxzQm1xWWR0Q0FaNUNzVnU5SjBuWDlnNjZFcUhENDVpTDBPQWczY2U5NXFaSjk0R09qWmVpX0Y1NVRhWmhtRzIxdmdJVnh1S2hXYW9HVXZ0azBaWWdJSVViMGo1T3BkOTZuV0FCSWVjTW12d3h4bmNPWUNETEhwTjBLS2llVEhMRXE4TVdUcGNRbEtUMkpZby1IaUVuaURsUTNZT2xWdVJsLUlEV2hsTEFjdw?oc=5",
+      "pub_date": "Thu, 26 Nov 2026",
+      "fetched_date": "30/11/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Bản tin dự báo nguồn nước dưới đất lưu vực thành phố Huế tháng 11 năm 2026",
+      "summary": "Dự báo nguồn nước dưới đất thay đổi tại Huế tháng 11/2026 đặt ra thách thức lớn về kiểm soát chất lượng nước cho các cơ sở sản xuất và chế biến thực phẩm.\n\n- **Điểm cốt lõi:** Bản tin dự báo nguồn nước dưới đất lưu vực thành phố Huế tháng 11/2026 cảnh báo sự biến động trữ lượng và chất lượng nguồn nước ngầm.\n- **Góc nhìn thực chiến:** Doanh nghiệp thực phẩm bắt buộc phải cập nhật chỉ tiêu kiểm nghiệm nước đầu vào, siết chặt thẩm định Tiêu chuẩn cơ sở (TCCS) và hồ sơ tự công bố sản phẩm để phòng ngừa rủi ro ô nhiễm.",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcFY4eC1YV1VNZ3RtclF0cGR2Q0pJN0RSUkMyR2VvSWJoejlQZl9iLU43Mng1cmN4bWZZclNxaDB4WjlhX3RmSW1JdnMzSXJ1blVDNnNkc3UtRXBORVpSc2tRVlVsSFR4VFFiVmhDbGFELUdlbUtJTngybDk1UmYzZ3VTc1pQc0paYXlyR0VENmhqbHVVQzlQU29uZHdqSkt5d3V2NjlSWlJ6R2dLZ05SNnZrWHJBLTBsSm1GYS10T1QyQQ?oc=5",
+      "pub_date": "Wed, 25 Nov 2026",
+      "fetched_date": "30/11/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Bản tin Dự báo nguồn nước dưới đất lưu vực tỉnh Thanh Hóa tháng 11 năm 2026",
+      "summary": "Thanh Hóa siết chặt quản lý nguồn nước ngầm tháng 11/2026, đòi hỏi doanh nghiệp thực phẩm phải đặc biệt cẩn trọng với các chỉ số chất lượng nước trong hồ sơ pháp lý sắp tới.\n\n- **Điểm cốt lõi:** Bản tin dự báo tài nguyên nước dưới đất tỉnh Thanh Hóa tháng 11/2026 đặt ra các tiêu chuẩn kiểm soát nghiêm ngặt hơn về trữ lượng và hàm lượng địa hóa.\n- **Góc nhìn thực chiến:** Doanh nghiệp sản xuất, chế biến thực phẩm tại khu vực này cần rà soát ngay nguồn nước ngầm dùng cho sản xuất để cập nhật kết quả kiểm nghiệm đạt chuẩn, tránh rủi ro khi thanh tra hoặc làm tự công bố sản phẩm.",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVW9oVU9BSF9TY3dkalNrREs3MGdQQUZUeVlocmZ3Y25MVlVEWEhzcmdMZWpNT0lBQkZYVmNzSkZLN3BwSnk1TjgweVBVLUxPTTloWnJlelJKOXA3ODh4TnFvSnkzNkxkT1lpV0Q3OEw1OUxyY2VmbFZfV3lrTDkyZGxyQjBfeEE3QUNiYTNNX0lpUnBWcjg2c2RLakFlSmN4TkkzR1VWN2prcUdwU1E?oc=5",
+      "pub_date": "Wed, 25 Nov 2026",
+      "fetched_date": "30/11/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Mức đóng quỹ phòng chống thiên tai của doanh nghiệp là bao nhiêu? Cách nộp quỹ phòng chống thiên tai cho doanh nghiệp?",
+      "summary": "Doanh nghiệp ngành thực phẩm cần đặc biệt lưu tâm nghĩa vụ tài chính định kỳ bên cạnh các thủ tục pháp lý cốt lõi.\n\n+ **Điểm cốt lõi:** Cập nhật quy định mới nhất về mức đóng và phương thức nộp Quỹ phòng chống thiên tai đối với doanh nghiệp.\n+ **Góc nhìn thực chiến:** Khoản đóng góp này ảnh hưởng trực tiếp đến chi phí vận hành, đòi hỏi bộ phận pháp chế chủ động hạch toán chuẩn xác khi lập hồ sơ tự công bố và tiêu chuẩn cơ sở (TCCS).",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNRVZ6OTBrOW5IdklNVTF4T3UyazJUVzdqMWZTWnNOZTNobEFCNmtpaFcwUXBDZUtrQmtYNnJ4ZE1yRnJCZFIwUlpMNEJiS0pfYmUyTnVreXkxTUU4Mjkzbi1CZnJsdGdmRlNHOFotZzRCSTFUT0NpUDBoX0ljM3RwY1RTZ3FVMmNOZkxyN1o4NW1LX2c2azVZYW9heHJoRS0yd1hLYURVRDBMdWFHSW5fRjBjcklidy0yN0ZFZVB1UElwLUhTR1Fpdy1XLWd5d0FPbTNSUlQtbjNHTllCeW9yUVpTeU92Zw?oc=5",
+      "pub_date": "Mon, 30 Nov 2026",
+      "fetched_date": "30/11/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "QCVN 33:2026/BCT Quy chuẩn kỹ thuật quốc gia đối với bún, phở tươi từ 15/5/2027 chi tiết thế nào?",
+      "summary": "Thị trường bún, phở tươi chuẩn bị đón nhận bước ngoặt pháp lý lớn khiến giới làm hồ sơ an toàn thực phẩm phải đặc biệt chú tâm ngay từ bây giờ.\n\n+ **Điểm cốt lõi:** Bộ Công Thương chính thức ban hành QCVN 33:2026/BCT, thiết lập chuẩn kỹ thuật quốc gia bắt buộc áp dụng đối với bún và phở tươi từ ngày 15/05/2027.\n+ **Góc nhìn thực chiến:** Doanh nghiệp cần rà soát gấp tiêu chuẩn cơ sở (TCCS), chuẩn bị sẵn sàng phương án kiểm nghiệm và tối ưu hóa quy trình để kịp thích ứng với hàng rào kỹ thuật mới.",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQLTNzRnhZempPRjVONEQwWTRUdXlYdGt1MnlSblVSaGdEU2RYcFpDdEZxRDNfVWstd0cxNUxya0pMTlB6U3dOcmZlODZKRi1DTTY0bnRiZW1KaEkxT2VidTBDN0xTUjhNNWZPT2hsamloc1hYV0s3Y29EQnJZVnZaUlpVVVIwRkpCWWwydlc1TmlQWk9fQndoU25zQWU3eVE5Z01yR0pkY0otSmFlT25SRkZLUmVVUXkxRm03TFZ2cFBGdjZFbV9XSmRvMnFXWnBwVnBjX2Y1RjJ1WGc?oc=5",
+      "pub_date": "Mon, 30 Nov 2026",
+      "fetched_date": "30/11/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Công văn 24648/CHQ-GSQL về kiểm tra an toàn thực phẩm khi nhập khẩu thực phẩm bảo vệ sức khỏe?",
+      "summary": "Cạm bẫy thủ tục nhập khẩu thực phẩm bảo vệ sức khỏe đang khiến nhiều doanh nghiệp đau đầu, đòi hỏi sự thận trọng tối đa khi chuẩn bị hồ sơ pháp chế.\n\n- **Điểm cốt lõi:** Công văn 24648/CHQ-GSQL siết chặt quy định kiểm tra nhà nước về an toàn thực phẩm đối với các mặt hàng thực phẩm bảo vệ sức khỏe nhập khẩu.\n- **Góc nhìn thực chiến:** Doanh nghiệp phải chuẩn bị kỹ lưỡng kết quả kiểm nghiệm và hồ sơ tự công bố sản phẩm, tránh tình trạng hàng bị giữ lại tại cửa khẩu do lệch chuẩn pháp lý.",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMjVmZ2RLdFlrZXl1QUFIc2k0SlVvNnptZ2s4TVNWWFRfWDdkbHg2cnVJaGVFQ1JSeVhzM1RvSDdZWjY3a2wzRlRPc1NzS2VCeURIRTF6RVJuNy1IOTk1SGFwRExrT2FUNmp3cnh5aVowb3hlODBhLWdDYWhoLVlEUUxmUmk2Wk9YSVZXcmdqZHQ5QjZ1MHRRS214Y0ZjQmVBaE5zOExjMXlzcm1IcWd4MXhreDJROUZEZ3ZuS1dvQWt3NF83ZENNbWk5elZFQzZKOUZ0bkwyNUhMVmQtbF90M08zYkRKZw?oc=5",
+      "pub_date": "Sat, 28 Nov 2026",
+      "fetched_date": "30/11/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "QCVN-28-2026-BCT-SD1-2026-Cac-san-pham-sua-dang-long",
+      "summary": "Làn sóng siết chặt tiêu chuẩn kỹ thuật đối với nhóm ngành sữa đang đến gần, buộc dân làm hồ sơ ATTP phải đặc biệt lưu tâm để tránh sai sót.\n\n- **Điểm cốt lõi:** Dự thảo Sửa đổi 1:2026 QCVN 28:2026/BCT chính thức cập nhật các chỉ tiêu kỹ thuật mới nhất áp dụng cho các sản phẩm sữa dạng lỏng.\n- **Góc nhìn thực chiến:** Doanh nghiệp bắt buộc phải rà soát lại toàn bộ chỉ tiêu kiểm nghiệm, cập nhật tiêu chuẩn cơ sở (TCCS) và tinh chỉnh hồ sơ tự công bố sản phẩm ngay từ bây giờ để đảm bảo tính hợp pháp khi luật có hiệu lực.",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRG5kN0p2eE9ZUTJ4bzhNMWNRUkdTXzc2NTBmQkZZMnpqNUZuNm9QSzdlMXg1VThyeUxabGFOZGFQbG1qbTlPdDExb3ZSREh6cHFHdlNsY09VUklHN05jdnEyNFVsdS00U0JZYVRjaEFZaHlWWEdXV0pWa2JXbnpBMnJiUk5qU0UzblVFZ0p5YVZWSkhGbzdpQ0x1d282LXpQcEFVM0REYU9Od2I3SFl5emV3a3hkZnBHV3JUZ21qMA?oc=5",
+      "pub_date": "Thu, 26 Nov 2026",
+      "fetched_date": "30/11/2026"
+    },
     {
       "category": "Bộ NN & Môi trường",
       "title": "Quy định mới về quan trắc và cảnh báo phóng xạ môi trường: Tăng cường giám sát, chủ động ứng phó rủi ro",
@@ -38,99 +102,11 @@
       "fetched_date": "30/11/2026"
     },
     {
-      "category": "Bộ Y tế",
-      "title": "Dự thảo Luật An toàn thực phẩm (sửa đổi) - Bản tiếp thu, chỉnh lý sau Kỳ họp thứ 2, Quốc hội khóa XVI - Cục An toàn thực phẩm",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNVlBtX2dDMG1RU2pvYnNOR1hFMzlVRS00Y0RwTkNJRi1QUWZYa2VFZ3Vtazh0cEVjaUFKS1lhNy04ckNTXzNhTEpWTURMdHd6VHhlbzR4d3JWSlJzalE5a1l3WTN0ajRsX0VSVzZHS3ExQjdiemhIR0F4QnR1Xzl6eVlfdDhrOVBIa1pINkNfVFhIYzlWeTFKMVZmT21wTTVtT2pmUjQ4RHVHM0dld3JLUURoYTk4REd1UzVzYzJhS2tSck9YUGc?oc=5",
-      "pub_date": "Fri, 27 Nov 2026",
-      "fetched_date": "30/11/2026"
-    },
-    {
-      "category": "Bộ Y tế",
-      "title": "THÔNG TIN Độc lập - Tự do - Hạnh phúc Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQQ0RoNmluZFoxQzg0OFV2SFl0M2llSkdEVHU2dmRVZ2RrV2o3NkZsYUh3SlpEaFRGTVNoSDRHcFhsVnVTQnAxWE5fd2I2SmlQb2RHVUF2SVF4d0JCR0RnUEJHeWpTVTRITnZBcldVLW9yN2JUSy04V0EyalFfQktCMDFXTXhaRG15VWhSbW5jS1l0am0zUDQtcGQtVExaamM1QjNxZ1VCZHM1V0JFU1k4LQ?oc=5",
-      "pub_date": "Thu, 26 Nov 2026",
-      "fetched_date": "30/11/2026"
-    },
-    {
       "category": "Bộ Công Thương",
       "title": "Nghị định số 384/2026/NĐ-CP: Doanh nghiệp cần hiểu đúng về xuất xứ hàng Việt",
       "summary": "- **Văn bản / Sự kiện:** Nghị định 384/2026/NĐ‑CP quy định chuẩn xác về “xuất xứ hàng Việt” cho doanh nghiệp thực phẩm.  \n- **Nội dung cốt lõi:** Định nghĩa “hàng Việt” dựa trên tỷ lệ nguyên liệu nội địa ≥ 70 %; yêu cầu ghi nhãn rõ ràng, kiểm tra nguồn gốc; xử phạt 10‑50 % doanh thu khi vi phạm.  \n- **Tác động hồ sơ:** Hồ sơ TCCS, tự công bố và kiểm nghiệm phải bổ sung chứng nhận tỷ lệ nguyên liệu, cập nhật nhãn và chuẩn bị sẵn sàng cho kiểm tra nguồn gốc.",
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOWU9saktaaUE0ZmNYTmtORVp4bDgwVFR1QlljMjU1LWUtTGIzbEZHSlNkT1F1b095OEtVM000TkRQTG1CSjRmNFBBcmtadjI0UzQ0T2d0YjRVRDktcTVBVGVNNDdmNWl1Q1g5N3RNNGFSRnh5d0dXVlRQNENFWUE1LTBVVTBURWdPQUo2bzU2SGhRYllEVzl0eks0RDZ6UmlseWMxWkNRdHhSZDd4OHU3RWVNLU1SY0ZUVkJGR1BVQzJCVmgxVHdPNlBn?oc=5",
       "pub_date": "Mon, 30 Nov 2026",
-      "fetched_date": "30/11/2026"
-    },
-    {
-      "category": "Bộ Công Thương",
-      "title": "Bộ Công Thương lấy ý kiến dự thảo Thông tư quy định Danh mục chi tiết hàng dự trữ quốc gia",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPUjFITXl6Y3hrVE9oWTBYWmYxcFkxa1lXSFBIXzJRRVlTcGR5bV93dVZiTjFSTWxvcmxzQm1xWWR0Q0FaNUNzVnU5SjBuWDlnNjZFcUhENDVpTDBPQWczY2U5NXFaSjk0R09qWmVpX0Y1NVRhWmhtRzIxdmdJVnh1S2hXYW9HVXZ0azBaWWdJSVViMGo1T3BkOTZuV0FCSWVjTW12d3h4bmNPWUNETEhwTjBLS2llVEhMRXE4TVdUcGNRbEtUMkpZby1IaUVuaURsUTNZT2xWdVJsLUlEV2hsTEFjdw?oc=5",
-      "pub_date": "Thu, 26 Nov 2026",
-      "fetched_date": "30/11/2026"
-    },
-    {
-      "category": "Bộ NN & Môi trường",
-      "title": "Bản tin dự báo nguồn nước dưới đất lưu vực thành phố Huế tháng 11 năm 2026",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcFY4eC1YV1VNZ3RtclF0cGR2Q0pJN0RSUkMyR2VvSWJoejlQZl9iLU43Mng1cmN4bWZZclNxaDB4WjlhX3RmSW1JdnMzSXJ1blVDNnNkc3UtRXBORVpSc2tRVlVsSFR4VFFiVmhDbGFELUdlbUtJTngybDk1UmYzZ3VTc1pQc0paYXlyR0VENmhqbHVVQzlQU29uZHdqSkt5d3V2NjlSWlJ6R2dLZ05SNnZrWHJBLTBsSm1GYS10T1QyQQ?oc=5",
-      "pub_date": "Wed, 25 Nov 2026",
-      "fetched_date": "30/11/2026"
-    },
-    {
-      "category": "Bộ NN & Môi trường",
-      "title": "Bản tin Dự báo nguồn nước dưới đất lưu vực tỉnh Thanh Hóa tháng 11 năm 2026",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVW9oVU9BSF9TY3dkalNrREs3MGdQQUZUeVlocmZ3Y25MVlVEWEhzcmdMZWpNT0lBQkZYVmNzSkZLN3BwSnk1TjgweVBVLUxPTTloWnJlelJKOXA3ODh4TnFvSnkzNkxkT1lpV0Q3OEw1OUxyY2VmbFZfV3lrTDkyZGxyQjBfeEE3QUNiYTNNX0lpUnBWcjg2c2RLakFlSmN4TkkzR1VWN2prcUdwU1E?oc=5",
-      "pub_date": "Wed, 25 Nov 2026",
-      "fetched_date": "30/11/2026"
-    },
-    {
-      "category": "Bộ NN & Môi trường",
-      "title": "Bản tin dự báo nguồn nước dưới đất lưu vực tỉnh Ninh Bình tháng 11 năm 2026",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOURjbE1SN05VMEFfdVBtSktXWnJSNVJGOVhiX0Y3YWd6QVoxN3JlSDJqcGw0eUw4aFdoNXpEazdFSTBlcEdGUkhnSDRveHhfUS1UUXA1N21rUmVERXhfSXdYSnBtNEhmWkp5QkduVnVYb0lwbmxOeWxWcXJtWjhyZTRCd0NtVG1yZHNiTDM2UVFmSTFjOXJYLU5sZ01UVWQ3Z1FSTzBuOXJLM1htclBlU3Izd0FiU25KNmEwX0YtNnJzZjQ?oc=5",
-      "pub_date": "Wed, 25 Nov 2026",
-      "fetched_date": "30/11/2026"
-    },
-    {
-      "category": "Bộ NN & Môi trường",
-      "title": "Bản tin dự báo nguồn nước dưới đất lưu vực sông Hương tháng 11 năm 2026",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQNVZDVDlpNFhPUldZUnpESGU4UE56MDdubWN4TlNLVTUzRmNPbFQtNFNEU1FZSjVRTWlLU0NYY1NXWWloM0YyU1otMU90ell6UGhFMkl2NHAwSWNfc2JXQ0RGZHhINnk5OHoyeVA5OGVSeFF1ejFnOE1ObUc5S01tcVhYS2RGOC1pNmh6SmV3cTVQTmNuRE55eFNlRXNlYVU1N2p0dlk0RkRtcXFCYUxKLUhUajlxR3RCZXVEMnFB?oc=5",
-      "pub_date": "Wed, 25 Nov 2026",
-      "fetched_date": "30/11/2026"
-    },
-    {
-      "category": "Văn bản Pháp luật",
-      "title": "QCVN 33:2026/BCT Quy chuẩn kỹ thuật quốc gia đối với bún, phở tươi từ 15/5/2027 chi tiết thế nào?",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQLTNzRnhZempPRjVONEQwWTRUdXlYdGt1MnlSblVSaGdEU2RYcFpDdEZxRDNfVWstd0cxNUxya0pMTlB6U3dOcmZlODZKRi1DTTY0bnRiZW1KaEkxT2VidTBDN0xTUjhNNWZPT2hsamloc1hYV0s3Y29EQnJZVnZaUlpVVVIwRkpCWWwydlc1TmlQWk9fQndoU25zQWU3eVE5Z01yR0pkY0otSmFlT25SRkZLUmVVUXkxRm03TFZ2cFBGdjZFbV9XSmRvMnFXWnBwVnBjX2Y1RjJ1WGc?oc=5",
-      "pub_date": "Mon, 30 Nov 2026",
-      "fetched_date": "30/11/2026"
-    },
-    {
-      "category": "Văn bản Pháp luật",
-      "title": "Công văn 24648/CHQ-GSQL về kiểm tra an toàn thực phẩm khi nhập khẩu thực phẩm bảo vệ sức khỏe?",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMjVmZ2RLdFlrZXl1QUFIc2k0SlVvNnptZ2s4TVNWWFRfWDdkbHg2cnVJaGVFQ1JSeVhzM1RvSDdZWjY3a2wzRlRPc1NzS2VCeURIRTF6RVJuNy1IOTk1SGFwRExrT2FUNmp3cnh5aVowb3hlODBhLWdDYWhoLVlEUUxmUmk2Wk9YSVZXcmdqZHQ5QjZ1MHRRS214Y0ZjQmVBaE5zOExjMXlzcm1IcWd4MXhreDJROUZEZ3ZuS1dvQWt3NF83ZENNbWk5elZFQzZKOUZ0bkwyNUhMVmQtbF90M08zYkRKZw?oc=5",
-      "pub_date": "Sat, 28 Nov 2026",
-      "fetched_date": "30/11/2026"
-    },
-    {
-      "category": "Văn bản Pháp luật",
-      "title": "QCVN-28-2026-BCT-SD1-2026-Cac-san-pham-sua-dang-long",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRG5kN0p2eE9ZUTJ4bzhNMWNRUkdTXzc2NTBmQkZZMnpqNUZuNm9QSzdlMXg1VThyeUxabGFOZGFQbG1qbTlPdDExb3ZSREh6cHFHdlNsY09VUklHN05jdnEyNFVsdS00U0JZYVRjaEFZaHlWWEdXV0pWa2JXbnpBMnJiUk5qU0UzblVFZ0p5YVZWSkhGbzdpQ0x1d282LXpQcEFVM0REYU9Od2I3SFl5emV3a3hkZnBHV3JUZ21qMA?oc=5",
-      "pub_date": "Thu, 26 Nov 2026",
-      "fetched_date": "30/11/2026"
-    },
-    {
-      "category": "Văn bản Pháp luật",
-      "title": "Quy chuẩn kỹ thuật quốc gia QCVN 29:2026/BCT/SĐ1:2026 về Dầu thực vật tinh chế",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUUpPRkNEanJlQXR3MzFUWjBjVnIxNEM0N0FvTjdaQ1FfcmxnMDUza1FaeVViaEFjWGl6UVZfQkZGOHAzeFQzeTcwV0J3akNiSkFYakRqN0JYajRDelZwdUt4dGpiTGV6b0JrS2pFWFZpZ0N3T2ZmeENQT2dLZEh6UVJTOENGT2lSeGV3M2JzNXg3MEx5dlF1SUFWUDJOVlh6blpvRHhKenBGWlZnQUNkYw?oc=5",
-      "pub_date": "Thu, 26 Nov 2026",
       "fetched_date": "30/11/2026"
     }
   ]
