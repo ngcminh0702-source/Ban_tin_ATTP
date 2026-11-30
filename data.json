@@ -1,8 +1,47 @@
 {
-  "updated_at": "08:39 ngày 30/11/2026",
-  "model_used": "openai/gpt-oss-120b",
-  "new_today": 13,
+  "updated_at": "08:41 ngày 30/11/2026",
+  "new_today": 5,
   "articles": [
+    {
+      "category": "Bộ Công Thương",
+      "title": "Dự thảo Thông tư Bãi bỏ một số văn bản quy phạm pháp luật do Bộ trưởng Bộ Công Thương ban hành ...",
+      "summary": "• Văn bản/Tin tức mới cập nhật từ cổng thông tin chính thức. Bấm 'Đọc văn bản gốc' bên dưới để xem chi tiết toàn văn.",
+      "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNRENDcUgwQ0RUTjVYVjBFMzE5SVRJYWl3b1k3elR0cmxVOVJSajlwczV1Ry1raFVFVHpVYUNQc0o5b0x2M2UzQ2hWbzc2eHItdTZhN19RbERNdWVFV09vR1BDNEo4WFdvWTRUbVBBLV9NNW82LXZ5bGxnSVBXOTg1cjBKbEliWkN0MGFkdlNBVWhNbXdfeXVORXdhT3hQR2N3UTZiQ1hkRE5KbW9QdGhBcERvLXhJajhDLXpMM1pPUVQ4dnRHbHQ4ZndUUGEybEdVS1J2R0ROU2xuSEZkUFZpYlBYeFRhWkZyOE5pSG50SjR4ZU0?oc=5",
+      "pub_date": "Wed, 25 Nov 2026",
+      "fetched_date": "30/11/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Quy định mới về quan trắc và cảnh báo phóng xạ môi trường: Tăng cường giám sát, chủ động ứng phó rủi ro",
+      "summary": "• Văn bản/Tin tức mới cập nhật từ cổng thông tin chính thức. Bấm 'Đọc văn bản gốc' bên dưới để xem chi tiết toàn văn.",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQMlEyWi1WQko5TjYtUVp6aEVyUnVYUjYzczd5MndPeUk1VFQ3MHMxckI5cFB4MGRzTFNUWEtxUjBqVmdmS1hKVDFzVUdZeEJPWGx2QzVjWHJ3RmdfWHhpeE0zYzJPU1huZHhHemg4cFRITV90N1RiNDdDSllabkJDU3BFY2U3N2Q1ZERTRWY4NlR1SHpDNC03dDVHRWNiU3dfOFlyaFhuVUdBamtJVmNJM2gxazR0d0hHOVJyQXJUMV82Wm1ld3l5OXpVWEJ1T29BR0hqUU1UeEZWVkpq?oc=5",
+      "pub_date": "Thu, 19 Nov 2026",
+      "fetched_date": "30/11/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "An Giang: Nâng cấp hệ thống công trình thủy lợi, hồ chứa, trạm bơm trữ nước",
+      "summary": "• Văn bản/Tin tức mới cập nhật từ cổng thông tin chính thức. Bấm 'Đọc văn bản gốc' bên dưới để xem chi tiết toàn văn.",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX200ZW4xTDFqOXcxOEI4UEhsbml6WVFlc3ZLTV9CX3Q2a1VFWFQ1Ml8zRFlDNnBTQ3RzY3RYd00yRHRoaVp3MjQ0STU1OFNXR0tMSHVtMlBxTmZReURFdGJ3TnVWRXVoTEJOMXU2bGNmbWVoaXN5TklqM2FkTFV5MXF6b0w5bmJSUHZHU1NDLXlWdHdXUWw3dUd2elloazROZVdoVmxxUUpMUQ?oc=5",
+      "pub_date": "Wed, 18 Nov 2026",
+      "fetched_date": "30/11/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Thủ tướng Lê Minh Hưng tham dự Hội nghị Cấp cao Mekong - Hàn Quốc lần thứ 3",
+      "summary": "• Văn bản/Tin tức mới cập nhật từ cổng thông tin chính thức. Bấm 'Đọc văn bản gốc' bên dưới để xem chi tiết toàn văn.",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQWFdmemlmQXhzVGEwbmRmUl9kUFBXWHh5cTJKY0kzZW9fRjJaaFRRQU5GVDExZ2Y2ZkZnUXU2WkFGTHpiU3lIQkUtdWR1bzdiQmhEMkNqWjZqbFRKTVRuelBZYzF5c3YxNkRqR05WSDJKdlJMTkVBUXhCMk9URHRNdVMzRS1hd1ZabUowSDNXdG9xWU9MSlJ3Qm1SOUxINUJQdlhOc0ZONzQzWU9B?oc=5",
+      "pub_date": "Tue, 17 Nov 2026",
+      "fetched_date": "30/11/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "QCVN-33-2026-BCT-Bun-pho-tuoi",
+      "summary": "• Văn bản/Tin tức mới cập nhật từ cổng thông tin chính thức. Bấm 'Đọc văn bản gốc' bên dưới để xem chi tiết toàn văn.",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZWIwdWQ5NHNHb2ZELS13QVA4dXE5cEJoMjA5SVFZWHJNN3FVRHNLVTRFSDdDbkxhZXRWRFNEcEpTaU9FZkE1dl9yd2NTQjlNbExoWHBMQ0JRNkpfalBfbjZmcF9QQXNiRDZ5eXNYQXdIbE1YS3hoM2Zlb05VcWpDSEhiQnFaZDdhUDlMblRibWlHMHFXbGQ4NA?oc=5",
+      "pub_date": "Thu, 19 Nov 2026",
+      "fetched_date": "30/11/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Bộ Y tế ban hành quy trình Đăng ký bản công bố sản phẩm đối với thực phẩm bảo vệ sức khỏe và các chất phụ gia",
