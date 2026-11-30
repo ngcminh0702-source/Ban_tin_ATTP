@@ -1,10 +1,22 @@
 import os
 import json
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime
 import requests
 from bs4 import BeautifulSoup
+from google import genai
+
+client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+
+# Thứ tự ưu tiên chuẩn theo Google AI Studio Docs
+MODEL_PRIORITY = [
+    "gemini-4-hydrogen",
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash"
+]
 
 SOURCES = [
     {
@@ -34,40 +46,72 @@ def load_existing_articles():
             return []
     return []
 
-def get_direct_summary(url):
-    """Truy cập bài gốc, lọc bỏ menu rác và lấy 3 đoạn nội dung tóm tắt mở đầu chính xác nhất"""
+def extract_clean_paragraphs(url):
     try:
         headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
         resp = requests.get(url, headers=headers, timeout=12, allow_redirects=True)
         soup = BeautifulSoup(resp.text, "html.parser")
-        
         for tag in soup(["script", "style", "nav", "header", "footer", "aside"]):
             tag.decompose()
             
         paragraphs = []
         for p in soup.find_all(["p", "div"]):
             text = p.get_text(" ", strip=True)
-            # Chỉ lấy các đoạn văn có độ dài vừa phải (đặc trưng của đoạn Sapo / tóm tắt văn bản)
-            if 60 <= len(text) <= 450 and text not in paragraphs:
-                # Loại bỏ các dòng điều hướng rác thường gặp trên web chính phủ
+            if 60 <= len(text) <= 500 and text not in paragraphs:
                 if not any(junk in text.lower() for junk in ["bản quyền", "đăng nhập", "tìm kiếm", "trang chủ", "cookie", "hotline"]):
                     paragraphs.append(text)
-            if len(paragraphs) >= 3:
+            if len(paragraphs) >= 6:
                 break
-                
-        if paragraphs:
-            return "\n".join([f"• {p}" for p in paragraphs])
+        return paragraphs
     except Exception:
-        pass
-    return "• Văn bản/Tin tức mới cập nhật từ cổng thông tin chính thức. Bấm 'Đọc văn bản gốc' bên dưới để xem chi tiết toàn văn."
+        return []
+
+def summarize_with_gemini(title, paragraphs, source_name):
+    raw_content = "\n".join(paragraphs)[:2800]
+    fallback_text = "\n".join([f"• {p}" for p in paragraphs[:2]]) if paragraphs else "• Văn bản mới cập nhật. Bấm 'Đọc văn bản gốc' bên dưới để xem chi tiết."
+
+    prompt = f"""Bạn là một biên tập viên sắc sảo, am hiểu sâu sắc ngành An toàn thực phẩm (ATTP) và pháp chế công bố sản phẩm tại Việt Nam.
+Hãy viết lại thông tin dưới đây thành một bản tin điểm báo buổi sáng thật cuốn hút, mạch lạc, dễ đọc như đang trao đổi chuyên môn với đồng nghiệp (khoảng 75-95 từ).
+
+Nguồn: {source_name}
+Tiêu đề: {title}
+Nội dung gốc: {raw_content if raw_content else "(Dựa vào tiêu đề để phân tích bối cảnh pháp lý)"}
+
+Yêu cầu trình bày:
+- Mở đầu bằng 1 câu dẫn tự nhiên, gợi mở điểm nóng hoặc lý do doanh nghiệp/dân làm hồ sơ cần chú ý.
+- Tiếp theo là 2 gạch đầu dòng ngắn gọn, sắc nét:
+  + **Điểm cốt lõi:** Tóm gọn quy định mới, số hiệu văn bản hoặc diễn biến chính một cách gãy gọn, tránh văn phong hành chính khô khan.
+  + **Góc nhìn thực chiến:** Chỉ ra ngay tác động thực tế tới việc xây dựng TCCS, tự công bố, kiểm nghiệm hoặc kiểm soát rủi ro của doanh nghiệp.
+
+Tuyệt đối không chào hỏi, không giải thích thêm."""
+
+    last_error = ""
+    for model_name in MODEL_PRIORITY:
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt
+            )
+            return response.text.strip(), model_name
+        except Exception as e:
+            last_error = f"{model_name}: {str(e)[:80]}"
+            time.sleep(2)
+            continue
+
+    # Nếu cả 4 model đều bận cùng lúc, trả về Sapo gốc sạch đẹp (in lỗi ra log Actions để theo dõi)
+    print(f"Tất cả model đều lỗi ({last_error}), dùng Sapo gốc.")
+    return fallback_text, "fallback_sapo"
 
 def fetch_news():
     old_articles = load_existing_articles()
-    # Dọn sạch toàn bộ bài dính lỗi AI cũ
-    valid_old = [a for a in old_articles if not a.get("summary", "").startswith("⚠️")]
+    valid_old = [
+        a for a in old_articles
+        if not a.get("summary", "").startswith("⚠️") and not a.get("summary", "").startswith("•")
+    ]
     seen_titles = {a["title"] for a in valid_old}
     today_str = datetime.now().strftime("%d/%m/%Y")
     new_articles = []
+    used_models = set()
 
     for src in SOURCES:
         encoded_query = urllib.parse.quote(src["query"])
@@ -77,7 +121,7 @@ def fetch_news():
             resp = requests.get(rss_url, timeout=15)
             root = ET.fromstring(resp.content)
 
-            for item in root.findall(".//item")[:5]:
+            for item in root.findall(".//item")[:4]:
                 title = item.find("title").text or ""
                 link = item.find("link").text or ""
                 pub_date = item.find("pubDate").text or ""
@@ -87,7 +131,9 @@ def fetch_news():
                     continue
                 seen_titles.add(clean_title)
 
-                summary = get_direct_summary(link)
+                paragraphs = extract_clean_paragraphs(link)
+                summary, model_used = summarize_with_gemini(clean_title, paragraphs, src["category"])
+                used_models.add(model_used)
 
                 new_articles.append({
                     "category": src["category"],
@@ -97,16 +143,20 @@ def fetch_news():
                     "pub_date": pub_date[:16],
                     "fetched_date": today_str
                 })
+                # Nghỉ 4 giây giữa các bài để tránh dính giới hạn tốc độ RPM gói miễn phí
+                time.sleep(4)
+
         except Exception as e:
             print(f"Lỗi nguồn {src['category']}: {e}")
 
     combined = (new_articles + valid_old)[:300]
-    return combined, len(new_articles)
+    return combined, len(new_articles), list(used_models)
 
 if __name__ == "__main__":
-    articles, new_count = fetch_news()
+    articles, new_count, used_models = fetch_news()
     output = {
         "updated_at": datetime.now().strftime("%H:%M ngày %d/%m/%Y"),
+        "models_used": used_models,
         "new_today": new_count,
         "articles": articles
     }
