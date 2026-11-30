@@ -1,12 +1,12 @@
 {
-  "updated_at": "08:15 ngày 30/11/2026",
-  "model_used": "gemini-2.5-flash",
+  "updated_at": "08:18 ngày 30/11/2026",
+  "model_used": "gemini-omni-flash-preview",
   "new_today": 14,
   "articles": [
     {
       "category": "Bộ Y tế",
       "title": "THÔNG TIN Độc lập - Tự do - Hạnh phúc Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc",
-      "summary": "⚠️ Lỗi gọi AI (gemini-2.5-flash): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer a",
+      "summary": "⚠️ Lỗi gọi AI (gemini-omni-flash-preview): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbXZMSV83UzRtV2Y0VldEa2NLWHhBa3FteURlajFGTVNoSFc0dVNVaWRtRW9GSUtnMGxWaXVFNGxaSjRvQUI1QkdyUkFFQXNPSnJVUmpWMzlVX0lTdGNoMEN5c3NkLS1hQUFSUnlmLW5sNW1KS1pmdWZTdnNfLTdsbHNmWDNhVjljUkF6dW5PT2NOSVBWaG5uOWdRVHZpR3ZyZ2VjU1J5R2tweXIzMkhHNg?oc=5",
       "pub_date": "Tue, 24 Nov 2026",
       "fetched_date": "30/11/2026"
@@ -14,7 +14,7 @@
     {
       "category": "Bộ Công Thương",
       "title": "Nghị định số 384/2026/NĐ-CP: Doanh nghiệp cần hiểu đúng về xuất xứ hàng Việt",
-      "summary": "⚠️ Lỗi gọi AI (gemini-2.5-flash): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer a",
+      "summary": "⚠️ Lỗi gọi AI (gemini-omni-flash-preview): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOWU9saktaaUE0ZmNYTmtORVp4bDgwVFR1QlljMjU1LWUtTGIzbEZHSlNkT1F1b095OEtVM000TkRQTG1CSjRmNFBBcmtadjI0UzQ0T2d0YjRVRDktcTVBVGVNNDdmNWl1Q1g5N3RNNGFSRnh5d0dXVlRQNENFWUE1LTBVVTBURWdPQUo2bzU2SGhRYllEVzl0eks0RDZ6UmlseWMxWkNRdHhSZDd4OHU3RWVNLU1SY0ZUVkJGR1BVQzJCVmgxVHdPNlBn?oc=5",
       "pub_date": "Mon, 30 Nov 2026",
       "fetched_date": "30/11/2026"
@@ -22,7 +22,7 @@
     {
       "category": "Bộ Công Thương",
       "title": "Bộ Công Thương lấy ý kiến dự thảo Thông tư quy định Danh mục chi tiết hàng dự trữ quốc gia",
-      "summary": "⚠️ Lỗi gọi AI (gemini-2.5-flash): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer a",
+      "summary": "⚠️ Lỗi gọi AI (gemini-omni-flash-preview): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
       "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPUjFITXl6Y3hrVE9oWTBYWmYxcFkxa1lXSFBIXzJRRVlTcGR5bV93dVZiTjFSTWxvcmxzQm1xWWR0Q0FaNUNzVnU5SjBuWDlnNjZFcUhENDVpTDBPQWczY2U5NXFaSjk0R09qWmVpX0Y1NVRhWmhtRzIxdmdJVnh1S2hXYW9HVXZ0azBaWWdJSVViMGo1T3BkOTZuV0FCSWVjTW12d3h4bmNPWUNETEhwTjBLS2llVEhMRXE4TVdUcGNRbEtUMkpZby1IaUVuaURsUTNZT2xWdVJsLUlEV2hsTEFjdw?oc=5",
       "pub_date": "Thu, 26 Nov 2026",
       "fetched_date": "30/11/2026"
@@ -30,7 +30,7 @@
     {
       "category": "Bộ Công Thương",
       "title": "Dự thảo Thông tư Bãi bỏ một số văn bản quy phạm pháp luật do Bộ trưởng Bộ Công Thương ban hành ...",
-      "summary": "⚠️ Lỗi gọi AI (gemini-2.5-flash): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer a",
+      "summary": "⚠️ Lỗi gọi AI (gemini-omni-flash-preview): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
       "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNRENDcUgwQ0RUTjVYVjBFMzE5SVRJYWl3b1k3elR0cmxVOVJSajlwczV1Ry1raFVFVHpVYUNQc0o5b0x2M2UzQ2hWbzc2eHItdTZhN19RbERNdWVFV09vR1BDNEo4WFdvWTRUbVBBLV9NNW82LXZ5bGxnSVBXOTg1cjBKbEliWkN0MGFkdlNBVWhNbXdfeXVORXdhT3hQR2N3UTZiQ1hkRE5KbW9QdGhBcERvLXhJajhDLXpMM1pPUVQ4dnRHbHQ4ZndUUGEybEdVS1J2R0ROU2xuSEZkUFZpYlBYeFRhWkZyOE5pSG50SjR4ZU0?oc=5",
       "pub_date": "Wed, 25 Nov 2026",
       "fetched_date": "30/11/2026"
@@ -38,7 +38,7 @@
     {
       "category": "Bộ NN & Môi trường",
       "title": "Bản tin dự báo nguồn nước dưới đất lưu vực thành phố Huế tháng 11 năm 2026",
-      "summary": "⚠️ Lỗi gọi AI (gemini-2.5-flash): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer a",
+      "summary": "⚠️ Lỗi gọi AI (gemini-omni-flash-preview): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcFY4eC1YV1VNZ3RtclF0cGR2Q0pJN0RSUkMyR2VvSWJoejlQZl9iLU43Mng1cmN4bWZZclNxaDB4WjlhX3RmSW1JdnMzSXJ1blVDNnNkc3UtRXBORVpSc2tRVlVsSFR4VFFiVmhDbGFELUdlbUtJTngybDk1UmYzZ3VTc1pQc0paYXlyR0VENmhqbHVVQzlQU29uZHdqSkt5d3V2NjlSWlJ6R2dLZ05SNnZrWHJBLTBsSm1GYS10T1QyQQ?oc=5",
       "pub_date": "Wed, 25 Nov 2026",
       "fetched_date": "30/11/2026"
@@ -46,7 +46,7 @@
     {
       "category": "Bộ NN & Môi trường",
       "title": "Bản tin Dự báo nguồn nước dưới đất lưu vực tỉnh Thanh Hóa tháng 11 năm 2026",
-      "summary": "⚠️ Lỗi gọi AI (gemini-2.5-flash): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer a",
+      "summary": "⚠️ Lỗi gọi AI (gemini-omni-flash-preview): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVW9oVU9BSF9TY3dkalNrREs3MGdQQUZUeVlocmZ3Y25MVlVEWEhzcmdMZWpNT0lBQkZYVmNzSkZLN3BwSnk1TjgweVBVLUxPTTloWnJlelJKOXA3ODh4TnFvSnkzNkxkT1lpV0Q3OEw1OUxyY2VmbFZfV3lrTDkyZGxyQjBfeEE3QUNiYTNNX0lpUnBWcjg2c2RLakFlSmN4TkkzR1VWN2prcUdwU1E?oc=5",
       "pub_date": "Wed, 25 Nov 2026",
       "fetched_date": "30/11/2026"
@@ -54,7 +54,7 @@
     {
       "category": "Bộ NN & Môi trường",
       "title": "Bản tin dự báo nguồn nước dưới đất lưu vực tỉnh Ninh Bình tháng 11 năm 2026",
-      "summary": "⚠️ Lỗi gọi AI (gemini-2.5-flash): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer a",
+      "summary": "⚠️ Lỗi gọi AI (gemini-omni-flash-preview): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOURjbE1SN05VMEFfdVBtSktXWnJSNVJGOVhiX0Y3YWd6QVoxN3JlSDJqcGw0eUw4aFdoNXpEazdFSTBlcEdGUkhnSDRveHhfUS1UUXA1N21rUmVERXhfSXdYSnBtNEhmWkp5QkduVnVYb0lwbmxOeWxWcXJtWjhyZTRCd0NtVG1yZHNiTDM2UVFmSTFjOXJYLU5sZ01UVWQ3Z1FSTzBuOXJLM1htclBlU3Izd0FiU25KNmEwX0YtNnJzZjQ?oc=5",
       "pub_date": "Wed, 25 Nov 2026",
       "fetched_date": "30/11/2026"
@@ -62,7 +62,7 @@
     {
       "category": "Bộ NN & Môi trường",
       "title": "Bản tin dự báo nguồn nước dưới đất lưu vực sông Hương tháng 11 năm 2026",
-      "summary": "⚠️ Lỗi gọi AI (gemini-2.5-flash): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer a",
+      "summary": "⚠️ Lỗi gọi AI (gemini-omni-flash-preview): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQNVZDVDlpNFhPUldZUnpESGU4UE56MDdubWN4TlNLVTUzRmNPbFQtNFNEU1FZSjVRTWlLU0NYY1NXWWloM0YyU1otMU90ell6UGhFMkl2NHAwSWNfc2JXQ0RGZHhINnk5OHoyeVA5OGVSeFF1ejFnOE1ObUc5S01tcVhYS2RGOC1pNmh6SmV3cTVQTmNuRE55eFNlRXNlYVU1N2p0dlk0RkRtcXFCYUxKLUhUajlxR3RCZXVEMnFB?oc=5",
       "pub_date": "Wed, 25 Nov 2026",
       "fetched_date": "30/11/2026"
@@ -70,7 +70,7 @@
     {
       "category": "Bộ NN & Môi trường",
       "title": "Bản tin dự báo nguồn nước dưới đất lưu vực sông Thạch Hãn tháng 11 năm 2026",
-      "summary": "⚠️ Lỗi gọi AI (gemini-2.5-flash): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer a",
+      "summary": "⚠️ Lỗi gọi AI (gemini-omni-flash-preview): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOOERrZjlBNDJzcGIxZmh3RktnZk1HZGRDUHRBRVM0SkJEdDA0VDN2Y2dkdGEyMEh4QUdGb0NxNEpOcEFIQ01VVlRHRGM0eFhLei1hYXNjOGdUZDVnWnlORTJ3aTE3R0ItVU5xdm1VSS1hZTRlOC1KaVVCMDlNeWJwWWtmYnVOS3JlZm5EbXBNblVPNDBZZTdJY2FEUHQwVkVfcmJ0SjNhS242VDczelRmRVlhMkRVN19fWWZ3Mld1U2FZY2M?oc=5",
       "pub_date": "Wed, 25 Nov 2026",
       "fetched_date": "30/11/2026"
@@ -78,7 +78,7 @@
     {
       "category": "Văn bản Pháp luật",
       "title": "Mức đóng quỹ phòng chống thiên tai của doanh nghiệp là bao nhiêu? Cách nộp quỹ phòng chống thiên tai cho doanh nghiệp?",
-      "summary": "⚠️ Lỗi gọi AI (gemini-2.5-flash): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer a",
+      "summary": "⚠️ Lỗi gọi AI (gemini-omni-flash-preview): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
       "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNRVZ6OTBrOW5IdklNVTF4T3UyazJUVzdqMWZTWnNOZTNobEFCNmtpaFcwUXBDZUtrQmtYNnJ4ZE1yRnJCZFIwUlpMNEJiS0pfYmUyTnVreXkxTUU4Mjkzbi1CZnJsdGdmRlNHOFotZzRCSTFUT0NpUDBoX0ljM3RwY1RTZ3FVMmNOZkxyN1o4NW1LX2c2azVZYW9heHJoRS0yd1hLYURVRDBMdWFHSW5fRjBjcklidy0yN0ZFZVB1UElwLUhTR1Fpdy1XLWd5d0FPbTNSUlQtbjNHTllCeW9yUVpTeU92Zw?oc=5",
       "pub_date": "Mon, 30 Nov 2026",
       "fetched_date": "30/11/2026"
@@ -86,7 +86,7 @@
     {
       "category": "Văn bản Pháp luật",
       "title": "QCVN 33:2026/BCT Quy chuẩn kỹ thuật quốc gia đối với bún, phở tươi từ 15/5/2027 chi tiết thế nào?",
-      "summary": "⚠️ Lỗi gọi AI (gemini-2.5-flash): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer a",
+      "summary": "⚠️ Lỗi gọi AI (gemini-omni-flash-preview): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
       "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQLTNzRnhZempPRjVONEQwWTRUdXlYdGt1MnlSblVSaGdEU2RYcFpDdEZxRDNfVWstd0cxNUxya0pMTlB6U3dOcmZlODZKRi1DTTY0bnRiZW1KaEkxT2VidTBDN0xTUjhNNWZPT2hsamloc1hYV0s3Y29EQnJZVnZaUlpVVVIwRkpCWWwydlc1TmlQWk9fQndoU25zQWU3eVE5Z01yR0pkY0otSmFlT25SRkZLUmVVUXkxRm03TFZ2cFBGdjZFbV9XSmRvMnFXWnBwVnBjX2Y1RjJ1WGc?oc=5",
       "pub_date": "Mon, 30 Nov 2026",
       "fetched_date": "30/11/2026"
@@ -94,7 +94,7 @@
     {
       "category": "Văn bản Pháp luật",
       "title": "Công văn 24648/CHQ-GSQL về kiểm tra an toàn thực phẩm khi nhập khẩu thực phẩm bảo vệ sức khỏe?",
-      "summary": "⚠️ Lỗi gọi AI (gemini-2.5-flash): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer a",
+      "summary": "⚠️ Lỗi gọi AI (gemini-omni-flash-preview): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
       "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMjVmZ2RLdFlrZXl1QUFIc2k0SlVvNnptZ2s4TVNWWFRfWDdkbHg2cnVJaGVFQ1JSeVhzM1RvSDdZWjY3a2wzRlRPc1NzS2VCeURIRTF6RVJuNy1IOTk1SGFwRExrT2FUNmp3cnh5aVowb3hlODBhLWdDYWhoLVlEUUxmUmk2Wk9YSVZXcmdqZHQ5QjZ1MHRRS214Y0ZjQmVBaE5zOExjMXlzcm1IcWd4MXhreDJROUZEZ3ZuS1dvQWt3NF83ZENNbWk5elZFQzZKOUZ0bkwyNUhMVmQtbF90M08zYkRKZw?oc=5",
       "pub_date": "Sat, 28 Nov 2026",
       "fetched_date": "30/11/2026"
@@ -102,7 +102,7 @@
     {
       "category": "Văn bản Pháp luật",
       "title": "QCVN-28-2026-BCT-SD1-2026-Cac-san-pham-sua-dang-long",
-      "summary": "⚠️ Lỗi gọi AI (gemini-2.5-flash): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer a",
+      "summary": "⚠️ Lỗi gọi AI (gemini-omni-flash-preview): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRG5kN0p2eE9ZUTJ4bzhNMWNRUkdTXzc2NTBmQkZZMnpqNUZuNm9QSzdlMXg1VThyeUxabGFOZGFQbG1qbTlPdDExb3ZSREh6cHFHdlNsY09VUklHN05jdnEyNFVsdS00U0JZYVRjaEFZaHlWWEdXV0pWa2JXbnpBMnJiUk5qU0UzblVFZ0p5YVZWSkhGbzdpQ0x1d282LXpQcEFVM0REYU9Od2I3SFl5emV3a3hkZnBHV3JUZ21qMA?oc=5",
       "pub_date": "Thu, 26 Nov 2026",
       "fetched_date": "30/11/2026"
@@ -110,7 +110,7 @@
     {
       "category": "Văn bản Pháp luật",
       "title": "Quy chuẩn kỹ thuật quốc gia QCVN 29:2026/BCT/SĐ1:2026 về Dầu thực vật tinh chế",
-      "summary": "⚠️ Lỗi gọi AI (gemini-2.5-flash): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer a",
+      "summary": "⚠️ Lỗi gọi AI (gemini-omni-flash-preview): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUUpPRkNEanJlQXR3MzFUWjBjVnIxNEM0N0FvTjdaQ1FfcmxnMDUza1FaeVViaEFjWGl6UVZfQkZGOHAzeFQzeTcwV0J3akNiSkFYakRqN0JYajRDelZwdUt4dGpiTGV6b0JrS2pFWFZpZ0N3T2ZmeENQT2dLZEh6UVJTOENGT2lSeGV3M2JzNXg3MEx5dlF1SUFWUDJOVlh6blpvRHhKenBGWlZnQUNkYw?oc=5",
       "pub_date": "Thu, 26 Nov 2026",
       "fetched_date": "30/11/2026"
