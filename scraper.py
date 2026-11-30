@@ -7,10 +7,10 @@ from datetime import datetime
 import requests
 from bs4 import BeautifulSoup
 from google import genai
+from google.genai import types
 
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
-# Thứ tự ưu tiên chuẩn theo Google AI Studio Docs
 MODEL_PRIORITY = [
     "gemini-4-hydrogen",
     "gemini-3.5-flash-lite",
@@ -68,45 +68,51 @@ def extract_clean_paragraphs(url):
 
 def summarize_with_gemini(title, paragraphs, source_name):
     raw_content = "\n".join(paragraphs)[:2800]
-    fallback_text = "\n".join([f"• {p}" for p in paragraphs[:2]]) if paragraphs else "• Văn bản mới cập nhật. Bấm 'Đọc văn bản gốc' bên dưới để xem chi tiết."
+    fallback_text = "\n".join([f"• {p}" for p in paragraphs[:2]]) if paragraphs else "• Văn bản pháp quy mới cập nhật từ cổng thông tin chính thức. Bấm 'Đọc văn bản gốc' bên dưới để xem toàn văn."
 
-    prompt = f"""Bạn là một biên tập viên sắc sảo, am hiểu sâu sắc ngành An toàn thực phẩm (ATTP) và pháp chế công bố sản phẩm tại Việt Nam.
-Hãy viết lại thông tin dưới đây thành một bản tin điểm báo buổi sáng thật cuốn hút, mạch lạc, dễ đọc như đang trao đổi chuyên môn với đồng nghiệp (khoảng 75-95 từ).
+    prompt = f"""Bạn là biên tập viên sắc sảo chuyên ngành An toàn thực phẩm (ATTP) và pháp chế công bố sản phẩm tại Việt Nam.
+Hãy tóm tắt thông tin sau thành bản điểm báo buổi sáng cuốn hút, mạch lạc, dễ đọc (khoảng 75-95 từ).
 
 Nguồn: {source_name}
 Tiêu đề: {title}
-Nội dung gốc: {raw_content if raw_content else "(Dựa vào tiêu đề để phân tích bối cảnh pháp lý)"}
+Nội dung gốc: {raw_content if raw_content else "(Phân tích bối cảnh pháp lý dựa trên tiêu đề văn bản)"}
 
-Yêu cầu trình bày:
-- Mở đầu bằng 1 câu dẫn tự nhiên, gợi mở điểm nóng hoặc lý do doanh nghiệp/dân làm hồ sơ cần chú ý.
-- Tiếp theo là 2 gạch đầu dòng ngắn gọn, sắc nét:
-  + **Điểm cốt lõi:** Tóm gọn quy định mới, số hiệu văn bản hoặc diễn biến chính một cách gãy gọn, tránh văn phong hành chính khô khan.
-  + **Góc nhìn thực chiến:** Chỉ ra ngay tác động thực tế tới việc xây dựng TCCS, tự công bố, kiểm nghiệm hoặc kiểm soát rủi ro của doanh nghiệp.
+Cấu trúc trình bày bắt buộc:
+- Mở đầu bằng 1 câu dẫn tự nhiên nêu bật điểm nóng hoặc lý do dân làm hồ sơ ATTP cần lưu ý.
+- Tiếp theo là 2 gạch đầu dòng ngắn gọn:
+  + **Điểm cốt lõi:** Tóm gọn quy định mới, số hiệu văn bản hoặc diễn biến chính.
+  + **Góc nhìn thực chiến:** Tác động trực tiếp tới việc làm TCCS, tự công bố, kiểm nghiệm hoặc doanh nghiệp thực phẩm.
 
-Tuyệt đối không chào hỏi, không giải thích thêm."""
+Tuyệt đối không chào hỏi, viết trọn vẹn đầy đủ câu."""
 
-    last_error = ""
     for model_name in MODEL_PRIORITY:
         try:
             response = client.models.generate_content(
                 model=model_name,
-                contents=prompt
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    max_output_tokens=1024,
+                    temperature=0.4
+                )
             )
-            return response.text.strip(), model_name
-        except Exception as e:
-            last_error = f"{model_name}: {str(e)[:80]}"
+            result = (response.text or "").strip()
+            # Chỉ chấp nhận nếu AI trả về đầy đủ nội dung (> 40 ký tự)
+            if len(result) > 40:
+                return result, model_name
+        except Exception:
             time.sleep(2)
             continue
 
-    # Nếu cả 4 model đều bận cùng lúc, trả về Sapo gốc sạch đẹp (in lỗi ra log Actions để theo dõi)
-    print(f"Tất cả model đều lỗi ({last_error}), dùng Sapo gốc.")
     return fallback_text, "fallback_sapo"
 
 def fetch_news():
     old_articles = load_existing_articles()
+    # Dọn sạch các bài cũ bị lỗi, bài rỗng hoặc bị cắt cụt (< 60 ký tự) để cào lại cho đầy đủ
     valid_old = [
         a for a in old_articles
-        if not a.get("summary", "").startswith("⚠️") and not a.get("summary", "").startswith("•")
+        if len(a.get("summary", "").strip()) >= 60
+        and not a.get("summary", "").startswith("⚠️")
+        and not a.get("summary", "").startswith("•")
     ]
     seen_titles = {a["title"] for a in valid_old}
     today_str = datetime.now().strftime("%d/%m/%Y")
@@ -143,7 +149,6 @@ def fetch_news():
                     "pub_date": pub_date[:16],
                     "fetched_date": today_str
                 })
-                # Nghỉ 4 giây giữa các bài để tránh dính giới hạn tốc độ RPM gói miễn phí
                 time.sleep(4)
 
         except Exception as e:
