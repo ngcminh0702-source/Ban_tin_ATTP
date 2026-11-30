@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bản Tin Pháp Luật ATTP Sáng Nay</title>
+    <style>
+        :root {
+            --bg: #f8f9fa;
+            --card: #ffffff;
+            --text: #1a1a1a;
+            --muted: #666666;
+            --accent: #0f62fe;
+            --border: #e5e7eb;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px 16px;
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        header {
+            border-bottom: 2px solid var(--text);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+        h1 { font-size: 26px; margin: 0 0 8px 0; letter-spacing: -0.5px; }
+        .meta { font-size: 14px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+        .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 16px; }
+        .filter-btn {
+            background: var(--card); border: 1px solid var(--border);
+            padding: 6px 14px; border-radius: 20px; font-size: 13px;
+            cursor: pointer; white-space: nowrap; font-weight: 500;
+        }
+        .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+        .article-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 10px; padding: 20px; margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+        .badge {
+            display: inline-block; font-size: 11px; font-weight: 700;
+            text-transform: uppercase; color: var(--accent);
+            background: #edf5ff; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;
+        }
+        .article-title { font-size: 18px; font-weight: 700; margin: 0 0 12px 0; color: var(--text); }
+        .summary { font-size: 15px; color: #333; margin-bottom: 16px; white-space: pre-line; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0f0f0; padding-top: 12px; }
+        .date { font-size: 12px; color: var(--muted); }
+        .read-link {
+            font-size: 13px; font-weight: 600; color: var(--accent);
+            text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+        }
+        .read-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Bản Tin Pháp Luật ATTP</h1>
+        <div class="meta">
+            <span id="updated-time">Đang tải dữ liệu...</span>
+            <span>•</span>
+            <span id="read-time">~5 phút đọc</span>
+        </div>
+    </header>
+
+    <div class="filters" id="filter-bar">
+        <button class="filter-btn active" onclick="filterNews('Tất cả', this)">Tất cả</button>
+        <button class="filter-btn" onclick="filterNews('Bộ Y tế', this)">Bộ Y tế</button>
+        <button class="filter-btn" onclick="filterNews('Bộ Công Thương', this)">Bộ Công Thương</button>
+        <button class="filter-btn" onclick="filterNews('Bộ NN & Môi trường', this)">Bộ NN & Môi trường</button>
+        <button class="filter-btn" onclick="filterNews('Văn bản Pháp luật', this)">Thư viện Pháp luật</button>
+    </div>
+
+    <div id="news-feed"></div>
+</div>
+
+<script>
+    let allArticles = [];
+
+    async function loadBriefing() {
+        try {
+            const res = await fetch('data.json?t=' + new Date().getTime());
+            const data = await res.json();
+            document.getElementById('updated-time').textContent = 'Cập nhật: ' + data.updated_at;
+            document.getElementById('read-time').textContent = '⏱ ' + data.read_time;
+            allArticles = data.articles;
+            renderArticles(allArticles);
+        } catch (e) {
+            document.getElementById('news-feed').innerHTML = '<p>Chưa có dữ liệu bản tin. Hãy chạy GitHub Actions lần đầu để tạo dữ liệu.</p>';
+        }
+    }
+
+    function renderArticles(list) {
+        const container = document.getElementById('news-feed');
+        if (!list.length) {
+            container.innerHTML = '<p>Không có tin mới trong mục này.</p>';
+            return;
+        }
+        container.innerHTML = list.map(item => `
+            <article class="article-card">
+                <span class="badge">${item.category}</span>
+                <h2 class="article-title">${item.title}</h2>
+                <div class="summary">${item.summary}</div>
+                <div class="card-footer">
+                    <span class="date">${item.pub_date}</span>
+                    <a href="${item.link}" target="_blank" rel="noopener" class="read-link">Đọc văn bản gốc ↗</a>
+                </div>
+            </article>
+        `).join('');
+    }
+
+    function filterNews(category, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (category === 'Tất cả') {
+            renderArticles(allArticles);
+        } else {
+            renderArticles(allArticles.filter(a => a.category === category));
+        }
+    }
+
+    loadBriefing();
+</script>
+</body>
+</html>
