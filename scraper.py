@@ -6,26 +6,11 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 import requests
 from bs4 import BeautifulSoup
-from google import genai
+from groq import Groq
 
-client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
-
-def get_best_model():
-    """Tự động chọn model ổn định có hạn mức miễn phí cao nhất"""
-    try:
-        models = [m.name.replace("models/", "") for m in client.models.list()]
-        # Ưu tiên các bản flash ổn định (không lấy preview dễ bị bóp quota)
-        for preferred in ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.0-flash", "gemini-flash-latest"]:
-            if preferred in models:
-                return preferred
-        for m in models:
-            if "flash" in m and "preview" not in m and "embedding" not in m:
-                return m
-    except Exception:
-        pass
-    return "gemini-flash-latest"
-
-ACTIVE_MODEL = get_best_model()
+# Khởi tạo Groq Client (vẫn đọc từ biến môi trường GEMINI_API_KEY trên GitHub Secrets)
+client = Groq(api_key=os.environ.get("GEMINI_API_KEY"))
+ACTIVE_MODEL = "llama-3.3-70b-versatile"
 
 SOURCES = [
     {
@@ -63,38 +48,39 @@ def extract_article_content(url):
         for tag in soup(["script", "style", "nav", "header", "footer"]):
             tag.decompose()
         paragraphs = [p.get_text(strip=True) for p in soup.find_all("p") if len(p.get_text(strip=True)) > 40]
-        return "\n".join(paragraphs)[:2000]
+        return "\n".join(paragraphs)[:2500]
     except Exception:
         return ""
 
-def summarize_batch(items_batch, source_name):
-    """Tóm tắt gộp nhiều bài trong 1 lần gọi API để tránh lỗi 429"""
-    if not items_batch:
-        return {}
+def summarize_with_groq(title, content, source_name):
+    context_text = f"Nội dung trích xuất từ bài viết:\n{content}" if content else "(Không trích xuất được nội dung chi tiết, hãy phân tích dựa trên tiêu đề)"
+    
+    prompt = f"""Bạn là chuyên viên pháp chế cao cấp về An toàn thực phẩm (ATTP) và Tự công bố sản phẩm tại Việt Nam.
+Hãy đọc thông tin sau từ nguồn [{source_name}]:
+- Tiêu đề: {title}
+- {context_text}
 
-    articles_text = ""
-    for idx, item in enumerate(items_batch):
-        articles_text += f"\n--- BÀI {idx} ---\nTiêu đề: {item['title']}\nNội dung: {item['content'][:1500]}\n"
+Viết bản tóm tắt thực chiến bằng tiếng Việt chuẩn xác (tối đa 85 từ) gồm 3 gạch đầu dòng ngắn gọn, đi thẳng vào số liệu/quy định:
+- **Văn bản / Sự kiện:** Nêu rõ số hiệu Thông tư/Nghị định/QCVN/TCVN hoặc tên sự vụ chính.
+- **Nội dung cốt lõi:** Quy định gì mới, thay đổi chỉ tiêu nào, hoặc cảnh báo vi phạm gì.
+- **Tác động hồ sơ:** Ảnh hưởng thế nào tới việc làm TCCS, tự công bố, kiểm nghiệm hoặc doanh nghiệp thực phẩm.
 
-    prompt = f"""
-    Bạn là chuyên viên pháp chế An toàn thực phẩm (ATTP) tại Việt Nam.
-    Dưới đây là danh sách các tin/văn bản mới từ [{source_name}]:
-    {articles_text}
+Tuyệt đối không viết lời chào, không giải thích thêm."""
 
-    Hãy trả về định dạng JSON thuần túy (không bọc markdown ```json) là một object map số thứ tự bài (dạng chuỗi "0", "1"...) với phần tóm tắt thực chiến (tối đa 70 từ/bài) gồm 3 gạch đầu dòng ngắn:
-    - **Văn bản / Sự kiện:** Số hiệu văn bản hoặc sự vụ chính.
-    - **Nội dung cốt lõi:** Quy định mới, thay đổi chỉ tiêu hoặc cảnh báo vi phạm.
-    - **Tác động hồ sơ:** Ảnh hưởng tới TCCS, tự công bố, kiểm nghiệm.
-    """
     try:
-        response = client.models.generate_content(model=ACTIVE_MODEL, contents=prompt)
-        raw_text = response.text.strip().removeprefix("```json").removesuffix("```").strip()
-        return json.loads(raw_text)
+        chat_completion = client.chat.completions.create(
+            messages=[{"role": "user", "content": prompt}],
+            model=ACTIVE_MODEL,
+            temperature=0.2,
+            max_tokens=300
+        )
+        return chat_completion.choices[0].message.content.strip()
     except Exception as e:
-        return {"error": f"⚠️ Lỗi gọi AI ({ACTIVE_MODEL}): {str(e)[:120]}"}
+        return f"⚠️ Lỗi gọi Groq ({ACTIVE_MODEL}): {str(e)[:120]}"
 
 def fetch_news():
     old_articles = load_existing_articles()
+    # Tự động dọn sạch các bài dính lỗi cũ
     valid_old = [a for a in old_articles if not a.get("summary", "").startswith("⚠️")]
     seen_titles = {a["title"] for a in valid_old}
     today_str = datetime.now().strftime("%d/%m/%Y")
@@ -102,8 +88,7 @@ def fetch_news():
 
     for src in SOURCES:
         encoded_query = urllib.parse.quote(src["query"])
-        rss_url = f"[https://news.google.com/rss/search?q=](https://news.google.com/rss/search?q=){encoded_query}&hl=vi&gl=VN&ceid=VN:vi"
-        batch = []
+        rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=vi&gl=VN&ceid=VN:vi"
 
         try:
             resp = requests.get(rss_url, timeout=15)
@@ -120,29 +105,18 @@ def fetch_news():
                 seen_titles.add(clean_title)
 
                 body = extract_article_content(link)
-                batch.append({
+                summary = summarize_with_groq(clean_title, body, src["category"])
+
+                new_articles.append({
+                    "category": src["category"],
                     "title": clean_title,
-                    "content": body,
+                    "summary": summary,
                     "link": link,
-                    "pub_date": pub_date[:16]
+                    "pub_date": pub_date[:16],
+                    "fetched_date": today_str
                 })
-
-            if batch:
-                summaries_map = summarize_batch(batch, src["category"])
-                error_msg = summaries_map.get("error")
-
-                for idx, item in enumerate(batch):
-                    summary_text = error_msg if error_msg else summaries_map.get(str(idx), "- Bấm vào link gốc bên dưới để xem chi tiết văn bản.")
-                    new_articles.append({
-                        "category": src["category"],
-                        "title": item["title"],
-                        "summary": summary_text,
-                        "link": item["link"],
-                        "pub_date": item["pub_date"],
-                        "fetched_date": today_str
-                    })
-                # Nghỉ 6 giây giữa mỗi Bộ để không bao giờ vượt giới hạn tốc độ miễn phí
-                time.sleep(6)
+                # Nghỉ nhẹ 2 giây giữa mỗi bài (Groq cực nhanh và thoáng quota)
+                time.sleep(2)
 
         except Exception as e:
             print(f"Lỗi nguồn {src['category']}: {e}")
