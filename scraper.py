@@ -11,19 +11,28 @@ client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
 
 def get_working_model():
-    """Tự động tìm model Gemini Flash mới nhất đang khả dụng trên tài khoản"""
+    """Lọc bỏ các model cũ (1.5, 2.0, 2.5) và tự động chọn model Gemini mới nhất"""
+    valid_models = []
     try:
         for m in client.models.list():
             name = m.name.replace("models/", "")
+            # Chỉ lấy dòng gemini-flash mới, loại bỏ triệt để các bản cũ đã khai tử
             if (
-                "flash" in name
-                and "embedding" not in name
-                and "vision" not in name
+                "gemini" in name
+                and "flash" in name
+                and not any(
+                    old in name
+                    for old in ["1.0", "1.5", "2.0", "2.5", "embedding", "vision"]
+                )
             ):
-                return name
+                valid_models.append(name)
+        if valid_models:
+            # Sắp xếp để ưu tiên bản mới nhất (vd: gemini-3.x-flash hoặc gemini-flash-latest)
+            valid_models.sort(reverse=True)
+            return valid_models[0]
     except Exception:
         pass
-    return "gemini-2.5-flash"
+    return "gemini-flash-latest"
 
 
 ACTIVE_MODEL = get_working_model()
@@ -119,12 +128,11 @@ def summarize_with_ai(title, content, source_name):
         )
         return response.text.strip()
     except Exception as e:
-        return f"⚠️ Lỗi gọi AI ({ACTIVE_MODEL}): {str(e)[:100]}"
+        return f"⚠️ Lỗi gọi AI ({ACTIVE_MODEL}): {str(e)[:120]}"
 
 
 def fetch_news():
     old_articles = load_existing_articles()
-    # Chỉ giữ lại các bài cũ hợp lệ (không dính lỗi AI)
     valid_old = [
         a for a in old_articles if not a.get("summary", "").startswith("⚠️")
     ]
@@ -146,7 +154,6 @@ def fetch_news():
                 pub_date = item.find("pubDate").text or ""
 
                 clean_title = title.rsplit(" - ", 1)[0].strip()
-                # Bỏ qua tiêu đề rác quá ngắn hoặc Untitled
                 if (
                     len(clean_title) < 15
                     or clean_title.lower() == "untitled"
