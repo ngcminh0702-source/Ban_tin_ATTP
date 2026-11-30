@@ -8,9 +8,26 @@ import requests
 from bs4 import BeautifulSoup
 from groq import Groq
 
-# Khởi tạo Groq Client (vẫn đọc từ biến môi trường GEMINI_API_KEY trên GitHub Secrets)
 client = Groq(api_key=os.environ.get("GEMINI_API_KEY"))
-ACTIVE_MODEL = "llama-3.3-70b-versatile"
+
+def get_active_groq_model():
+    """Tự động lấy model text tốt nhất đang mở trên tài khoản Groq"""
+    try:
+        models = [m.id for m in client.models.list().data]
+        # Ưu tiên các model đa ngôn ngữ / suy luận mạnh đang có trên Groq
+        for kw in ["gpt-oss-120b", "qwen", "gpt-oss-20b"]:
+            for m in models:
+                if kw in m.lower() and "whisper" not in m.lower() and "orpheus" not in m.lower() and "safety" not in m.lower():
+                    return m
+        # Dự phòng: lấy model đầu tiên không phải audio/safety
+        for m in models:
+            if not any(x in m.lower() for x in ["whisper", "orpheus", "safety", "guard"]):
+                return m
+    except Exception:
+        pass
+    return "openai/gpt-oss-120b"
+
+ACTIVE_MODEL = get_active_groq_model()
 
 SOURCES = [
     {
@@ -72,7 +89,7 @@ Tuyệt đối không viết lời chào, không giải thích thêm."""
             messages=[{"role": "user", "content": prompt}],
             model=ACTIVE_MODEL,
             temperature=0.2,
-            max_tokens=300
+            max_tokens=350
         )
         return chat_completion.choices[0].message.content.strip()
     except Exception as e:
@@ -80,7 +97,6 @@ Tuyệt đối không viết lời chào, không giải thích thêm."""
 
 def fetch_news():
     old_articles = load_existing_articles()
-    # Tự động dọn sạch các bài dính lỗi cũ
     valid_old = [a for a in old_articles if not a.get("summary", "").startswith("⚠️")]
     seen_titles = {a["title"] for a in valid_old}
     today_str = datetime.now().strftime("%d/%m/%Y")
@@ -115,7 +131,6 @@ def fetch_news():
                     "pub_date": pub_date[:16],
                     "fetched_date": today_str
                 })
-                # Nghỉ nhẹ 2 giây giữa mỗi bài (Groq cực nhanh và thoáng quota)
                 time.sleep(2)
 
         except Exception as e:
