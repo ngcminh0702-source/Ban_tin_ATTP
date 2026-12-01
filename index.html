@@ -26,7 +26,6 @@
         h1 { font-size: 24px; margin: 0 0 4px 0; letter-spacing: -0.5px; }
         .meta { font-size: 13px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
         
-        /* Nút cập nhật ngay */
         .refresh-btn {
             background: var(--accent); color: #fff; border: none;
             padding: 9px 15px; border-radius: 8px; font-size: 13px; font-weight: 600;
@@ -40,6 +39,30 @@
             display: none; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
             padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px;
         }
+
+        /* Khung cảnh báo văn bản sắp có hiệu lực */
+        .upcoming-box {
+            display: none; background: #fff5f5; border: 1px solid #feb2b2;
+            border-left: 5px solid #e53e3e; border-radius: 10px;
+            padding: 16px 18px; margin-bottom: 20px;
+        }
+        .upcoming-header {
+            font-size: 15px; font-weight: 700; color: #9b2c2c;
+            margin: 0 0 10px 0; display: flex; align-items: center; gap: 6px;
+        }
+        .upcoming-item {
+            background: #ffffff; border: 1px solid #fed7d7; border-radius: 8px;
+            padding: 12px 14px; margin-bottom: 8px;
+        }
+        .upcoming-item:last-child { margin-bottom: 0; }
+        .upcoming-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+        .countdown-badge {
+            font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px;
+            background: #e53e3e; color: #fff;
+        }
+        .countdown-badge.soon { background: #dd6b20; }
+        .upcoming-title { font-size: 15px; font-weight: 700; color: #1a202c; margin: 0 0 4px 0; }
+        .upcoming-note { font-size: 13.5px; color: #4a5568; margin: 0 0 6px 0; }
 
         .controls { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
         .search-box {
@@ -96,6 +119,12 @@
 
     <div id="status-banner" class="status-banner"></div>
 
+    <!-- Khung nhắc trước 7 ngày văn bản sắp có hiệu lực -->
+    <section id="upcoming-section" class="upcoming-box">
+        <div class="upcoming-header">⏰ CẢNH BÁO VĂN BẢN SẮP CÓ HIỆU LỰC (TRƯỚC 7 NGÀY)</div>
+        <div id="upcoming-list"></div>
+    </section>
+
     <div class="controls">
         <input type="text" id="search-input" class="search-box" placeholder="🔍 Tìm theo số hiệu, từ khóa (VD: QCVN, phụ gia, nhãn...)" oninput="applyFilters()">
         <select id="date-filter" class="date-select" onchange="applyFilters()">
@@ -123,6 +152,37 @@
     let currentCategory = 'Tất cả';
     let lastUpdatedStr = "";
 
+    function formatMarkdownBold(text) {
+        return (text || "").replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function renderUpcomingDocs(docs) {
+        const box = document.getElementById('upcoming-section');
+        const list = document.getElementById('upcoming-list');
+        if (!docs || !docs.length) {
+            box.style.display = 'none';
+            return;
+        }
+        box.style.display = 'block';
+        list.innerHTML = docs.map(d => {
+            const label = d.days_left === 0
+                ? `🚨 CÓ HIỆU LỰC HÔM NAY (${d.effect_date})`
+                : `⏳ Còn ${d.days_left} ngày • Hiệu lực từ ${d.effect_date}`;
+            const badgeClass = d.days_left <= 7 ? 'countdown-badge' : 'countdown-badge soon';
+            return `
+                <div class="upcoming-item">
+                    <div class="upcoming-top">
+                        <span class="${badgeClass}">${label}</span>
+                        <span class="fetched-tag">Nguồn: ${d.source}</span>
+                    </div>
+                    <div class="upcoming-title">${d.title}</div>
+                    ${d.note ? `<div class="upcoming-note">${d.note}</div>` : ''}
+                    <a href="${d.link}" target="_blank" rel="noopener" class="read-link">Xem chi tiết văn bản ↗</a>
+                </div>
+            `;
+        }).join('');
+    }
+
     async function loadBriefing() {
         try {
             const res = await fetch('data.json?t=' + new Date().getTime());
@@ -132,6 +192,7 @@
             document.getElementById('updated-time').textContent = 'Cập nhật: ' + data.updated_at;
             document.getElementById('total-count').textContent = `Lưu trữ: ${allArticles.length} tin`;
             
+            renderUpcomingDocs(data.upcoming_docs || []);
             populateDateDropdown(allArticles);
             applyFilters();
             return data.updated_at;
@@ -162,10 +223,10 @@
         const btn = document.getElementById('sync-btn');
         btn.disabled = true;
         btn.textContent = "⏳ Đang gọi bot quét tin...";
-        showBanner("🚀 Đã gửi lệnh đánh thức Bot! Hệ thống đang quét tin mới từ các Bộ và tóm tắt bằng Gemini 4 Hydrogen (mất khoảng 45–60 giây)...");
+        showBanner("🚀 Đã gửi lệnh đánh thức Bot! Hệ thống đang quét tin mới từ các Bộ, Công báo & Thư viện Pháp luật (mất khoảng 50–70 giây)...");
 
         try {
-            const response = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
+            const response = await fetch(`[https://api.github.com/repos/$](https://api.github.com/repos/$){OWNER}/${REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
                 method: 'POST',
                 headers: {
                     'Accept': 'application/vnd.github+json',
@@ -176,13 +237,12 @@
             });
 
             if (response.status === 204) {
-                // Đếm ngược 50 giây rồi tự động kiểm tra lại data.json
-                let secondsLeft = 50;
+                let secondsLeft = 65;
                 const timer = setInterval(async () => {
                     secondsLeft -= 5;
                     btn.textContent = `⏳ Đang xử lý (${secondsLeft}s)...`;
                     
-                    if (secondsLeft <= 25) {
+                    if (secondsLeft <= 30) {
                         const checkRes = await fetch('data.json?t=' + new Date().getTime());
                         const checkData = await checkRes.json();
                         if (checkData.updated_at && checkData.updated_at !== lastUpdatedStr) {
@@ -266,7 +326,7 @@
                     ${item.fetched_date ? `<span class="fetched-tag">Bản tin ngày ${item.fetched_date}</span>` : ''}
                 </div>
                 <h2 class="article-title">${item.title}</h2>
-                <div class="summary">${item.summary}</div>
+                <div class="summary">${formatMarkdownBold(item.summary)}</div>
                 <div class="card-footer">
                     <span class="date">Xuất bản: ${item.pub_date}</span>
                     <a href="${item.link}" target="_blank" rel="noopener" class="read-link">Đọc văn bản gốc ↗</a>
