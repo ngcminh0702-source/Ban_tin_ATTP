@@ -4,6 +4,7 @@ import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
+from email.utils import parsedate_to_datetime
 import requests
 from bs4 import BeautifulSoup
 from google import genai
@@ -11,7 +12,6 @@ from google.genai import types
 
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
-# Múi giờ Việt Nam (UTC+7)
 VN_TZ = timezone(timedelta(hours=7))
 
 MODEL_PRIORITY = [
@@ -21,23 +21,33 @@ MODEL_PRIORITY = [
     "gemini-3.8-flash"
 ]
 
+# Câu truy vấn gọn, chuẩn cú pháp để Google News trả về đúng bài viết mới
 SOURCES = [
     {
         "category": "Bộ Y tế",
-        "query": '(site:moh.gov.vn OR site:vfa.gov.vn OR "Cục An toàn thực phẩm" OR "Bộ Y tế") ("an toàn thực phẩm" OR "thông tư" OR "QCVN" OR "công bố") when:7d'
+        "query": '"an toàn thực phẩm" ("Bộ Y tế" OR "Cục An toàn thực phẩm" OR "thông tư" OR "QCVN")'
     },
     {
         "category": "Bộ Công Thương",
-        "query": '(site:moit.gov.vn OR "Bộ Công Thương") ("an toàn thực phẩm" OR "thông tư" OR "nghị định" OR "QCVN" OR "xuất xứ") when:7d'
+        "query": '"an toàn thực phẩm" ("Bộ Công Thương" OR "thông tư" OR "nghị định" OR "QCVN")'
     },
     {
         "category": "Bộ NN & Môi trường",
-        "query": '(site:mae.gov.vn OR "Bộ Nông nghiệp và Môi trường") ("an toàn thực phẩm" OR "nông sản" OR "thông tư" OR "kiểm dịch" OR "TCVN") when:7d'
+        "query": '"an toàn thực phẩm" ("Bộ Nông nghiệp" OR "nông sản" OR "TCVN" OR "kiểm dịch")'
     },
     {
         "category": "Văn bản Pháp luật",
-        "query": '(site:thuvienphapluat.vn OR site:luatvietnam.vn OR site:chinhphu.vn) ("an toàn thực phẩm" OR "tự công bố" OR "QCVN" OR "TCVN" OR "nhãn hàng hóa") when:7d'
+        "query": '(site:thuvienphapluat.vn OR site:luatvietnam.vn OR site:chinhphu.vn) "an toàn thực phẩm"'
     }
+]
+
+# Các tiêu đề trang chủ rác cần loại bỏ
+JUNK_TITLES = [
+    "cổng thông tin",
+    "trang chủ",
+    "cục an toàn thực phẩm - bộ y tế",
+    "bộ y tế - cổng thông tin",
+    "bộ công thương - cổng thông tin"
 ]
 
 def load_existing_articles():
@@ -48,6 +58,16 @@ def load_existing_articles():
         except Exception:
             return []
     return []
+
+def is_recent_article(pub_date_str, max_days=7):
+    """Kiểm tra chính xác ngày xuất bản của bài viết, loại bỏ mọi bài cũ hơn max_days"""
+    try:
+        dt = parsedate_to_datetime(pub_date_str)
+        now = datetime.now(timezone.utc)
+        age = now - dt
+        return timedelta(days=-1) <= age <= timedelta(days=max_days)
+    except Exception:
+        return False
 
 def extract_clean_paragraphs(url):
     try:
@@ -109,11 +129,15 @@ Tuyệt đối không chào hỏi, viết trọn vẹn đầy đủ câu."""
 
 def fetch_news():
     old_articles = load_existing_articles()
+    # Dọn sạch cả các bài cũ từ tháng 3 / 2016 đã lỡ lưu trong data.json
     valid_old = [
         a for a in old_articles
         if len(a.get("summary", "").strip()) >= 60
         and not a.get("summary", "").startswith("⚠️")
         and not a.get("summary", "").startswith("•")
+        and "2016" not in a.get("pub_date", "")
+        and "Mar 2026" not in a.get("pub_date", "")
+        and not any(j in a.get("title", "").lower() for j in JUNK_TITLES)
     ]
     seen_titles = {a["title"] for a in valid_old}
     today_str = datetime.now(VN_TZ).strftime("%d/%m/%Y")
@@ -122,20 +146,34 @@ def fetch_news():
 
     for src in SOURCES:
         encoded_query = urllib.parse.quote(src["query"])
-        rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=vi&gl=VN&ceid=VN:vi"
+        # Thêm &scoring=n để ép Google News sắp xếp ưu tiên tin mới nhất
+        rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=vi&gl=VN&ceid=VN:vi&scoring=n"
 
         try:
             resp = requests.get(rss_url, timeout=15)
             root = ET.fromstring(resp.content)
 
-            # Quét tới 8 tin mỗi nguồn để không bỏ sót văn bản mới
-            for item in root.findall(".//item")[:8]:
+            # Quét tới 25 item trên RSS để lọc lấy tối đa 6 bài thực sự mới trong 7 ngày qua
+            added_for_src = 0
+            for item in root.findall(".//item")[:25]:
+                if added_for_src >= 6:
+                    break
+
                 title = item.find("title").text or ""
                 link = item.find("link").text or ""
                 pub_date = item.find("pubDate").text or ""
 
+                # Chặn cứng mọi bài cũ hơn 7 ngày
+                if not is_recent_article(pub_date, max_days=7):
+                    continue
+
                 clean_title = title.rsplit(" - ", 1)[0].strip()
-                if len(clean_title) < 15 or clean_title.lower() == "untitled" or clean_title in seen_titles:
+                if (
+                    len(clean_title) < 18
+                    or clean_title.lower() == "untitled"
+                    or clean_title in seen_titles
+                    or any(j in clean_title.lower() for j in JUNK_TITLES)
+                ):
                     continue
                 seen_titles.add(clean_title)
 
@@ -151,6 +189,7 @@ def fetch_news():
                     "pub_date": pub_date[:16],
                     "fetched_date": today_str
                 })
+                added_for_src += 1
                 time.sleep(3)
 
         except Exception as e:
