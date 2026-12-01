@@ -1,32 +1,200 @@
 {
-  "updated_at": "08:32 ngày 01/12/2026",
+  "updated_at": "08:38 ngày 01/12/2026",
   "models_used": [
     "gemini-3.5-flash-lite"
   ],
-  "new_today": 13,
+  "new_today": 24,
   "articles": [
     {
       "category": "Bộ Y tế",
-      "title": "Cổng thông tin Bộ Y tế",
-      "summary": "Cán bộ làm hồ sơ an toàn thực phẩm cần đặc biệt lưu tâm những thay đổi mang tính bước ngoặt từ Bộ Y tế để tránh rủi ro pháp lý.\n\n- **Điểm cốt lõi:** Bộ Y tế siết chặt quản lý tiêu chuẩn cơ sở và hồ sơ tự công bố, yêu cầu chuẩn hóa toàn diện số liệu kiểm nghiệm từ các đơn vị được chỉ định.\n- **Góc nhìn thực chiến:** Doanh nghiệp phải rà soát lại ngay tính hợp lệ của phiếu kiểm nghiệm và bản TCCS, bởi bất kỳ sai sót nhỏ nào cũng sẽ khiến hồ sơ bị trả về, làm chậm tiến độ thương mại hóa sản phẩm.",
-      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5EalRzN1EtY1JiZU1ZSlhrY1FnVV9VZk01azNXM3hYZENJMnFPN2EwOXl1RlBfY1FJa3UwXzdZSGxOZw?oc=5",
-      "pub_date": "Mon, 16 Mar 2026",
+      "title": "Bảo đảm an toàn thực phẩm tại các sự kiện APEC 2027",
+      "summary": "Chuẩn bị đón sóng APEC 2027, giới làm hồ sơ an toàn thực phẩm phải siết chặt tay nghề ngay từ bây giờ để tránh \"sập bẫy\" pháp lý.\n\n- **Điểm cốt lõi:** Bộ Y tế kích hoạt khung kiểm soát đặc biệt và tiêu chuẩn kỹ thuật khắt khe cho chuỗi cung ứng thực phẩm phục vụ chuỗi sự kiện APEC 2027.\n- **Góc nhìn thực chiến:** Doanh nghiệp trong ngành bắt buộc phải nâng chuẩn chỉ tiêu kiểm nghiệm, minh bạch nguồn gốc nguyên liệu và tối ưu ngay tiêu chuẩn cơ sở (TCCS) nếu muốn chen chân vào chuỗi cung ứng này.",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOWVlwdzgtQ0liTFhqajVKb0xzeWxPRnZOMEQ0RHVKdGZDUUgwTGZ5RlBQOHdRLW1UcFZkNWVTRU1XWjROcFkyREVIbUJFaGhEbTdJYWU2N0VNRmM5bUlRUFVKd0FvSTFMTWYtb3BVSHBISjZUckxyRnBIZ3pPbHVhMmV1bzdxb3RrS0dXamRWek9lYU5QQ2c?oc=5",
+      "pub_date": "Tue, 01 Dec 2026",
       "fetched_date": "01/12/2026"
     },
     {
       "category": "Bộ Y tế",
-      "title": "Cục An toàn thực phẩm - Bộ Y Tế - Cục An toàn thực phẩm",
-      "summary": "Hồ sơ tự công bố sản phẩm đang siết chặt, doanh nghiệp muốn thông quan nhanh buộc phải nắm ngay các thay đổi pháp lý mới nhất từ Bộ Y tế.\n\n- **Điểm cốt lõi:** Cục An toàn thực phẩm liên tục cập nhật các tiêu chuẩn kỹ thuật và chuẩn hóa quy trình tiếp nhận hồ sơ pháp chế sản phẩm.\n- **Góc nhìn thực chiến:** Doanh nghiệp cần rà soát lại chỉ tiêu kiểm nghiệm và bản TCCS, tránh tình trạng bị trả hồ sơ do lỗi biểu mẫu hoặc thiếu căn cứ pháp lý.",
-      "link": "https://news.google.com/rss/articles/CBMiNkFVX3lxTE51TURrdU5aVEgyN1RRZkh5UWhjNlY2c0QyaWxEeVFUdzNjN1N6d0RXLVJBYzRYUQ?oc=5",
-      "pub_date": "Sat, 04 Jun 2016",
+      "title": "Đổi mới quản lý an toàn thực phẩm, đáp ứng yêu cầu trong giai đoạn mới",
+      "summary": "Áp lực tuân thủ pháp chế đang gia tăng khi Bộ Y tế chính thức siết chặt quản lý an toàn thực phẩm, đòi hỏi doanh nghiệp phải đặc biệt cẩn trọng trong từng bước chuẩn bị hồ sơ pháp lý.\n\n- **Điểm cốt lõi:** Bộ Y tế đẩy mạnh đổi mới toàn diện hệ thống quản lý an toàn thực phẩm, nhằm tối ưu hóa quy trình kiểm soát và đáp ứng các tiêu chuẩn khắt khe trong giai đoạn phát triển mới.\n- **Góc nhìn thực chiến:** Doanh nghiệp cần rà soát lại toàn bộ chỉ tiêu kiểm nghiệm và chuẩn hóa hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS) để tránh rủi ro bị trả lại hoặc xử phạt khi cơ quan chức năng hậu kiểm.",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRVJWbDNvOVMweTFOYUFlaGZ2SmJYVmtMdWFCLXM4Zk5vSG95dmhockMyS3FmTE1Ob3hXcTNwT3h6ZE56Q1c0X3B6N201QWk5S3NlczFzbEJYekd2b3hhRjNNRFFPT3FNcG5saU5kRC1wTG1mbmVmdnpjVWVTQXZ5a3lNaVpUd2VDcFhOTDFfYzcwd3BJX204?oc=5",
+      "pub_date": "Tue, 01 Dec 2026",
       "fetched_date": "01/12/2026"
     },
     {
       "category": "Bộ Y tế",
-      "title": "Cục An toàn thực phẩm - Bộ Y Tế",
-      "summary": "Hồ sơ ATTP cuối năm đang siết chặt, doanh nghiệp muốn thông quan nhanh chớ bỏ qua nhịp đập pháp lý từ Bộ Y tế.\n\n- **Điểm cốt lõi:** Cục An toàn thực phẩm liên tục cập nhật các văn bản hướng dẫn mới, siết chặt tiêu chuẩn kỹ thuật và quy trình tiếp nhận hồ sơ tự công bố sản phẩm.\n- **Góc nhìn thực chiến:** Doanh nghiệp phải chuẩn hóa ngay chỉ tiêu kiểm nghiệm và bản TCCS, tránh sai sót nhỏ dẫn đến việc hồ sơ bị trả về, làm chậm tiến độ ra mắt thị trường.",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9jbE1iVHdXRW5iYnRuOGt5TEZGN2xsZ1dFbVgydmN0alZmMjNoNG1fZzlQWi10djl4Q1FSYjZtYVRSY1dGQ3B1cWxxdTYtRWgwMW5iLUFCUkY?oc=5",
-      "pub_date": "Wed, 30 Jul 2014",
+      "title": "Nghi ngộ độc thực phẩm: Tuyến xã phải báo cáo trong vòng 12 giờ",
+      "summary": "Quy định siết chặt quản lý ngộ độc thực phẩm từ tuyến cơ sở đang tạo ra sức nóng pháp lý mới mà doanh nghiệp sản xuất và dịch vụ ăn uống không thể lơ là.\n\n- **Điểm cốt lõi:** Bộ Y tế yêu cầu các cơ quan tuyến xã phải lập tức báo cáo nghi vấn ngộ độc thực phẩm trong vòng tối đa 12 giờ kể từ khi phát hiện sự việc.\n- **Góc nhìn thực chiến:** Doanh nghiệp cần kiểm soát chặt chẽ hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS) và kết quả kiểm nghiệm; bất kỳ sự cố chất lượng nào cũng sẽ kích hoạt chuỗi thanh tra đột xuất với tốc độ xử lý kỷ lục.",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPYUpLbmJPeXByQmprMWlwVVJobmw2SHM1cTA1NEdqSHU3eWtaa1llX28zV0pXQ1ZNY3ZkVC1zb3V1SjRmXzAyVTFLNENueXZPcFJpRVVobFJjbFVBcHY2bTJoeTg1WUpYVUtpSzJzaUt0eUU1OHNkMVJxX0JyWkk1Y0w5RFREUlJZbHJMMTNTS0lGaG1IbFVhcFJ3NUtrT294bkI1ZTgzbnlHWUNDQ3c?oc=5",
+      "pub_date": "Tue, 01 Dec 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "TP.HCM tổ chức lại Sở An toàn thực phẩm thành Chi cục như thế nào?",
+      "summary": "Sự dịch chuyển mô hình quản lý ATTP tại TP.HCM đòi hỏi doanh nghiệp phải đặc biệt cẩn trọng khi chuẩn bị hồ sơ pháp chế để tránh tắc nghẽn thủ tục.\n\n+ **Điểm cốt lõi:** TP.HCM tiến hành sắp xếp lại bộ máy quản lý, chuyển đổi mô hình Sở An toàn thực phẩm thành Chi cục trực thuộc theo các định hướng tinh gọn bộ máy hành chính mới nhất.\n+ **Góc nhìn thực chiến:** Thay đổi này có thể làm chậm tiến độ tiếp nhận và xử lý hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS) hay kiểm nghiệm trong giai đoạn chuyển giao, buộc doanh nghiệp phải chủ động nộp sớm.",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVEZWNmlJWUxQLWhPQWh4NzRXdXhhWEl1YUNoQjl4Y25Vd0hLR0xxMzdMQjZXeVBlUVFsVTI0aHFYU0RoSmY1WHh0eDJzRDVOTFdyb21VMUZNXzRDN1lhbzRVd0k1QmttYkphLU14MDJhbFEzeDNyb2xlY1JSTVllRm56N3htZkRFN2liNEUxeDBBOE55UlJITi1nZnB6aU1Gc3BaM2FfYjZiX3Fs?oc=5",
+      "pub_date": "Tue, 01 Dec 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Đổi mới quản lý an toàn thực phẩm, kiến tạo môi trường kinh doanh minh bạch",
+      "summary": "Làn sóng đổi mới pháp lý đang siết chặt kỷ cương nhưng mở rộng không gian phát triển cho doanh nghiệp thực phẩm, đòi hỏi người làm hồ sơ phải đặc biệt cẩn trọng để tránh rủi ro pháp lý.\n\n- **Điểm cốt lõi:** Bộ Y tế đẩy mạnh cải cách toàn diện quy chế quản lý an toàn thực phẩm, hướng tới cắt giảm thủ tục rườm rà và minh bạch hóa môi trường kinh doanh theo các tiêu chuẩn mới.\n- **Góc nhìn thực chiến:** Doanh nghiệp cần chủ động rà soát lại tiêu chuẩn cơ sở (TCCS), chuẩn hóa quy trình kiểm nghiệm và tối ưu hóa hồ sơ tự công bố sản phẩm để thích ứng nhanh với tư duy quản lý hậu kiểm.",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMlcxd2xuWnhPRGdCc3kwTlJvVTBkUTNjU2NadVJ5bG1lZG1IRUlkZkk4UlhlNDk5M3BBUWJnWl9QYnB0eG5BNGFJYUI3RHF6d2xINUVHcmdtX2JicnZNMXZvQmRnZE81YWZHTlFLam9GS3RkMmFxUmxmTU9FUTloM0VwNXVGZ2RWbjdqbWltRW1md3BFT3RfamFMVmtQUG9mSk44d2NtQ1ZvdGM?oc=5",
+      "pub_date": "Mon, 30 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "An toàn thực phẩm và truy xuất nguồn gốc, nền tảng nâng giá trị thực phẩm Việt",
+      "summary": "Cơn sốt siết chặt kỷ luật thị trường đang đẩy bài toán minh bạch nguồn gốc lên bàn làm việc của mọi doanh nghiệp thực phẩm.\n\n- **Điểm cốt lõi:** Bộ Y tế nhấn mạnh việc chuẩn hóa pháp lý và áp dụng truy xuất nguồn gốc là bệ phóng chiến lược để nâng tầm giá trị nông sản, thực phẩm Việt trên bản đồ thương mại.\n- **Góc nhìn thực chiến:** Doanh nghiệp bắt buộc phải đồng bộ hóa hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS) và kết quả kiểm nghiệm; lơ là minh bạch chuỗi cung ứng sẽ lập tức bị gạt khỏi cuộc chơi.",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOUXNVQlNOcDM0akJNSHdCNTYyYUxETUlmYjlYTEtXaFRPeWg0YnpNckNkTWVVVWpyT2Y5ajBDQTR4T0xfanNjUmxIVnlDczF2X1J4RHZPSHBYdlZmQlVBUGdodUw0MDVBT3JqTjd0MmFYUHRnbEFiMXhkY0ZhRW5XYWVCSzhGcWRlR2pPWDMtNDFRN2xpd3R6S3lJUWJxcVZlRHBoRVJ5ZnJvRy1yOHI2dC1jV041ZXoxT0lKYTRFYVRsYms1V0Rhd01fd0ZfNmM?oc=5",
+      "pub_date": "Mon, 30 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ Công Thương",
+      "title": "Đồng Tháp tăng cường thanh tra, kiểm tra thị trường, bảo vệ người tiêu dùng dịp Tết 2027",
+      "summary": "Thị trường thực phẩm cuối năm đang nóng lên từng ngày, đòi hỏi doanh nghiệp phải rà soát chặt chẽ hồ sơ pháp lý trước khi đưa hàng hóa ra lưu thông.\n\n- **Điểm cốt lõi:** Tỉnh Đồng Tháp chính thức đẩy mạnh thanh tra, kiểm tra đột xuất thị trường dịp Tết 2027, siết chặt quản lý chất lượng và nguồn gốc hàng hóa.\n- **Góc nhìn thực chiến:** Doanh nghiệp cần khẩn trương hoàn thiện thủ tục tự công bố, chuẩn bị sẵn sàng phiếu kiểm nghiệm chuẩn và nhãn mác hợp quy để tránh rủi ro bị xử phạt khi kiểm tra.",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZ0hFZkNFWFlLbTZVNk84Uk9MWVN1M3oxMmRmSEYxUWhud2tBTDZZY0tTSnNMX2I0b1FzQnhfa29rejlWMENKWXRGYmM0ZjZnWDBBVFFjV09CX2dZRkRpZm5rSWV4OVFnaTRDeEJ0NkVsaVhaZWZBZFNDdm9iSHd6QnFUUl9ucE5WbF9jMFJzdEFxV3RvWXMxNzVBUk9iOGpkVy04RnB5UHAzRGNacGc?oc=5",
+      "pub_date": "Mon, 30 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ Công Thương",
+      "title": "Bộ Công Thương quy định giới hạn an toàn thực phẩm đối với bánh snack",
+      "summary": "Siết chặt quản lý an toàn thực phẩm đối với mặt hàng bánh snack đang là tâm điểm nóng, đòi hỏi doanh nghiệp sản xuất và làm thủ tục pháp chế phải đặc biệt cẩn trọng.\n\n- **Điểm cốt lõi:** Bộ Công Thương chính thức ban hành quy định mới về giới hạn an toàn thực phẩm đối với sản phẩm bánh snack, thiết lập hành lang pháp lý chuẩn hóa các chỉ tiêu chất lượng và kiểm soát rủi ro.\n- **Góc nhìn thực chiến:** Doanh nghiệp bắt buộc phải rà soát lại toàn bộ chỉ tiêu kiểm nghiệm, cập nhật tiêu chuẩn cơ sở (TCCS) và điều chỉnh hồ sơ tự công bố sản phẩm để tránh bị từ chối hoặc thu hồi lưu thông.",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbG41S0dhYlViaVFUNDFvSFB1ZnhBMXhBMFBBcEQ2MXhEaER3UDV0QmVUSWYyTmZTVFY5Zm9ORTRWRzFldjMyR3ZYMmJSVTlEVlhELWU0amZ4QlBLV3lwTEppb19xb0NySVJsWDNndVZLbE5kbGdxNFpqdnpxMUZrYjFITDYzTWZRQ2hzcHNnQno1MXV5VlFheldNeG8wRHNOakFUUXFoMUl4UVdB?oc=5",
+      "pub_date": "Fri, 27 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ Công Thương",
+      "title": "Doanh nghiệp đồ uống trước yêu cầu mới về kiểm soát an toàn thực phẩm",
+      "summary": "Ngành đồ uống đang đối mặt với sức ép lớn khi các cơ quan quản lý siết chặt gọng kìm pháp lý về tiêu chuẩn chất lượng.\n\n- **Điểm cốt lõi:** Bộ Công Thương yêu cầu doanh nghiệp đồ uống nâng chuẩn kiểm soát ATTP, đặc biệt là việc cập nhật các tiêu chuẩn kỹ thuật mới nhất cho từng dòng sản phẩm trước khi đưa ra thị trường.\n- **Góc nhìn thực chiến:** Hồ sơ tự công bố và bản TCCS cũ nguy cơ bị vô hiệu hóa; doanh nghiệp buộc phải rà soát lại toàn bộ chỉ tiêu kiểm nghiệm và quy trình kiểm soát mối nguy để tránh rủi ro bị thu hồi sản phẩm.",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPQVpERUlIZUdJdGxBT1YxMGFuOTEybDh1T2kzcUNGbGxZWDJvTmhXV2ZmbmlQT2JOY09IVXI3anpKcUFYUm5QSUxSTGdGdmNNVFliX3REcFctRGlianl2bnRzLXd1VUpubEZMZEVybDlRemFsTHd5aG1aR3BhOXlFODNOLXhzeHp0N3J4aWpzZW9CQlVNTzFlcUhKcWZDQVJxMHdLcWR3OE41NnlGcVVUUm1yZmx2ZmU2QWVSbTRB?oc=5",
+      "pub_date": "Fri, 27 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ Công Thương",
+      "title": "Bộ Công Thương ban hành Quy chuẩn kỹ thuật quốc gia đối với bánh snack",
+      "summary": "Thị trường bánh snack chuẩn bị đón nhận bước ngoặt pháp lý lớn, đòi hỏi các doanh nghiệp thực phẩm phải nhanh chóng rà soát lại tiêu chuẩn cơ sở để tránh rủi ro khi hậu kiểm.\n\n+ **Điểm cốt lõi:** Bộ Công Thương chính thức ban hành Quy chuẩn kỹ thuật quốc gia (QCVN) đối với sản phẩm bánh snack, siết chặt các chỉ tiêu an toàn thực phẩm và giới hạn ô nhiễm.\n+ **Góc nhìn thực chiến:** Doanh nghiệp bắt buộc phải cập nhật chỉ tiêu kiểm nghiệm, điều chỉnh lại hồ sơ tự công bố và Tiêu chuẩn cơ sở (TCCS) theo QCVN mới để thông quan và lưu thị hợp pháp.",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdXFZd2tEcXJVUHNXTjRjNG9mX29jYnhkajVFN0ZqZlpfcUN0ZlRBRW5xYVNBMU1YZHpNNm5ra09XM2ItYVhBMW80RWZPVVA5ZGZXelROQ09MdThRdXlMS1JrN3dVcXZqWlJySmJFdVljNFR0YzlVSk1vd0Vfa3BpdWloRURKNnZHLUFYQ2hIUEx5U3MzenRRMWRHbGVNdUotTWRKdG5HNFV0ZzVJekE?oc=5",
+      "pub_date": "Mon, 30 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ Công Thương",
+      "title": "Bún, bánh canh, bánh cuốn, sợi hủ tiếu tươi vào diện “siết” an toàn thực phẩm",
+      "summary": "Bún, bánh canh, bánh cuốn và sợi hủ tiếu tươi chính thức bước vào tầm ngắm quản lý chặt chẽ, tạo sức ép không nhỏ cho doanh nghiệp thực phẩm khi thực thi hồ sơ pháp lý.\n\n+ **Điểm cốt lõi:** Các sản phẩm bún, bánh tươi chuẩn bị được đưa vào diện siết chặt quản lý an toàn thực phẩm, đòi hỏi tiêu chuẩn kỹ thuật khắt khe hơn từ cơ quan chức năng.\n+ **Góc nhìn thực chiến:** Doanh nghiệp phải khẩn trương rà soát lại chỉ tiêu kiểm nghiệm, hoàn thiện Tiêu chuẩn cơ sở (TCCS) và chuẩn bị hồ sơ tự công bố sản phẩm để tránh rủi ro pháp lý.",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNXBHYnU3SWlTYU9JYWRsNzhuNGVLaUtSUEtzNjcyVVBYYUlqNUFsVGtvbE5UZFg5X2ZodEhGcDVsYnRmcmRZX1l0dEFTdVN0bndsMGNORVBMN0dHMUk3Sm9HZmg4TWZUdWNlLUVIRks3ek1RLTVweUxERm9JYkJjcjdQWnExcGRXRWRkbUFqTWZTTDZxb2Voc3JkeWtfLUx5VG1tNjlKM19rV1ZPVGdRdUFmZTRMLWVXTDNLSQ?oc=5",
+      "pub_date": "Fri, 27 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ Công Thương",
+      "title": "Ban hành QCVN 33:2026/BCT đối với bún, phở tươi",
+      "summary": "Thị trường bún, phở tươi chuẩn bị đón nhận bước ngoặt pháp lý lớn, đòi hỏi doanh nghiệp sản xuất và chuyên viên pháp chế phải đặc biệt thận trọng trong chiến lược tuân thủ an toàn thực phẩm.\n\n- **Điểm cốt lõi:** Bộ Công Thương chính thức ban hành QCVN 33:2026/BCT, thiết lập chuẩn kỹ thuật quốc gia bắt buộc đối với các sản phẩm bún và phở tươi.\n- **Góc nhìn thực chiến:** Doanh nghiệp buộc phải rà soát lại chỉ tiêu kiểm nghiệm và chuẩn hóa quy trình để kịp thời cập nhật Tiêu chuẩn cơ sở (TCCS), tránh rủi ro khi làm thủ tục tự công bố.",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1TN2FFOTlSYThRa1B0Y2Z5aUpXSkQ4Ny1Ua3VEbzVVQjZhSVJtUlVwczhveFZicERFd2VOM1JxbWx1eFR4UEJyeERRMkQ2V3Y3VVhSZU1CbWF5S2MxdlcxSmtJZ0hIVERmX1BMUVJXOUUwMWJKVHNtZHBXcXRqQQ?oc=5",
+      "pub_date": "Mon, 30 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Kết nối sản xuất với tiêu thụ nông sản, thực phẩm an toàn",
+      "summary": "Trước sức nóng của siết chặt quản lý chuỗi cung ứng, hồ sơ ATTP và thủ tục pháp chế đang bước vào giai đoạn sàng lọc gắt gao.\n\n- **Điểm cốt lõi:** Bộ NN&MT đẩy mạnh định hướng liên kết chặt chẽ giữa sản xuất và tiêu thụ nông sản an toàn, gắn liền với các tiêu chuẩn kỹ thuật và kiểm soát nguồn gốc nghiêm ngặt theo các quy định hiện hành.\n- **Góc nhìn thực chiến:** Doanh nghiệp bắt buộc phải chuẩn hóa ngay chỉ tiêu kiểm nghiệm, rà soát lại Tiêu chuẩn cơ sở (TCCS) và minh bạch chuỗi cung ứng để tránh rủi ro bị từ chối hồ sơ tự công bố sản phẩm.",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQcFNnd2J3UkpSeEVmcFR6bGViZ3JKaFZ0WHVyTDJpMzBWeWpJOWphR3Fvd00tb0ozblJ5Y2RpdmpOSE9kZXdhYUZfem03SjdXLXRpZU1kOURKMUgzVC1iN1FWYlJEbDVVRm5LWElCZFpXYmxESmhFNS04SlJma01QUTdEYUhfR0xidGMyX1lKOWNNV2lj?oc=5",
+      "pub_date": "Tue, 01 Dec 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Truy xuất nguồn gốc nông sản: Minh bạch, an toàn, bảo vệ sức khoẻ người dân",
+      "summary": "Áp lực minh bạch hóa chuỗi cung ứng đang đẩy bài toán truy xuất nguồn gốc nông sản lên bàn đàm phán tối quan trọng của doanh nghiệp thực phẩm.\n\n- **Điểm cốt lõi:** Bộ NN&MT siết chặt khung pháp lý yêu cầu chuẩn hóa dữ liệu vùng trồng và mã định danh, nhằm bảo vệ sức khỏe cộng đồng và ngăn chặn hàng gian, hàng giả.\n- **Góc nhìn thực chiến:** Doanh nghiệp bắt buộc phải đồng bộ hóa hồ sơ tự công bố, kết quả kiểm nghiệm và tiêu chuẩn cơ sở (TCCS) với hệ thống truy xuất số nếu không muốn bị từ chối lưu thông.",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQcEd3SklOajRpWF9kaFJtX3JBS3ZLTDBxRUpoYktSbTIxQ3o2Z0lDUmFGSzZhOUU1bmtDZVdGM2lsa3VDUXVzTk5LQWZHMWJZWTIyRWkwQkNuSUxjWHVkV3VYOEVnRTkxTENRMGMtMVA5UlhjRVRVNWN1OUJXLURHUkdPWEg2ZmxSQlZlTGVoTmFFemhCVWZIOXk2T2Nxak5UME1RZ2VPdmZFUkZGS2s2Wmhrb01XRG81WGpjcUU4Y05ITTYwUTY4?oc=5",
+      "pub_date": "Sun, 29 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Bảo đảm nguồn cung nông sản an toàn dịp cuối năm",
+      "summary": "Áp lực chuẩn bị hồ sơ pháp lý cuối năm đang đè nặng lên doanh nghiệp khi Bộ NN&MT siết chặt quản lý chuỗi cung ứng nông sản an toàn.\n\n- **Điểm cốt lõi:** Bộ NN&MT đẩy mạnh kiểm soát nguồn gốc nông sản, yêu cầu minh bạch tiêu chuẩn kỹ thuật và truy xuất nguồn gốc ngặt nghèo trong các văn bản chỉ đạo mới nhất.\n- **Góc nhìn thực chiến:** Doanh nghiệp cần khẩn trương rà soát chỉ tiêu kiểm nghiệm, hoàn thiện bản tự công bố sản phẩm (TCCS) và chuẩn bị sẵn sàng hồ sơ lưu trữ để vượt qua các đợt thanh tra cao điểm.",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNlI5NWpfbHdWWDRRRy1VNktCYTktS05nRVZrNHVyU012NkFuUWQxSi1DWE5BRnpsVUN5UjRJNlVIYTNHNmMtS1hnaUVkdEpDQWNJeDhjcW9YMEtpV25sTkVodVpLR0NLN2d3NU9EbEVUWk1YRmxISGdtVENBQ1J3ZU5pVlFPZXpS?oc=5",
+      "pub_date": "Sun, 29 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Chuyển đổi số nâng cao chất lượng nông sản trong sản xuất nông nghiệp ở Bắc Ninh",
+      "summary": "Chuyển đổi số nông sản tại Bắc Ninh đang tạo sức ép lớn buộc doanh nghiệp phải chuẩn hóa ngay hồ sơ pháp lý từ khâu sản xuất.\n\n- **Điểm cốt lõi:** Bộ NN&MT đẩy mạnh ứng dụng số hóa truy xuất nguồn gốc và quản lý chất lượng nông sản, siết chặt kiểm soát từ gốc tới bàn ăn tại Bắc Ninh.\n- **Góc nhìn thực chiến:** Doanh nghiệp bắt buộc phải cập nhật dữ liệu minh bạch, chuẩn hóa chỉ tiêu kiểm nghiệm và hoàn thiện bản TCCS, tự công bố sản phẩm để tránh rủi ro khi hậu kiểm.",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPQ2hmQXM4R3RwcmNFaGg2bW5fZjhodV9GMUN6eUd6cVBPbEdnckhUbzJ3VmNlVElJTVRfQWQ1azNjd2ZNS1hPdTkydjgweG9xcHpJZVkxZlNQY2V2NHJJTkhYQy1ob0lncWJtNnZpUWpVdG1pMEM1Z0hXWHJFaHV3ZWVBS1dCcVpTaDVnLTFRNFU2WjZPMC1DMUdKaUdSd3lLYVVNZGM3bHg1YVRCWFBrU2ZZczhEaFI1dEJtMFZhejJxWklGRzdR?oc=5",
+      "pub_date": "Mon, 30 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Kết nối tiêu thụ hơn với hơn 3.000 sản phẩm OCOP, nông sản",
+      "summary": "Sức nóng từ hơn 3.000 sản phẩm OCOP và nông sản lên sàn giao dịch đòi hỏi doanh nghiệp phải đặc biệt chuẩn hóa hồ sơ pháp lý để đón đầu làn sóng tiêu thụ.\n\n- **Điểm cốt lõi:** Bộ Nông nghiệp và Môi trường đẩy mạnh kết nối tiêu thụ quy mô lớn, đặt ra yêu cầu khắt khe về minh bạch nguồn gốc và chuẩn hóa chất lượng nông sản.\n- **Góc nhìn thực chiến:** Doanh nghiệp cần nhanh chóng hoàn thiện bản tự công bố, chuẩn hóa Tiêu chuẩn cơ sở (TCCS) và kiểm nghiệm định kỳ để sản phẩm OCOP đủ điều kiện lưu thông bền vững trên thị trường.",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQR0w5Y09DbFQ4SnFUMk5wT3BmLWVWazhKZEY4aHJOYU1LMVotX1QtRzRiWDQ5MHlSVUhYcEZ4NDZkQ0RFVF9lRFRtdjJ4U2tVN1NrU1RLYnpKQUE4dkk5MlVqM2I0ZDQzYVhlVDRUUmVsejNDeXhlQlU2aEVlX2Vac2EtTm1aWUFNeTVYbWtiQWNQUVh1NFk4WFhFbm81VnNMU1VWLW1qMjk2Znc?oc=5",
+      "pub_date": "Mon, 30 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Vietnamin 70 miljardin dollarin ruokamarkkinat: Siirtyminen määrästä arvoon.",
+      "summary": "Thị trường nông lương 70 tỷ USD của Việt Nam đang chuyển dịch mạnh mẽ từ số lượng sang giá trị, đặt ra bài toán tuân thủ khắt khe hơn cho doanh nghiệp thực phẩm.\n\n- **Điểm cốt lõi:** Định hướng siết chặt quản lý chất lượng và minh bạch chuỗi cung ứng theo tiêu chuẩn quốc tế từ các cơ quan quản lý.\n- **Góc nhìn thực chiến:** Doanh nghiệp phải chuẩn hóa ngay chỉ tiêu kiểm nghiệm, hoàn thiện hồ sơ TCCS và tự công bố sản phẩm gắn liền với truy xuất nguồn gốc để tránh rủi ro pháp lý.",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxONGtFTWR1blozYUpYSDBzaEx3UF9RdFVzMjlJQWxxSjFiQVpoMGFEbWlVRXUyOXVHUGRULUE3UUhDTEliQW9pUHlBdDlpRW9qTXBmSzhETEk1WXBQLTdEWml0eHlyakt2UVlKbkstVXRiMlBRX1FIcDk4cGxfa1oyNFNCa2ROQ1dwV2ZJN3EyMEZhejZsQlhqNWwzWmFqYXdsT2xFa20xVQ?oc=5",
+      "pub_date": "Mon, 30 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "VNPAY và 4 ngân hàng dành 2.027 suất hỗ trợ chi phí đặt vé máy bay dịp Tết",
+      "summary": "Mùa cao sản xuất Tết Ất Tỵ đang đến gần, doanh nghiệp thực phẩm không chỉ tất bật chuẩn bị nguồn hàng mà còn phải đặc biệt lưu tâm đến các chương trình kích cầu, khuyến mại đi kèm.\n\n- **Điểm cốt lõi:** VNPAY phối hợp cùng 4 ngân hàng lớn triển khai gói an sinh và hỗ trợ 2.027 suất chi phí đặt vé máy bay dịp Tết, mở ra cơ hội lớn cho chuỗi cung ứng logistics và nhân sự ngành thực phẩm tối ưu chi phí đi lại.\n- **Góc nhìn thực chiến:** Khi triển khai các chương trình tri ân, khuyến mại hoặc tặng quà Tết gắn liền với sản phẩm, doanh nghiệp phải rà soát kỹ quy định pháp luật về xúc tiến thương mại, nhãn hàng hóa và tự công bố sản phẩm để tránh rủi ro pháp lý.",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQYndNZWttT3VfbHNjdFUtWDJ6S2FobjBqNEttXzVhTmRUVGhQWFUwRnlEbVMzUXY0R2ptUnRZekhmZzRueFozTFltLXJaQmZra2dfWncyNVFkVHRpZGJObFB1bDk3UDdubkV2WUpxeUJKNGV6V3lpdnRZemdYMDVUeWZqaEU4dHg0RkI4eGVwTXZ5SFpfejljczRlLTVLNFpMNEltWlVfREFpb3NPQnN5OGJzSUU4NlFNQnQ0UVRn?oc=5",
+      "pub_date": "Fri, 27 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "TKV chi hơn 30 tỷ đồng chăm lo Tết Nguyên đán cho người lao động",
+      "summary": "Mùa cao điểm Tết Nguyên đán cận kề, doanh nghiệp thực phẩm cần đặc biệt lưu ý các thủ tục pháp chế để đảm bảo chuỗi cung ứng thông suốt và tuân thủ chặt chẽ quy định pháp luật.\n\n+ **Điểm cốt lõi:** Tập đoàn Công nghiệp Than - Khoáng sản Việt Nam (TKV) chi hơn 30 tỷ đồng chăm lo Tết cho người lao động, đồng thời siết chặt quản lý phúc lợi và an sinh tại các đơn vị thành viên.\n+ **Góc nhìn thực chiến:** Dù đây là chính sách nội bộ, các doanh nghiệp thực phẩm cần chủ động rà soát quy chuẩn kỹ thuật (TCCS), hoàn thiện hồ sơ tự công bố sản phẩm và kiểm nghiệm định kỳ để tránh ùn tắc thủ tục hành chính trong giai đoạn cao điểm cuối năm.",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbUp1djNBWHk0bXBkNTN4R3dVblZIOUE2TUx3UmE4VkxqWldYdjllOURVUkk1dEhuUWkyWTVqN2V1VGctLU9tT05RS19YZ1pSNS1YVHozSXczWVQwb3BVNnRoYnVtNEVmNjI3ajVGVGhGUlY3b1FIeWlmQUY0bTRsLUlFZ0ZtV2J4NEZyZ1hBV3lkbmVFLWh4cDRFbFNkZGdrZzB5b28xYzlObU5oQUVpakNNcw?oc=5",
+      "pub_date": "Wed, 25 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Tổng Bí thư, Chủ tịch nước Tô Lâm tiếp Thủ tướng Thái Lan Anutin Charnvirakul",
+      "summary": "Động thái ngoại giao cấp cao mở ra cơ hội lớn cho doanh nghiệp thực phẩm, đòi hỏi nhà sản xuất phải nhanh chóng chuẩn bị sẵn sàng hồ sơ pháp lý đón đầu làn sóng hợp tác mới.\n\n- **Điểm cốt lõi:** Lãnh đạo cấp cao Việt Nam và Thái Lan thống nhất thúc đẩy thương mại song phương, trong đó trọng tâm là tháo gỡ rào cản kỹ thuật và tạo thuận lợi cho nông thủy sản, thực phẩm chế biến lưu thông chính ngạch.\n- **Góc nhìn thực chiến:** Doanh nghiệp cần khẩn trương hoàn thiện tiêu chuẩn cơ sở (TCCS), chuẩn hóa hồ sơ tự công bố và kiểm nghiệm định kỳ để tận dụng cơ hội xuất nhập khẩu, tránh rủi ro bị giữ hàng do thiếu minh bạch pháp lý.",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbTdZVmktWUNjS2doejY5Uk9wSzVicGJsUnFvbWtkMFJMSV9ZdlpVZlZmUWl6MVZLMDhIM0RtbS0zNFZJTklOOUE0QjlPWDVBa3F2aWJFb3NhTjEtVFNQSTh0OGtXQklQb1AyWXYtN0RKVl90ZVEtd1NMTm96VTB5S3UxdlV6LWZ4QXJkeEVTZzRIZGFsWDRUbDVrb3lHV1FyNlVwYkV4X05vclFmT3BHMGgxN3R2R1BDME1UdVA0bmx6SUk?oc=5",
+      "pub_date": "Sun, 29 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Công văn 8932/BYT-TCCB về thực hiện chế độ phụ cấp ưu đãi nghề tại Nghị định 350/2026/NĐ-CP có nội dung nào?",
+      "summary": "Làn sóng siết chặt kỷ luật hành chính trong ngành y tế và thực phẩm đang đòi hỏi các doanh nghiệp phải cực kỳ nhạy bén với thông tin pháp lý mới nhất.\n\n* **Điểm cốt lõi:** Công văn 8932/BYT-TCCB chính thức hướng dẫn triển khai chế độ phụ cấp ưu đãi nghề theo Nghị định 350/2026/NĐ-CP, tác động trực tiếp đến quyền lợi của đội ngũ cán bộ trực tiếp làm công tác quản lý và kiểm tra an toàn thực phẩm.\n* **Góc nhìn thực chiến:** Thay đổi này đòi hỏi các cơ sở sản xuất và đơn vị dịch vụ pháp chế cần rà soát lại nhân sự phụ trách kiểm nghiệm, tự công bố sản phẩm để đảm bảo tuân thủ đầy đủ các chuẩn mực nhân sự theo quy định mới.",
+      "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNMGx6SjFYaV93T0htWE5xdE1jTUZKUDllT2dUVUtpbDhDQXFwWlVpSmlnYnpQRVE0WHdkTFBrX2NPY3hkRkt1blo1eUtpbWNnck4yTmF1RzJ1WmZJenNvQlZJdWJzUjI5eHAyQUNROE43Rk9FNmtIUUMwVkxhTzA5VjhQSkJ4dUVPMHBHanMxa2lURF9sUEJXY3lHY0pwcFFzUmxzcUhob2tBeTQ3ZmpmLVhlZ21iYWNvU2RhTTk1bG1sbUw3UktSWWdvWE16Qjdnc2VjZHJCSlR6UFZzRlF5NmpmNTNMd2ZVN0YyR1Y4T0dfU3NHa2d0WQ?oc=5",
+      "pub_date": "Thu, 26 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Quyết định 3825/QĐ-UBND Đắk Lắk 2026 công bố danh mục thủ tục hành chính tái cấu trúc lĩnh vực an toàn thực phẩm",
+      "summary": "Cộng đồng doanh nghiệp thực phẩm tại Đắk Lắk cần đặc biệt lưu tâm đến bước ngoặt pháp lý mới khi địa phương vừa chính thức tinh gọn quy trình thủ tục.\n\n+ **Điểm cốt lõi:** UBND tỉnh Đắk Lắk vừa ban hành Quyết định 3825/QĐ-UBND phê duyệt danh mục thủ tục hành chính được tái cấu trúc thuộc lĩnh vực an toàn thực phẩm.\n+ **Góc nhìn thực chiến:** Động thái này đòi hỏi doanh nghiệp phải rà soát lại toàn bộ hồ sơ tự công bố sản phẩm và tiêu chuẩn cơ sở (TCCS), cập nhật ngay biểu mẫu mới để tránh tình trạng ách tắc khi nộp cơ quan chức năng.",
+      "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPQUlFbVFrRXV5VFpWbi1jUW40UVl6SnNyTi1BTVQ0TGVlOEtadEpkNlFLMk9FeGNCaUQ1TFpFUzZ3YlQ3TzhUeU0tNmNvV2dpWHVlLXhDZlVXXzdRUHJqczZhY1ZHdGNZakk3RGV2Z2VRdXRSdmVOM2Z4V0U3RDVmcWoxVklYUGV6T3RYcFhWQmlLRzZQVThMUUlZY3BDYUFHMkp4V3JxOXNOLTZqYUt0QUlaT05KTEVkcTQ4SXEzZnlnSmRZRzVQelo0QjJOMmFuZ3FOLXNURURQYm5tSGhPVExCRHBhT3dpQmNndm04REptOTA?oc=5",
+      "pub_date": "Mon, 30 Nov 2026",
+      "fetched_date": "01/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Đẩy mạnh kiểm tra an toàn thực phẩm đối với sản phẩm OCOP",
+      "summary": "Làn sóng siết chặt quản lý đang đổ dồn về nông sản và đặc sản vùng miền, đặt ra thách thức lớn cho các chủ thể khi bước chân vào thị trường.\n\n+ **Điểm cốt lõi:** Cơ quan chức năng đẩy mạnh thanh kiểm tra toàn diện chuỗi cung ứng sản phẩm OCOP, yêu cầu minh bạch hóa nguồn gốc và tiêu chuẩn kỹ thuật.\n+ **Góc nhìn thực chiến:** Doanh nghiệp phải chuẩn hóa ngay bộ hồ sơ TCCS, kết quả kiểm nghiệm và tự công bố sản phẩm, tránh tình trạng bị đình chỉ lưu thông do lơ là hậu kiểm.",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPX0I3RVdhZ2E2NHZheTAtd3ZLS2I1RGY3X1o5NWd6ME1vendobmlNUU9LeGhGRlBER3dIU0t5WExlWktVWGR6Zk45bDJVZWs3R3JuV2htQWJtdFhaLW5JYjU0OGhhRlRLc01WOVhZeDRoUnZkMHgtZk52MEE0QVNoTmFVN2gxbXBjRUlqdWk0Q3FHSE9Ra25GVEpTdzh1cXlEUWw1bF9mUHNnTEc5ZGdv?oc=5",
+      "pub_date": "Fri, 27 Nov 2026",
       "fetched_date": "01/12/2026"
     },
     {
