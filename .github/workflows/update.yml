@@ -2,27 +2,37 @@ name: Tu dong cap nhat ban tin ATTP
 
 on:
   schedule:
-    - cron: '30 0 * * *' # 07:30 sáng giờ Việt Nam
-  workflow_dispatch:     # Cho phép bấm chạy tay bất cứ lúc nào
+    # Chạy lúc 00:00 UTC (07:00 sáng VN) và 06:30 UTC (13:30 chiều VN) hàng ngày
+    - cron: '0 0 * * *'
+    - cron: '30 6 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  update-news:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install requests beautifulsoup4 google-genai
-      - env:
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4 google-genai
+
+      - name: Run scraper
+        env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scraper.py
-      - run: |
-          git config --local user.email "bot@github.com"
+
+      - name: Commit and push data
+        run: |
+          git config --local user.email "action@github.com"
           git config --local user.name "ATTP News Bot"
           git add data.json
-          git commit -m "Cap nhat ban tin sang" || exit 0
-          git push
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Cap nhat ban tin ATTP tu dong" && git push)
