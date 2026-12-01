@@ -3,13 +3,16 @@ import json
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 import requests
 from bs4 import BeautifulSoup
 from google import genai
 from google.genai import types
 
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+
+# Múi giờ Việt Nam (UTC+7)
+VN_TZ = timezone(timedelta(hours=7))
 
 MODEL_PRIORITY = [
     "gemini-4-hydrogen",
@@ -21,19 +24,19 @@ MODEL_PRIORITY = [
 SOURCES = [
     {
         "category": "Bộ Y tế",
-        "query": '(site:moh.gov.vn OR site:vfa.gov.vn) ("an toàn thực phẩm" OR "thông tư" OR "quy chuẩn" OR "công bố") when:14d'
+        "query": '(site:moh.gov.vn OR site:vfa.gov.vn OR "Cục An toàn thực phẩm" OR "Bộ Y tế") ("an toàn thực phẩm" OR "thông tư" OR "QCVN" OR "công bố") when:7d'
     },
     {
         "category": "Bộ Công Thương",
-        "query": 'site:moit.gov.vn ("an toàn thực phẩm" OR "thông tư" OR "nghị định" OR "QCVN") when:14d'
+        "query": '(site:moit.gov.vn OR "Bộ Công Thương") ("an toàn thực phẩm" OR "thông tư" OR "nghị định" OR "QCVN" OR "xuất xứ") when:7d'
     },
     {
         "category": "Bộ NN & Môi trường",
-        "query": 'site:mae.gov.vn ("an toàn thực phẩm" OR "nông sản" OR "thông tư" OR "kiểm dịch") when:14d'
+        "query": '(site:mae.gov.vn OR "Bộ Nông nghiệp và Môi trường") ("an toàn thực phẩm" OR "nông sản" OR "thông tư" OR "kiểm dịch" OR "TCVN") when:7d'
     },
     {
         "category": "Văn bản Pháp luật",
-        "query": 'site:thuvienphapluat.vn ("an toàn thực phẩm" OR "công bố sản phẩm" OR "QCVN" OR "TCVN") when:14d'
+        "query": '(site:thuvienphapluat.vn OR site:luatvietnam.vn OR site:chinhphu.vn) ("an toàn thực phẩm" OR "tự công bố" OR "QCVN" OR "TCVN" OR "nhãn hàng hóa") when:7d'
     }
 ]
 
@@ -68,10 +71,10 @@ def extract_clean_paragraphs(url):
 
 def summarize_with_gemini(title, paragraphs, source_name):
     raw_content = "\n".join(paragraphs)[:2800]
-    fallback_text = "\n".join([f"• {p}" for p in paragraphs[:2]]) if paragraphs else "• Văn bản pháp quy mới cập nhật từ cổng thông tin chính thức. Bấm 'Đọc văn bản gốc' bên dưới để xem toàn văn."
+    fallback_text = "\n".join([f"• {p}" for p in paragraphs[:2]]) if paragraphs else "• Văn bản pháp quy mới cập nhật. Bấm 'Đọc văn bản gốc' bên dưới để xem toàn văn."
 
     prompt = f"""Bạn là biên tập viên sắc sảo chuyên ngành An toàn thực phẩm (ATTP) và pháp chế công bố sản phẩm tại Việt Nam.
-Hãy tóm tắt thông tin sau thành bản điểm báo buổi sáng cuốn hút, mạch lạc, dễ đọc (khoảng 75-95 từ).
+Hãy tóm tắt thông tin sau thành bản điểm báo cuốn hút, mạch lạc, dễ đọc (khoảng 75-95 từ).
 
 Nguồn: {source_name}
 Tiêu đề: {title}
@@ -96,7 +99,6 @@ Tuyệt đối không chào hỏi, viết trọn vẹn đầy đủ câu."""
                 )
             )
             result = (response.text or "").strip()
-            # Chỉ chấp nhận nếu AI trả về đầy đủ nội dung (> 40 ký tự)
             if len(result) > 40:
                 return result, model_name
         except Exception:
@@ -107,7 +109,6 @@ Tuyệt đối không chào hỏi, viết trọn vẹn đầy đủ câu."""
 
 def fetch_news():
     old_articles = load_existing_articles()
-    # Dọn sạch các bài cũ bị lỗi, bài rỗng hoặc bị cắt cụt (< 60 ký tự) để cào lại cho đầy đủ
     valid_old = [
         a for a in old_articles
         if len(a.get("summary", "").strip()) >= 60
@@ -115,7 +116,7 @@ def fetch_news():
         and not a.get("summary", "").startswith("•")
     ]
     seen_titles = {a["title"] for a in valid_old}
-    today_str = datetime.now().strftime("%d/%m/%Y")
+    today_str = datetime.now(VN_TZ).strftime("%d/%m/%Y")
     new_articles = []
     used_models = set()
 
@@ -127,7 +128,8 @@ def fetch_news():
             resp = requests.get(rss_url, timeout=15)
             root = ET.fromstring(resp.content)
 
-            for item in root.findall(".//item")[:4]:
+            # Quét tới 8 tin mỗi nguồn để không bỏ sót văn bản mới
+            for item in root.findall(".//item")[:8]:
                 title = item.find("title").text or ""
                 link = item.find("link").text or ""
                 pub_date = item.find("pubDate").text or ""
@@ -149,18 +151,18 @@ def fetch_news():
                     "pub_date": pub_date[:16],
                     "fetched_date": today_str
                 })
-                time.sleep(4)
+                time.sleep(3)
 
         except Exception as e:
             print(f"Lỗi nguồn {src['category']}: {e}")
 
-    combined = (new_articles + valid_old)[:300]
+    combined = (new_articles + valid_old)[:400]
     return combined, len(new_articles), list(used_models)
 
 if __name__ == "__main__":
     articles, new_count, used_models = fetch_news()
     output = {
-        "updated_at": datetime.now().strftime("%H:%M ngày %d/%m/%Y"),
+        "updated_at": datetime.now(VN_TZ).strftime("%H:%M ngày %d/%m/%Y"),
         "models_used": used_models,
         "new_today": new_count,
         "articles": articles
