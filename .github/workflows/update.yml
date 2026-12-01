@@ -23,7 +23,9 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install requests beautifulsoup4 google-genai
+        run: |
+          pip install requests beautifulsoup4 google-genai playwright
+          playwright install chromium
 
       - name: Run scraper
         env:
