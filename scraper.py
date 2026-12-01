@@ -2,12 +2,14 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import json
 import os
+import re
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup
 from google import genai
 from google.genai import types
+from playwright.sync_api import sync_playwright
 import requests
 
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
@@ -21,7 +23,6 @@ MODEL_PRIORITY = [
     "gemini-3.8-flash",
 ]
 
-# Dùng toán tử intitle: để ép Google chỉ tìm bài có từ khóa ngay trên tiêu đề
 SOURCES = [
     {
         "category": "Bộ Y tế",
@@ -51,13 +52,13 @@ SOURCES = [
         "category": "Văn bản Pháp luật",
         "query": (
             '(site:thuvienphapluat.vn OR site:luatvietnam.vn OR'
-            ' site:chinhphu.vn) (intitle:"an toàn thực phẩm" OR intitle:"thực'
-            ' phẩm" OR intitle:"tự công bố" OR intitle:"QCVN" OR intitle:"TCVN")'
+            ' site:chinhphu.vn OR site:congbao.chinhphu.vn) (intitle:"an toàn'
+            ' thực phẩm" OR intitle:"thực phẩm" OR intitle:"tự công bố" OR'
+            ' intitle:"QCVN" OR intitle:"TCVN")'
         ),
     },
 ]
 
-# Lớp 1: Tiêu đề bắt buộc phải chứa ít nhất 1 từ khóa chuyên ngành
 FOOD_KEYWORDS = [
     "thực phẩm",
     "attp",
@@ -118,14 +119,15 @@ def is_food_related(title):
     return any(kw in t for kw in FOOD_KEYWORDS)
 
 
-def load_existing_articles():
+def load_existing_data():
     if os.path.exists("data.json"):
         try:
             with open("data.json", "r", encoding="utf-8") as f:
-                return json.load(f).get("articles", [])
+                data = json.load(f)
+                return data.get("articles", []), data.get("upcoming_docs", [])
         except Exception:
-            return []
-    return []
+            return [], []
+    return [], []
 
 
 def is_recent_article(pub_date_str, max_days=7):
@@ -223,9 +225,143 @@ Tuyệt đối không chào hỏi."""
     return fallback_text, "fallback_sapo"
 
 
+def analyze_doc_effectiveness(title, raw_text):
+    """Dùng Gemini bóc tách chính xác ngày có hiệu lực và tóm tắt ngắn gọn văn bản."""
+    prompt = f"""Trích xuất thông tin hiệu lực của văn bản pháp luật sau:
+Tiêu đề: {title}
+Nội dung trích xuất: {raw_text[:2500]}
+
+YÊU CẦU TRẢ VỀ ĐÚNG ĐỊNH DẠNG JSON (không bọc markdown ```json):
+{{
+  "is_food": true hoặc false (chỉ true nếu liên quan thực phẩm, đồ uống, nông/thủy sản, bao bì, ghi nhãn, kiểm nghiệm, QCVN, TCVN, ATTP),
+  "effect_date": "DD/MM/YYYY" (ngày văn bản bắt đầu có hiệu lực thi hành; nếu không tìm thấy hoặc đã hết hiệu lực thì ghi "UNKNOWN"),
+  "note": "Tóm tắt 1 câu ngắn gọn (dưới 35 từ) về điểm thay đổi quan trọng nhất doanh nghiệp thực phẩm cần chuẩn bị trước ngày hiệu lực."
+}}"""
+
+    for model_name in MODEL_PRIORITY:
+        try:
+            res = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    max_output_tokens=512, temperature=0.1
+                ),
+            )
+            cleaned = (res.text or "").strip().replace("```json", "").replace("```", "").strip()
+            return json.loads(cleaned)
+        except Exception:
+            time.sleep(1.5)
+            continue
+    return {"is_food": False, "effect_date": "UNKNOWN", "note": ""}
+
+
+def fetch_upcoming_effective_docs(existing_upcoming):
+    """Quét văn bản sắp có hiệu lực từ thuvienphapluat.vn và congbao.chinhphu.vn."""
+    today = datetime.now(VN_TZ).date()
+    candidates = []
+
+    # 1. Quét Công báo Chính phủ (congbao.chinhphu.vn)
+    try:
+        cb_url = "[https://congbao.chinhphu.vn/tim-kiem-van-ban?q=th%E1%BB%B1c+ph%E1%BA%A9m](https://congbao.chinhphu.vn/tim-kiem-van-ban?q=th%E1%BB%B1c+ph%E1%BA%A9m)"
+        headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+        resp = requests.get(cb_url, headers=headers, timeout=15)
+        soup = BeautifulSoup(resp.text, "html.parser")
+        for a in soup.find_all("a", href=True):
+            t = a.get_text(" ", strip=True)
+            href = a["href"]
+            if len(t) > 25 and is_food_related(t) and ("van-ban" in href or "cong-bao" in href):
+                full_link = href if href.startswith("http") else f"[https://congbao.chinhphu.vn](https://congbao.chinhphu.vn){href}"
+                candidates.append({"title": t, "link": full_link, "source": "Công báo Chính phủ"})
+    except Exception as e:
+        print(f"Lỗi quét Công báo: {e}")
+
+    # 2. Quét Thư viện Pháp luật qua Playwright (lọc trạng thái sắp có hiệu lực)
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(
+                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+                locale="vi-VN",
+            )
+            page = context.new_page()
+            # Tìm kiếm từ khóa "thực phẩm" trên Thư viện Pháp luật
+            tvpl_url = "[https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=th%E1%BB%B1c%20ph%E1%BA%A9m&match=True&area=0](https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=th%E1%BB%B1c%20ph%E1%BA%A9m&match=True&area=0)"
+            page.goto(tvpl_url, timeout=30000, wait_until="domcontentloaded")
+            page.wait_for_timeout(3000)
+
+            soup = BeautifulSoup(page.content(), "html.parser")
+            for item in soup.select(".content-0, .content-1")[:15]:
+                title_tag = item.select_one(".nqTitle a")
+                if not title_tag:
+                    continue
+                t = title_tag.get_text(" ", strip=True)
+                href = title_tag.get("href", "")
+                block_text = item.get_text(" ", strip=True)
+                if is_food_related(t):
+                    full_link = href if href.startswith("http") else f"[https://thuvienphapluat.vn](https://thuvienphapluat.vn){href}"
+                    candidates.append({
+                        "title": t,
+                        "link": full_link,
+                        "source": "Thư viện Pháp luật",
+                        "snippet": block_text,
+                    })
+            browser.close()
+    except Exception as e:
+        print(f"Lỗi quét TVPL bằng Playwright: {e}")
+
+    # Gom danh sách ứng viên + kiểm tra lại các văn bản đã lưu trước đó để cập nhật số ngày đếm ngược
+    merged_map = {doc["title"]: doc for doc in existing_upcoming}
+
+    for cand in candidates[:12]:
+        title = cand["title"]
+        if title in merged_map:
+            continue
+        snippet = cand.get("snippet", "")
+        if not snippet:
+            paras = extract_clean_paragraphs(cand["link"])
+            snippet = " ".join(paras)
+
+        # Thử bắt nhanh ngày hiệu lực bằng Regex trước khi gọi AI
+        date_match = re.search(
+            r"(?:có hiệu lực|hiệu lực thi hành|áp dụng)\s*(?:kể\s*)?(?:từ\s*ngày\s*)?(\d{1,2}/\d{1,2}/\d{4})",
+            snippet.lower(),
+        )
+        info = analyze_doc_effectiveness(title, snippet)
+        if not info.get("is_food"):
+            continue
+
+        eff_str = info.get("effect_date", "UNKNOWN")
+        if eff_str == "UNKNOWN" and date_match:
+            eff_str = date_match.group(1)
+
+        if eff_str != "UNKNOWN":
+            merged_map[title] = {
+                "title": title,
+                "link": cand["link"],
+                "source": cand["source"],
+                "effect_date": eff_str,
+                "note": info.get("note", ""),
+            }
+
+    # Tính toán lại số ngày còn lại cho toàn bộ danh sách (giữ lại văn bản có hiệu lực trong vòng 0 -> 14 ngày tới)
+    active_upcoming = []
+    for doc in merged_map.values():
+        try:
+            eff_dt = datetime.strptime(doc["effect_date"], "%d/%m/%Y").date()
+            days_left = (eff_dt - today).days
+            if 0 <= days_left <= 14:
+                doc["days_left"] = days_left
+                doc["is_urgent_7d"] = days_left <= 7
+                active_upcoming.append(doc)
+        except Exception:
+            continue
+
+    active_upcoming.sort(key=lambda x: x["days_left"])
+    return active_upcoming
+
+
 def fetch_news():
-    old_articles = load_existing_articles()
-    # Lọc bỏ cả các bài lạc đề đã lỡ lưu từ trước
+    old_articles, old_upcoming = load_existing_data()
     valid_old = [
         a
         for a in old_articles
@@ -243,7 +379,7 @@ def fetch_news():
 
     for src in SOURCES:
         encoded_query = urllib.parse.quote(src["query"])
-        rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=vi&gl=VN&ceid=VN:vi&scoring=n"
+        rss_url = f"[https://news.google.com/rss/search?q=](https://news.google.com/rss/search?q=){encoded_query}&hl=vi&gl=VN&ceid=VN:vi&scoring=n"
 
         try:
             resp = requests.get(rss_url, timeout=15)
@@ -276,7 +412,6 @@ def fetch_news():
                     clean_title, paragraphs, src["category"]
                 )
 
-                # Lớp 2: Nếu AI đánh giá không liên quan thì bỏ qua luôn
                 if summary == "SKIP":
                     continue
 
@@ -295,16 +430,18 @@ def fetch_news():
         except Exception as e:
             print(f"Lỗi nguồn {src['category']}: {e}")
 
+    upcoming_docs = fetch_upcoming_effective_docs(old_upcoming)
     combined = (new_articles + valid_old)[:400]
-    return combined, len(new_articles), list(used_models)
+    return combined, len(new_articles), list(used_models), upcoming_docs
 
 
 if __name__ == "__main__":
-    articles, new_count, used_models = fetch_news()
+    articles, new_count, used_models, upcoming_docs = fetch_news()
     output = {
         "updated_at": datetime.now(VN_TZ).strftime("%H:%M ngày %d/%m/%Y"),
         "models_used": used_models,
         "new_today": new_count,
+        "upcoming_docs": upcoming_docs,
         "articles": articles,
     }
     with open("data.json", "w", encoding="utf-8") as f:
