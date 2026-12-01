@@ -3,34 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bản Tin Pháp Luật ATTP Sáng Nay</title>
+    <title>Bản Tin Pháp Luật ATTP</title>
     <link rel="icon" type="image/jpeg" href="Logo%20IFT.jpg">
-<link rel="apple-touch-icon" href="Logo%20IFT.jpg">
+    <link rel="apple-touch-icon" href="Logo%20IFT.jpg">
     <style>
         :root {
-            --bg: #f8f9fa;
-            --card: #ffffff;
-            --text: #1a1a1a;
-            --muted: #666666;
-            --accent: #0f62fe;
-            --border: #e5e7eb;
+            --bg: #f8f9fa; --card: #ffffff; --text: #1a1a1a;
+            --muted: #666666; --accent: #0f62fe; --border: #e5e7eb;
         }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            margin: 0;
-            padding: 20px 16px;
+            background-color: var(--bg); color: var(--text);
+            line-height: 1.6; margin: 0; padding: 20px 16px;
         }
-        .container { max-width: 720px; margin: 0 auto; }
+        .container { max-width: 760px; margin: 0 auto; }
         header {
-            border-bottom: 2px solid var(--text);
-            padding-bottom: 16px;
-            margin-bottom: 20px;
+            border-bottom: 2px solid var(--text); padding-bottom: 16px; margin-bottom: 20px;
+            display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
         }
-        h1 { font-size: 26px; margin: 0 0 8px 0; letter-spacing: -0.5px; }
-        .meta { font-size: 14px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+        .header-left { display: flex; align-items: center; gap: 14px; }
+        .header-logo { width: 48px; height: 48px; object-fit: contain; border-radius: 8px; }
+        h1 { font-size: 24px; margin: 0 0 4px 0; letter-spacing: -0.5px; }
+        .meta { font-size: 13px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+        
+        /* Nút cập nhật ngay */
+        .refresh-btn {
+            background: var(--accent); color: #fff; border: none;
+            padding: 9px 15px; border-radius: 8px; font-size: 13px; font-weight: 600;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+            transition: opacity 0.2s; white-space: nowrap;
+        }
+        .refresh-btn:hover { opacity: 0.9; }
+        .refresh-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        
+        .status-banner {
+            display: none; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
+            padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px;
+        }
+
+        .controls { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+        .search-box {
+            flex: 1; min-width: 220px; padding: 10px 14px;
+            border: 1px solid var(--border); border-radius: 8px;
+            font-size: 14px; background: var(--card);
+        }
+        .date-select {
+            padding: 10px 14px; border: 1px solid var(--border);
+            border-radius: 8px; font-size: 14px; background: var(--card); cursor: pointer;
+        }
         .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 16px; }
         .filter-btn {
             background: var(--card); border: 1px solid var(--border);
@@ -43,87 +63,216 @@
             border-radius: 10px; padding: 20px; margin-bottom: 16px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.03);
         }
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
         .badge {
-            display: inline-block; font-size: 11px; font-weight: 700;
-            text-transform: uppercase; color: var(--accent);
-            background: #edf5ff; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            color: var(--accent); background: #edf5ff; padding: 3px 8px; border-radius: 4px;
         }
+        .fetched-tag { font-size: 12px; color: var(--muted); }
         .article-title { font-size: 18px; font-weight: 700; margin: 0 0 12px 0; color: var(--text); }
         .summary { font-size: 15px; color: #333; margin-bottom: 16px; white-space: pre-line; }
         .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0f0f0; padding-top: 12px; }
         .date { font-size: 12px; color: var(--muted); }
-        .read-link {
-            font-size: 13px; font-weight: 600; color: var(--accent);
-            text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
-        }
+        .read-link { font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
         .read-link:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
 <div class="container">
     <header>
-        <h1>Bản Tin Pháp Luật ATTP</h1>
-        <div class="meta">
-            <span id="updated-time">Đang tải dữ liệu...</span>
-            <span>•</span>
-            <span id="read-time">~5 phút đọc</span>
+        <div class="header-left">
+            <img src="Logo%20IFT.jpg" alt="IFT Logo" class="header-logo" onerror="this.style.display='none'">
+            <div>
+                <h1>Bản Tin Pháp Luật ATTP</h1>
+                <div class="meta">
+                    <span id="updated-time">Đang tải...</span>
+                    <span>•</span>
+                    <span id="total-count">0 văn bản lưu trữ</span>
+                </div>
+            </div>
         </div>
+        <button id="sync-btn" class="refresh-btn" onclick="triggerUpdate()">🔄 Quét tin mới ngay</button>
     </header>
 
-    <div class="filters" id="filter-bar">
-        <button class="filter-btn active" onclick="filterNews('Tất cả', this)">Tất cả</button>
-        <button class="filter-btn" onclick="filterNews('Bộ Y tế', this)">Bộ Y tế</button>
-        <button class="filter-btn" onclick="filterNews('Bộ Công Thương', this)">Bộ Công Thương</button>
-        <button class="filter-btn" onclick="filterNews('Bộ NN & Môi trường', this)">Bộ NN & Môi trường</button>
-        <button class="filter-btn" onclick="filterNews('Văn bản Pháp luật', this)">Thư viện Pháp luật</button>
+    <div id="status-banner" class="status-banner"></div>
+
+    <div class="controls">
+        <input type="text" id="search-input" class="search-box" placeholder="🔍 Tìm theo số hiệu, từ khóa (VD: QCVN, phụ gia, nhãn...)" oninput="applyFilters()">
+        <select id="date-filter" class="date-select" onchange="applyFilters()">
+            <option value="ALL">📅 Tất cả các ngày</option>
+        </select>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="setCategory('Tất cả', this)">Tất cả</button>
+        <button class="filter-btn" onclick="setCategory('Bộ Y tế', this)">Bộ Y tế</button>
+        <button class="filter-btn" onclick="setCategory('Bộ Công Thương', this)">Bộ Công Thương</button>
+        <button class="filter-btn" onclick="setCategory('Bộ NN & Môi trường', this)">Bộ NN & Môi trường</button>
+        <button class="filter-btn" onclick="setCategory('Văn bản Pháp luật', this)">Thư viện Pháp luật</button>
     </div>
 
     <div id="news-feed"></div>
 </div>
 
 <script>
+    const OWNER = "ngcminh0702-source";
+    const REPO = "Ban_tin_ATTP";
+    const WORKFLOW_FILE = "update.yml";
+
     let allArticles = [];
+    let currentCategory = 'Tất cả';
+    let lastUpdatedStr = "";
 
     async function loadBriefing() {
         try {
             const res = await fetch('data.json?t=' + new Date().getTime());
             const data = await res.json();
+            allArticles = data.articles || [];
+            lastUpdatedStr = data.updated_at;
             document.getElementById('updated-time').textContent = 'Cập nhật: ' + data.updated_at;
-            document.getElementById('read-time').textContent = '⏱ ' + data.read_time;
-            allArticles = data.articles;
-            renderArticles(allArticles);
+            document.getElementById('total-count').textContent = `Lưu trữ: ${allArticles.length} tin`;
+            
+            populateDateDropdown(allArticles);
+            applyFilters();
+            return data.updated_at;
         } catch (e) {
-            document.getElementById('news-feed').innerHTML = '<p>Chưa có dữ liệu bản tin. Hãy chạy GitHub Actions lần đầu để tạo dữ liệu.</p>';
+            document.getElementById('news-feed').innerHTML = '<p>Chưa có dữ liệu bản tin.</p>';
+            return "";
         }
+    }
+
+    function showBanner(msg, isError = false) {
+        const banner = document.getElementById('status-banner');
+        banner.style.display = 'block';
+        banner.style.background = isError ? '#fef2f2' : '#eff6ff';
+        banner.style.borderColor = isError ? '#fecaca' : '#bfdbfe';
+        banner.style.color = isError ? '#991b1b' : '#1e40af';
+        banner.innerHTML = msg;
+    }
+
+    async function triggerUpdate() {
+        let token = localStorage.getItem('gh_attp_token');
+        if (!token) {
+            token = prompt("Nhập GitHub Personal Access Token (quyền Actions: Read & Write) để kích hoạt bot từ xa (chỉ cần nhập 1 lần):");
+            if (!token || !token.trim()) return;
+            localStorage.setItem('gh_attp_token', token.trim());
+            token = token.trim();
+        }
+
+        const btn = document.getElementById('sync-btn');
+        btn.disabled = true;
+        btn.textContent = "⏳ Đang gọi bot quét tin...";
+        showBanner("🚀 Đã gửi lệnh đánh thức Bot! Hệ thống đang quét tin mới từ các Bộ và tóm tắt bằng Gemini 4 Hydrogen (mất khoảng 45–60 giây)...");
+
+        try {
+            const response = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/vnd.github+json',
+                    'Authorization': `Bearer ${token}`,
+                    'X-GitHub-Api-Version': '2022-11-28'
+                },
+                body: JSON.stringify({ ref: 'main' })
+            });
+
+            if (response.status === 204) {
+                // Đếm ngược 50 giây rồi tự động kiểm tra lại data.json
+                let secondsLeft = 50;
+                const timer = setInterval(async () => {
+                    secondsLeft -= 5;
+                    btn.textContent = `⏳ Đang xử lý (${secondsLeft}s)...`;
+                    
+                    if (secondsLeft <= 25) {
+                        const checkRes = await fetch('data.json?t=' + new Date().getTime());
+                        const checkData = await checkRes.json();
+                        if (checkData.updated_at && checkData.updated_at !== lastUpdatedStr) {
+                            clearInterval(timer);
+                            await loadBriefing();
+                            btn.disabled = false;
+                            btn.textContent = "🔄 Quét tin mới ngay";
+                            showBanner(`✅ Hoàn tất! Đã cập nhật dữ liệu mới nhất lúc <b>${checkData.updated_at}</b> (Thêm <b>${checkData.new_today}</b> tin mới).`);
+                            return;
+                        }
+                    }
+
+                    if (secondsLeft <= 0) {
+                        clearInterval(timer);
+                        await loadBriefing();
+                        btn.disabled = false;
+                        btn.textContent = "🔄 Quét tin mới ngay";
+                        showBanner("✅ Bot đã chạy xong! Nếu chưa thấy tin mới hiện lên, hãy đợi thêm 10 giây rồi nhấn F5 (do GitHub Pages đang xuất bản).");
+                    }
+                }, 5000);
+            } else if (response.status === 401 || response.status === 403) {
+                localStorage.removeItem('gh_attp_token');
+                btn.disabled = false;
+                btn.textContent = "🔄 Quét tin mới ngay";
+                showBanner("⚠️ Token không hợp lệ hoặc thiếu quyền <b>Actions (Read & Write)</b>. Hãy bấm lại nút để nhập Token mới.", true);
+            } else {
+                throw new Error(`HTTP ${response.status}`);
+            }
+        } catch (err) {
+            btn.disabled = false;
+            btn.textContent = "🔄 Quét tin mới ngay";
+            showBanner("⚠️ Không kết nối được tới GitHub Actions. Hãy kiểm tra lại mạng hoặc Token.", true);
+        }
+    }
+
+    function populateDateDropdown(articles) {
+        const dates = [...new Set(articles.map(a => a.fetched_date).filter(Boolean))];
+        const select = document.getElementById('date-filter');
+        select.innerHTML = '<option value="ALL">📅 Tất cả các ngày</option>';
+        dates.forEach(d => {
+            const opt = document.createElement('option');
+            opt.value = d;
+            opt.textContent = 'Ngày ' + d;
+            select.appendChild(opt);
+        });
+    }
+
+    function setCategory(category, btn) {
+        currentCategory = category;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const keyword = document.getElementById('search-input').value.toLowerCase().trim();
+        const selectedDate = document.getElementById('date-filter').value;
+
+        const filtered = allArticles.filter(item => {
+            const matchCat = (currentCategory === 'Tất cả') || (item.category === currentCategory);
+            const matchDate = (selectedDate === 'ALL') || (item.fetched_date === selectedDate);
+            const matchKey = !keyword || 
+                             item.title.toLowerCase().includes(keyword) || 
+                             item.summary.toLowerCase().includes(keyword);
+            return matchCat && matchDate && matchKey;
+        });
+
+        renderArticles(filtered);
     }
 
     function renderArticles(list) {
         const container = document.getElementById('news-feed');
         if (!list.length) {
-            container.innerHTML = '<p>Không có tin mới trong mục này.</p>';
+            container.innerHTML = '<p>Không tìm thấy văn bản nào phù hợp với bộ lọc.</p>';
             return;
         }
         container.innerHTML = list.map(item => `
             <article class="article-card">
-                <span class="badge">${item.category}</span>
+                <div class="card-top">
+                    <span class="badge">${item.category}</span>
+                    ${item.fetched_date ? `<span class="fetched-tag">Bản tin ngày ${item.fetched_date}</span>` : ''}
+                </div>
                 <h2 class="article-title">${item.title}</h2>
                 <div class="summary">${item.summary}</div>
                 <div class="card-footer">
-                    <span class="date">${item.pub_date}</span>
+                    <span class="date">Xuất bản: ${item.pub_date}</span>
                     <a href="${item.link}" target="_blank" rel="noopener" class="read-link">Đọc văn bản gốc ↗</a>
                 </div>
             </article>
         `).join('');
-    }
-
-    function filterNews(category, btn) {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        if (category === 'Tất cả') {
-            renderArticles(allArticles);
-        } else {
-            renderArticles(allArticles.filter(a => a.category === category));
-        }
     }
 
     loadBriefing();
