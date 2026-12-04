@@ -2,9 +2,7 @@ name: Tu dong cap nhat ban tin ATTP
 
 on:
   schedule:
-    # 00:53 UTC = 07:53 sáng VN (cộng ~15-20p trễ hàng đợi GitHub -> khớp ~08:00 sáng)
     - cron: '43 0 * * *'
-    # 06:23 UTC = 13:23 trưa VN (cộng ~15-20p trễ hàng đợi GitHub -> khớp ~13:15 chiều)
     - cron: '53 5 * * *'
   workflow_dispatch:
 
