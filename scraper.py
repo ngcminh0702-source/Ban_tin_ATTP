@@ -81,6 +81,8 @@ FOOD_KEYWORDS = [
     "qcvn",
     "tcvn",
     "quy chuẩn kỹ thuật quốc gia",
+    "văn bản hợp nhất",
+    "vbhn",
     "phụ gia",
     "hương liệu",
     "chất bảo quản",
@@ -301,16 +303,59 @@ YÊU CẦU TRẢ VỀ ĐÚNG ĐỊNH DẠNG JSON (không bọc markdown ```json)
     return {"is_food": False, "effect_date": "UNKNOWN", "note": ""}
 
 
+def search_legal_docs_with_grounding(today, today_str):
+    """Lớp bổ sung: Dùng Gemini + Google Search Grounding bắt các VBQPPL, VBHN, Thông tư, QCVN mới nhất."""
+    search_prompt = f"""Hôm nay là ngày {today_str}. Hãy tìm kiếm trên Google các văn bản quy phạm pháp luật, văn bản hợp nhất (VBHN), Thông tư, Nghị định, QCVN, TCVN mới ban hành, mới đăng tải trên Cổng TTĐT Chính phủ / Công báo / Thư viện Pháp luật hoặc sắp có hiệu lực tại Việt Nam trong khoảng thời gian từ {(today - timedelta(days=7)).strftime('%d/%m/%Y')} đến {(today + timedelta(days=14)).strftime('%d/%m/%Y')} thuộc lĩnh vực:
+- An toàn thực phẩm (ATTP), chế độ báo cáo ATTP, tự công bố sản phẩm, kiểm nghiệm, ghi nhãn thực phẩm, bao bì tiếp xúc thực phẩm.
+- Quy chuẩn kỹ thuật quốc gia (QCVN), TCVN, văn bản hợp nhất đối với sữa dạng lỏng, dầu thực vật, bánh snack, đồ uống, phụ gia, nông sản, thủy sản, thực phẩm bảo vệ sức khỏe.
+
+YÊU CẦU TRẢ VỀ ĐÚNG MẢNG JSON THUẦN (không bọc markdown ```json, không giải thích thêm):
+[
+  {{
+    "title": "Số hiệu và tên đầy đủ của văn bản (VD: Văn bản hợp nhất 138/2026/VBHN-TT-BCT về QCVN đối với sản phẩm sữa dạng lỏng)",
+    "source": "Tên cơ quan ban hành hoặc nguồn (VD: Bộ Công Thương / Cổng TTĐT Chính phủ)",
+    "link": "Đường dẫn URL gốc tìm được từ kết quả tìm kiếm (nếu không có link cụ thể thì ghi https://vanban.chinhphu.vn)",
+    "effect_date": "DD/MM/YYYY (ghi chính xác ngày bắt đầu có hiệu lực thi hành nếu có, nếu không rõ ghi UNKNOWN)",
+    "summary": "Viết bản điểm báo 75-95 từ gồm: 1 câu dẫn nêu bật điểm nóng + **Điểm cốt lõi:** nội dung/chỉ tiêu chính + **Góc nhìn thực chiến:** tác động tới hồ sơ TCCS, tự công bố hoặc sản xuất thực phẩm.",
+    "short_note": "Tóm tắt 1 câu dưới 30 từ lưu ý chuẩn bị trước ngày hiệu lực"
+  }}
+]"""
+
+    for model_name in MODEL_PRIORITY:
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=search_prompt,
+                config=types.GenerateContentConfig(
+                    tools=[{"google_search": {}}],
+                    temperature=0.2,
+                ),
+            )
+            raw_text = (response.text or "").strip()
+            raw_text = re.sub(r"^```json\s*|\s*```$", "", raw_text, flags=re.MULTILINE).strip()
+            parsed = json.loads(raw_text)
+            if isinstance(parsed, list) and len(parsed) > 0:
+                return parsed, model_name
+        except Exception as e:
+            print(f"Lỗi tìm VBQPPL với Grounding ({model_name}): {e}")
+            time.sleep(2)
+            continue
+    return [], None
+
+
 def fetch_legal_portals(existing_upcoming, seen_titles, today_str):
-    """Quét trực tiếp vanban.chinhphu.vn, congbao.chinhphu.vn và thuvienphapluat.vn.
-    - Đưa mọi văn bản mới ban hành/cập nhật vào luồng bản tin chính (articles).
-    - Đồng thời lọc các văn bản sắp có hiệu lực trong 0-14 ngày tới vào khung cảnh báo đỏ.
+    """Quét kết hợp cả 2 lớp:
+    - Lớp 1: Cào trực tiếp congbao.chinhphu.vn, vanban.chinhphu.vn, thuvienphapluat.vn (Playwright + Requests).
+    - Lớp 2: Quét bù bằng Gemini Google Search Grounding để không sót VBQPPL/VBHN khi cổng chính phủ chặn IP.
     """
     today = datetime.now(VN_TZ).date()
     candidates = []
     seen_cand_titles = set()
+    merged_upcoming = {doc["title"]: doc for doc in existing_upcoming}
+    portal_articles = []
+    used_models = set()
 
-    # 1. Quét Công báo Chính phủ (congbao.chinhphu.vn) với nhiều từ khóa chuyên ngành
+    # --- LỚP 1A: Quét Công báo Chính phủ (congbao.chinhphu.vn) ---
     cb_queries = [
         "th%E1%BB%B1c+ph%E1%BA%A9m",
         "an+to%C3%A0n+th%E1%BB%B1c+ph%E1%BA%A9m",
@@ -320,7 +365,7 @@ def fetch_legal_portals(existing_upcoming, seen_titles, today_str):
     ]
     for q in cb_queries:
         try:
-            cb_url = f"[https://congbao.chinhphu.vn/tim-kiem-van-ban?q=](https://congbao.chinhphu.vn/tim-kiem-van-ban?q=){q}"
+            cb_url = f"https://congbao.chinhphu.vn/tim-kiem-van-ban?q={q}"
             headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
             resp = requests.get(cb_url, headers=headers, timeout=15)
             soup = BeautifulSoup(resp.text, "html.parser")
@@ -334,12 +379,12 @@ def fetch_legal_portals(existing_upcoming, seen_titles, today_str):
                     and ("van-ban" in href or "cong-bao" in href)
                 ):
                     seen_cand_titles.add(t)
-                    full_link = href if href.startswith("http") else f"[https://congbao.chinhphu.vn](https://congbao.chinhphu.vn){href}"
+                    full_link = href if href.startswith("http") else f"https://congbao.chinhphu.vn{href}"
                     candidates.append({"title": t, "link": full_link, "source": "Công báo Chính phủ"})
         except Exception as e:
             print(f"Lỗi quét Công báo ({q}): {e}")
 
-    # 2. Quét Cổng TTĐT Chính phủ (vanban.chinhphu.vn) & Thư viện Pháp luật qua Playwright
+    # --- LỚP 1B: Quét Cổng TTĐT Chính phủ & Thư viện Pháp luật qua Playwright ---
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
@@ -349,9 +394,8 @@ def fetch_legal_portals(existing_upcoming, seen_titles, today_str):
             )
             page = context.new_page()
 
-            # 2A. Cổng văn bản Chính phủ (nơi đăng VBHN 138, 139, TT 74, TT 59...)
             try:
-                page.goto("[https://vanban.chinhphu.vn/?pageid=27160](https://vanban.chinhphu.vn/?pageid=27160)", timeout=30000, wait_until="domcontentloaded")
+                page.goto("https://vanban.chinhphu.vn/?pageid=27160", timeout=30000, wait_until="domcontentloaded")
                 page.wait_for_timeout(2500)
                 soup_vb = BeautifulSoup(page.content(), "html.parser")
                 for a in soup_vb.find_all("a", href=True):
@@ -359,7 +403,7 @@ def fetch_legal_portals(existing_upcoming, seen_titles, today_str):
                     href = a["href"]
                     if len(t) > 25 and t not in seen_cand_titles and is_food_related(t):
                         seen_cand_titles.add(t)
-                        full_link = href if href.startswith("http") else f"[https://vanban.chinhphu.vn](https://vanban.chinhphu.vn){href}"
+                        full_link = href if href.startswith("http") else f"https://vanban.chinhphu.vn{href}"
                         candidates.append({
                             "title": t,
                             "link": full_link,
@@ -368,10 +412,9 @@ def fetch_legal_portals(existing_upcoming, seen_titles, today_str):
             except Exception as e:
                 print(f"Lỗi quét vanban.chinhphu.vn: {e}")
 
-            # 2B. Thư viện Pháp luật (tra cứu cả thực phẩm & QCVN)
             tvpl_urls = [
-                "[https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=th%E1%BB%B1c%20ph%E1%BA%A9m&match=True&area=0](https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=th%E1%BB%B1c%20ph%E1%BA%A9m&match=True&area=0)",
-                "[https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=QCVN&match=True&area=0](https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=QCVN&match=True&area=0)",
+                "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=th%E1%BB%B1c%20ph%E1%BA%A9m&match=True&area=0",
+                "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=QCVN&match=True&area=0",
             ]
             for tvpl_url in tvpl_urls:
                 try:
@@ -387,7 +430,7 @@ def fetch_legal_portals(existing_upcoming, seen_titles, today_str):
                         block_text = item.get_text(" ", strip=True)
                         if t not in seen_cand_titles and is_food_related(t):
                             seen_cand_titles.add(t)
-                            full_link = href if href.startswith("http") else f"[https://thuvienphapluat.vn](https://thuvienphapluat.vn){href}"
+                            full_link = href if href.startswith("http") else f"https://thuvienphapluat.vn{href}"
                             candidates.append({
                                 "title": t,
                                 "link": full_link,
@@ -401,10 +444,6 @@ def fetch_legal_portals(existing_upcoming, seen_titles, today_str):
     except Exception as e:
         print(f"Lỗi khởi tạo Playwright: {e}")
 
-    merged_upcoming = {doc["title"]: doc for doc in existing_upcoming}
-    portal_articles = []
-    used_models = set()
-
     for cand in candidates[:18]:
         title = cand["title"]
         snippet = cand.get("snippet", "")
@@ -414,7 +453,6 @@ def fetch_legal_portals(existing_upcoming, seen_titles, today_str):
         else:
             paras = [snippet]
 
-        # Đưa văn bản mới vào bảng tin chính nếu chưa từng đăng
         if title not in seen_titles:
             summary, model_used = summarize_with_gemini(title, paras, cand["source"])
             if summary != "SKIP":
@@ -430,7 +468,6 @@ def fetch_legal_portals(existing_upcoming, seen_titles, today_str):
                 })
                 time.sleep(1.5)
 
-        # Kiểm tra thêm điều kiện đếm ngược ngày hiệu lực (0 -> 14 ngày tới)
         if title not in merged_upcoming:
             date_match = re.search(
                 r"(?:có hiệu lực|hiệu lực thi hành|áp dụng)\s*(?:kể\s*)?(?:từ\s*ngày\s*)?(\d{1,2}/\d{1,2}/\d{4})",
@@ -451,6 +488,42 @@ def fetch_legal_portals(existing_upcoming, seen_titles, today_str):
                         "note": info.get("note", ""),
                     }
 
+    # --- LỚP 2 (BỔ SUNG MỚI): Quét bằng Gemini Google Search Grounding ---
+    grounding_docs, grounding_model = search_legal_docs_with_grounding(today, today_str)
+    if grounding_model:
+        used_models.add(grounding_model)
+
+    for doc in grounding_docs:
+        title = (doc.get("title") or "").strip()
+        summary = (doc.get("summary") or "").strip()
+        link = (doc.get("link") or "https://vanban.chinhphu.vn").strip()
+        source = (doc.get("source") or "Cổng TTĐT Chính phủ").strip()
+        eff_str = (doc.get("effect_date") or "UNKNOWN").strip()
+
+        if len(title) < 15 or len(summary) < 40:
+            continue
+
+        if title not in seen_titles:
+            seen_titles.add(title)
+            portal_articles.append({
+                "category": "Văn bản Pháp luật",
+                "title": title,
+                "summary": summary,
+                "link": link,
+                "pub_date": f"{source} • {today_str}",
+                "fetched_date": today_str,
+            })
+
+        if eff_str != "UNKNOWN" and title not in merged_upcoming:
+            merged_upcoming[title] = {
+                "title": title,
+                "link": link,
+                "source": source,
+                "effect_date": eff_str,
+                "note": doc.get("short_note", ""),
+            }
+
+    # Tính toán đếm ngược 0 -> 14 ngày tới cho khung cảnh báo đỏ trên đầu trang
     active_upcoming = []
     for doc in merged_upcoming.values():
         try:
@@ -484,7 +557,7 @@ def fetch_news():
     new_articles = []
     used_models = set()
 
-    # 1. Quét trước các Cổng văn bản pháp luật chính thức (ưu tiên hiển thị lên đầu)
+    # 1. Quét trước các Cổng văn bản pháp luật (Cào trực tiếp + Google Search Grounding)
     upcoming_docs, portal_articles, portal_models = fetch_legal_portals(
         old_upcoming, seen_titles, today_str
     )
@@ -494,7 +567,7 @@ def fetch_news():
     # 2. Quét tiếp 6 luồng tin tức & văn bản qua Google News RSS
     for src in SOURCES:
         encoded_query = urllib.parse.quote(src["query"])
-        rss_url = f"[https://news.google.com/rss/search?q=](https://news.google.com/rss/search?q=){encoded_query}&hl=vi&gl=VN&ceid=VN:vi&scoring=n"
+        rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=vi&gl=VN&ceid=VN:vi&scoring=n"
 
         try:
             resp = requests.get(rss_url, timeout=15)
