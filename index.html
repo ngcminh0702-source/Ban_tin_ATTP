@@ -226,7 +226,7 @@
         showBanner("🚀 Đã gửi lệnh đánh thức Bot! Hệ thống đang quét tin mới từ các Bộ, Công báo & Thư viện Pháp luật (mất khoảng 50–70 giây)...");
 
         try {
-            const response = await fetch(`[https://api.github.com/repos/$](https://api.github.com/repos/$){OWNER}/${REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
+            const response = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
                 method: 'POST',
                 headers: {
                     'Accept': 'application/vnd.github+json',
