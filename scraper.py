@@ -23,7 +23,7 @@ MODEL_PRIORITY = [
     "gemini-3.8-flash",
 ]
 
-# 6 luồng truy vấn mở rộng: Không ép tên Bộ, đánh thẳng vào nghiệp vụ & ngành hàng thực phẩm
+# 6 luồng Google News RSS mở rộng theo ngành hàng & nghiệp vụ
 SOURCES = [
     {
         "category": "Bộ Y tế",
@@ -42,8 +42,8 @@ SOURCES = [
     {
         "category": "Bộ Công Thương",
         "query": (
-            '("thực phẩm" OR "sữa chế biến" OR "đồ uống" OR "rượu bia" OR "bánh kẹo" OR "dầu thực vật" OR "nước giải khát") '
-            '("ghi nhãn" OR "nhãn hàng hóa" OR "xuất xứ" OR "hàng giả" OR "kém chất lượng" OR "thu hồi" OR "kiểm tra")'
+            '("thực phẩm" OR "sữa chế biến" OR "sữa dạng lỏng" OR "đồ uống" OR "rượu bia" OR "bánh kẹo" OR "dầu thực vật") '
+            '("ghi nhãn" OR "nhãn hàng hóa" OR "xuất xứ" OR "hàng giả" OR "QCVN" OR "thu hồi" OR "kiểm tra")'
         ),
     },
     {
@@ -63,13 +63,13 @@ SOURCES = [
     {
         "category": "Văn bản Pháp luật",
         "query": (
-            '(site:thuvienphapluat.vn OR site:luatvietnam.vn OR site:chinhphu.vn OR site:congbao.chinhphu.vn) '
-            '("an toàn thực phẩm" OR "thực phẩm" OR "tự công bố" OR "QCVN" OR "TCVN")'
+            '(site:thuvienphapluat.vn OR site:luatvietnam.vn OR site:chinhphu.vn OR site:congbao.chinhphu.vn OR site:vanban.chinhphu.vn) '
+            '("an toàn thực phẩm" OR "thực phẩm" OR "QCVN" OR "TCVN" OR "sữa dạng lỏng" OR "dầu thực vật")'
         ),
     },
 ]
 
-# Lớp 1A: Danh sách từ khóa chuyên ngành thực phẩm (Bắt buộc tiêu đề phải chứa ít nhất 1 từ)
+# Từ khóa chuyên ngành (bao gồm cả tên nhóm sản phẩm trong QCVN/VBHN)
 FOOD_KEYWORDS = [
     "thực phẩm",
     "attp",
@@ -80,6 +80,7 @@ FOOD_KEYWORDS = [
     "tccs",
     "qcvn",
     "tcvn",
+    "quy chuẩn kỹ thuật quốc gia",
     "phụ gia",
     "hương liệu",
     "chất bảo quản",
@@ -109,7 +110,9 @@ FOOD_KEYWORDS = [
     "nước giải khát",
     "nước uống",
     "nước khoáng",
-    "bánh kẹo",
+    "bánh",
+    "snack",
+    "kẹo",
     "gia vị",
     "nước mắm",
     "dầu ăn",
@@ -132,7 +135,6 @@ FOOD_KEYWORDS = [
     "đủ điều kiện",
 ]
 
-# Lớp 1B: Từ khóa loại trừ tuyệt đối các tin rác/ngoài ngành
 BLACKLIST_KEYWORDS = [
     "cổng thông tin",
     "trang chủ",
@@ -191,16 +193,16 @@ def extract_clean_paragraphs(url):
             )
         }
         resp = requests.get(
-            url, headers=headers, timeout=12, allow_redirects=True
+            url, headers=headers, timeout=14, allow_redirects=True
         )
         soup = BeautifulSoup(resp.text, "html.parser")
         for tag in soup(["script", "style", "nav", "header", "footer", "aside"]):
             tag.decompose()
 
         paragraphs = []
-        for p in soup.find_all(["p", "div"]):
+        for p in soup.find_all(["p", "div", "td"]):
             text = p.get_text(" ", strip=True)
-            if 60 <= len(text) <= 500 and text not in paragraphs:
+            if 50 <= len(text) <= 600 and text not in paragraphs:
                 if not any(
                     junk in text.lower()
                     for junk in [
@@ -213,7 +215,7 @@ def extract_clean_paragraphs(url):
                     ]
                 ):
                     paragraphs.append(text)
-            if len(paragraphs) >= 6:
+            if len(paragraphs) >= 8:
                 break
         return paragraphs
     except Exception:
@@ -221,7 +223,7 @@ def extract_clean_paragraphs(url):
 
 
 def summarize_with_gemini(title, paragraphs, source_name):
-    raw_content = "\n".join(paragraphs)[:2800]
+    raw_content = "\n".join(paragraphs)[:3000]
     fallback_text = (
         "\n".join([f"• {p}" for p in paragraphs[:2]])
         if paragraphs
@@ -239,11 +241,11 @@ Tiêu đề: {title}
 Nội dung gốc: {raw_content if raw_content else "(Dựa vào tiêu đề)"}
 
 QUY TẮC LỌC NGHIÊM NGẶT:
-- Chỉ giữ lại các bài viết liên quan trực tiếp đến: thực phẩm, đồ uống, sữa, thực phẩm bảo vệ sức khỏe, nông/thủy sản dùng làm thực phẩm, phụ gia/hương liệu, bao bì tiếp xúc thực phẩm, ghi nhãn hàng hóa thực phẩm, kiểm nghiệm, tự công bố/TCCS, tiêu chuẩn/quy chuẩn kỹ thuật (QCVN/TCVN) hoặc thanh tra/xử phạt/thu hồi vi phạm ATTP.
-- Nếu bài viết KHÔNG thuộc phạm vi trên (ví dụ: tài nguyên nước, thiên tai, thuế, giao thông, bất động sản, y tế khám chữa bệnh thông thường, mỹ phẩm thuần túy...): CHỈ TRẢ VỀ ĐÚNG 1 TỪ: SKIP
+- Chỉ giữ lại các bài viết/văn bản liên quan trực tiếp đến: thực phẩm, đồ uống, sữa, thực phẩm bảo vệ sức khỏe, nông/thủy sản dùng làm thực phẩm, phụ gia/hương liệu, bao bì tiếp xúc thực phẩm, ghi nhãn hàng hóa thực phẩm, kiểm nghiệm, tự công bố/TCCS, tiêu chuẩn/quy chuẩn kỹ thuật (QCVN/TCVN), văn bản hợp nhất (VBHN) lĩnh vực thực phẩm hoặc thanh tra/xử phạt/thu hồi vi phạm ATTP.
+- Nếu bài viết KHÔNG thuộc phạm vi trên (ví dụ: tài nguyên nước, thiên tai, thuế, giao thông, bất động sản, khám chữa bệnh, dược phẩm thuần túy, mỹ phẩm thuần túy...): CHỈ TRẢ VỀ ĐÚNG 1 TỪ: SKIP
 - Nếu CÓ liên quan, hãy viết bản điểm báo cuốn hút (khoảng 75-95 từ) theo đúng cấu trúc:
-  + Mở đầu bằng 1 câu dẫn tự nhiên nêu bật điểm nóng hoặc lý do doanh nghiệp thực phẩm cần lưu ý.
-  + **Điểm cốt lõi:** Tóm gọn quy định mới, số hiệu văn bản hoặc diễn biến chính.
+  + Mở đầu bằng 1 câu dẫn tự nhiên nêu bật điểm nóng, số hiệu văn bản hoặc thời điểm áp dụng.
+  + **Điểm cốt lõi:** Tóm gọn quy định mới, chỉ tiêu kỹ thuật hoặc nội dung chính.
   + **Góc nhìn thực chiến:** Tác động trực tiếp tới việc làm TCCS, tự công bố, kiểm nghiệm hoặc sản xuất kinh doanh thực phẩm.
 
 Tuyệt đối không chào hỏi."""
@@ -270,16 +272,16 @@ Tuyệt đối không chào hỏi."""
 
 
 def analyze_doc_effectiveness(title, raw_text):
-    """Dùng Gemini bóc tách chính xác ngày có hiệu lực và tóm tắt ngắn gọn văn bản."""
+    """Bóc tách ngày có hiệu lực của văn bản pháp luật."""
     prompt = f"""Trích xuất thông tin hiệu lực của văn bản pháp luật sau:
 Tiêu đề: {title}
 Nội dung trích xuất: {raw_text[:2500]}
 
 YÊU CẦU TRẢ VỀ ĐÚNG ĐỊNH DẠNG JSON (không bọc markdown ```json):
 {{
-  "is_food": true hoặc false (chỉ true nếu liên quan thực phẩm, đồ uống, nông/thủy sản, bao bì, ghi nhãn, kiểm nghiệm, QCVN, TCVN, ATTP),
-  "effect_date": "DD/MM/YYYY" (ngày văn bản bắt đầu có hiệu lực thi hành; nếu không tìm thấy hoặc đã hết hiệu lực thì ghi "UNKNOWN"),
-  "note": "Tóm tắt 1 câu ngắn gọn (dưới 35 từ) về điểm thay đổi quan trọng nhất doanh nghiệp thực phẩm cần chuẩn bị trước ngày hiệu lực."
+  "is_food": true hoặc false (chỉ true nếu liên quan thực phẩm, đồ uống, sữa, dầu thực vật, bánh kẹo, nông/thủy sản, bao bì, ghi nhãn, kiểm nghiệm, QCVN, TCVN, ATTP),
+  "effect_date": "DD/MM/YYYY" (ngày văn bản bắt đầu có hiệu lực thi hành; nếu không tìm thấy hoặc là văn bản hợp nhất không có ngày hiệu lực riêng thì ghi "UNKNOWN"),
+  "note": "Tóm tắt 1 câu ngắn gọn (dưới 35 từ) về điểm thay đổi quan trọng nhất doanh nghiệp thực phẩm cần chuẩn bị."
 }}"""
 
     for model_name in MODEL_PRIORITY:
@@ -299,14 +301,23 @@ YÊU CẦU TRẢ VỀ ĐÚNG ĐỊNH DẠNG JSON (không bọc markdown ```json)
     return {"is_food": False, "effect_date": "UNKNOWN", "note": ""}
 
 
-def fetch_upcoming_effective_docs(existing_upcoming):
-    """Quét văn bản sắp có hiệu lực từ thuvienphapluat.vn và congbao.chinhphu.vn."""
+def fetch_legal_portals(existing_upcoming, seen_titles, today_str):
+    """Quét trực tiếp vanban.chinhphu.vn, congbao.chinhphu.vn và thuvienphapluat.vn.
+    - Đưa mọi văn bản mới ban hành/cập nhật vào luồng bản tin chính (articles).
+    - Đồng thời lọc các văn bản sắp có hiệu lực trong 0-14 ngày tới vào khung cảnh báo đỏ.
+    """
     today = datetime.now(VN_TZ).date()
     candidates = []
     seen_cand_titles = set()
 
-    # 1. Quét Công báo Chính phủ (congbao.chinhphu.vn) với nhiều từ khóa
-    cb_queries = ["th%E1%BB%B1c+ph%E1%BA%A9m", "an+to%C3%A0n+th%E1%BB%B1c+ph%E1%BA%A9m", "QCVN"]
+    # 1. Quét Công báo Chính phủ (congbao.chinhphu.vn) với nhiều từ khóa chuyên ngành
+    cb_queries = [
+        "th%E1%BB%B1c+ph%E1%BA%A9m",
+        "an+to%C3%A0n+th%E1%BB%B1c+ph%E1%BA%A9m",
+        "QCVN",
+        "s%E1%BB%AFa",
+        "d%E1%BA%A7u+th%E1%BB%B1c+v%E1%BA%ADt",
+    ]
     for q in cb_queries:
         try:
             cb_url = f"[https://congbao.chinhphu.vn/tim-kiem-van-ban?q=](https://congbao.chinhphu.vn/tim-kiem-van-ban?q=){q}"
@@ -328,7 +339,7 @@ def fetch_upcoming_effective_docs(existing_upcoming):
         except Exception as e:
             print(f"Lỗi quét Công báo ({q}): {e}")
 
-    # 2. Quét Thư viện Pháp luật qua Playwright
+    # 2. Quét Cổng TTĐT Chính phủ (vanban.chinhphu.vn) & Thư viện Pháp luật qua Playwright
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
@@ -337,70 +348,111 @@ def fetch_upcoming_effective_docs(existing_upcoming):
                 locale="vi-VN",
             )
             page = context.new_page()
-            tvpl_urls = [
-                "[https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=th%E1%BB%B1c%20ph%E1%BA%A9m&match=True&area=0](https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=th%E1%BB%B1c%20ph%E1%BA%A9m&match=True&area=0)",
-                "[https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=an%20to%C3%A0n%20th%E1%BB%B1c%20ph%E1%BA%A9m&match=True&area=0](https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=an%20to%C3%A0n%20th%E1%BB%B1c%20ph%E1%BA%A9m&match=True&area=0)",
-            ]
-            for tvpl_url in tvpl_urls:
-                page.goto(tvpl_url, timeout=30000, wait_until="domcontentloaded")
-                page.wait_for_timeout(2500)
 
-                soup = BeautifulSoup(page.content(), "html.parser")
-                for item in soup.select(".content-0, .content-1")[:15]:
-                    title_tag = item.select_one(".nqTitle a")
-                    if not title_tag:
-                        continue
-                    t = title_tag.get_text(" ", strip=True)
-                    href = title_tag.get("href", "")
-                    block_text = item.get_text(" ", strip=True)
-                    if t not in seen_cand_titles and is_food_related(t):
+            # 2A. Cổng văn bản Chính phủ (nơi đăng VBHN 138, 139, TT 74, TT 59...)
+            try:
+                page.goto("[https://vanban.chinhphu.vn/?pageid=27160](https://vanban.chinhphu.vn/?pageid=27160)", timeout=30000, wait_until="domcontentloaded")
+                page.wait_for_timeout(2500)
+                soup_vb = BeautifulSoup(page.content(), "html.parser")
+                for a in soup_vb.find_all("a", href=True):
+                    t = a.get_text(" ", strip=True)
+                    href = a["href"]
+                    if len(t) > 25 and t not in seen_cand_titles and is_food_related(t):
                         seen_cand_titles.add(t)
-                        full_link = href if href.startswith("http") else f"[https://thuvienphapluat.vn](https://thuvienphapluat.vn){href}"
+                        full_link = href if href.startswith("http") else f"[https://vanban.chinhphu.vn](https://vanban.chinhphu.vn){href}"
                         candidates.append({
                             "title": t,
                             "link": full_link,
-                            "source": "Thư viện Pháp luật",
-                            "snippet": block_text,
+                            "source": "Cổng TTĐT Chính phủ",
                         })
+            except Exception as e:
+                print(f"Lỗi quét vanban.chinhphu.vn: {e}")
+
+            # 2B. Thư viện Pháp luật (tra cứu cả thực phẩm & QCVN)
+            tvpl_urls = [
+                "[https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=th%E1%BB%B1c%20ph%E1%BA%A9m&match=True&area=0](https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=th%E1%BB%B1c%20ph%E1%BA%A9m&match=True&area=0)",
+                "[https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=QCVN&match=True&area=0](https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=QCVN&match=True&area=0)",
+            ]
+            for tvpl_url in tvpl_urls:
+                try:
+                    page.goto(tvpl_url, timeout=30000, wait_until="domcontentloaded")
+                    page.wait_for_timeout(2500)
+                    soup = BeautifulSoup(page.content(), "html.parser")
+                    for item in soup.select(".content-0, .content-1")[:15]:
+                        title_tag = item.select_one(".nqTitle a")
+                        if not title_tag:
+                            continue
+                        t = title_tag.get_text(" ", strip=True)
+                        href = title_tag.get("href", "")
+                        block_text = item.get_text(" ", strip=True)
+                        if t not in seen_cand_titles and is_food_related(t):
+                            seen_cand_titles.add(t)
+                            full_link = href if href.startswith("http") else f"[https://thuvienphapluat.vn](https://thuvienphapluat.vn){href}"
+                            candidates.append({
+                                "title": t,
+                                "link": full_link,
+                                "source": "Thư viện Pháp luật",
+                                "snippet": block_text,
+                            })
+                except Exception as e:
+                    print(f"Lỗi quét TVPL: {e}")
+
             browser.close()
     except Exception as e:
-        print(f"Lỗi quét TVPL bằng Playwright: {e}")
+        print(f"Lỗi khởi tạo Playwright: {e}")
 
-    merged_map = {doc["title"]: doc for doc in existing_upcoming}
+    merged_upcoming = {doc["title"]: doc for doc in existing_upcoming}
+    portal_articles = []
+    used_models = set()
 
-    for cand in candidates[:20]:
+    for cand in candidates[:18]:
         title = cand["title"]
-        if title in merged_map:
-            continue
         snippet = cand.get("snippet", "")
         if not snippet:
             paras = extract_clean_paragraphs(cand["link"])
             snippet = " ".join(paras)
+        else:
+            paras = [snippet]
 
-        date_match = re.search(
-            r"(?:có hiệu lực|hiệu lực thi hành|áp dụng)\s*(?:kể\s*)?(?:từ\s*ngày\s*)?(\d{1,2}/\d{1,2}/\d{4})",
-            snippet.lower(),
-        )
-        info = analyze_doc_effectiveness(title, snippet)
-        if not info.get("is_food"):
-            continue
+        # Đưa văn bản mới vào bảng tin chính nếu chưa từng đăng
+        if title not in seen_titles:
+            summary, model_used = summarize_with_gemini(title, paras, cand["source"])
+            if summary != "SKIP":
+                seen_titles.add(title)
+                used_models.add(model_used)
+                portal_articles.append({
+                    "category": "Văn bản Pháp luật",
+                    "title": title,
+                    "summary": summary,
+                    "link": cand["link"],
+                    "pub_date": f"{cand['source']} • {today_str}",
+                    "fetched_date": today_str,
+                })
+                time.sleep(1.5)
 
-        eff_str = info.get("effect_date", "UNKNOWN")
-        if eff_str == "UNKNOWN" and date_match:
-            eff_str = date_match.group(1)
+        # Kiểm tra thêm điều kiện đếm ngược ngày hiệu lực (0 -> 14 ngày tới)
+        if title not in merged_upcoming:
+            date_match = re.search(
+                r"(?:có hiệu lực|hiệu lực thi hành|áp dụng)\s*(?:kể\s*)?(?:từ\s*ngày\s*)?(\d{1,2}/\d{1,2}/\d{4})",
+                snippet.lower(),
+            )
+            info = analyze_doc_effectiveness(title, snippet)
+            if info.get("is_food"):
+                eff_str = info.get("effect_date", "UNKNOWN")
+                if eff_str == "UNKNOWN" and date_match:
+                    eff_str = date_match.group(1)
 
-        if eff_str != "UNKNOWN":
-            merged_map[title] = {
-                "title": title,
-                "link": cand["link"],
-                "source": cand["source"],
-                "effect_date": eff_str,
-                "note": info.get("note", ""),
-            }
+                if eff_str != "UNKNOWN":
+                    merged_upcoming[title] = {
+                        "title": title,
+                        "link": cand["link"],
+                        "source": cand["source"],
+                        "effect_date": eff_str,
+                        "note": info.get("note", ""),
+                    }
 
-    # Giữ lại các văn bản sắp có hiệu lực trong vòng 0 -> 14 ngày tới (cảnh báo đỏ mốc <= 7 ngày)
     active_upcoming = []
-    for doc in merged_map.values():
+    for doc in merged_upcoming.values():
         try:
             eff_dt = datetime.strptime(doc["effect_date"], "%d/%m/%Y").date()
             days_left = (eff_dt - today).days
@@ -412,7 +464,7 @@ def fetch_upcoming_effective_docs(existing_upcoming):
             continue
 
     active_upcoming.sort(key=lambda x: x["days_left"])
-    return active_upcoming
+    return active_upcoming, portal_articles, used_models
 
 
 def fetch_news():
@@ -432,6 +484,14 @@ def fetch_news():
     new_articles = []
     used_models = set()
 
+    # 1. Quét trước các Cổng văn bản pháp luật chính thức (ưu tiên hiển thị lên đầu)
+    upcoming_docs, portal_articles, portal_models = fetch_legal_portals(
+        old_upcoming, seen_titles, today_str
+    )
+    new_articles.extend(portal_articles)
+    used_models.update(portal_models)
+
+    # 2. Quét tiếp 6 luồng tin tức & văn bản qua Google News RSS
     for src in SOURCES:
         encoded_query = urllib.parse.quote(src["query"])
         rss_url = f"[https://news.google.com/rss/search?q=](https://news.google.com/rss/search?q=){encoded_query}&hl=vi&gl=VN&ceid=VN:vi&scoring=n"
@@ -485,7 +545,6 @@ def fetch_news():
         except Exception as e:
             print(f"Lỗi nguồn {src['category']}: {e}")
 
-    upcoming_docs = fetch_upcoming_effective_docs(old_upcoming)
     combined = (new_articles + valid_old)[:400]
     return combined, len(new_articles), list(used_models), upcoming_docs
 
