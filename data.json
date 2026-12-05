@@ -1,12 +1,35 @@
 {
-  "updated_at": "09:20 ngày 05/12/2026",
+  "updated_at": "13:51 ngày 05/12/2026",
   "models_used": [
-    "gemini-3.6-flash",
     "gemini-3.5-flash-lite"
   ],
-  "new_today": 8,
+  "new_today": 3,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Phú Thọ: Siết chặt kiểm soát an toàn thực phẩm dịp cuối năm, cảnh báo nguy cơ từ thịt bẩn chế biến",
+      "summary": "Bộ Y tế vừa chỉ đạo tỉnh Phú Thọ siết chặt kiểm soát an toàn thực phẩm dịp cuối năm, đặc biệt cảnh báo nguy cơ lớn từ nguồn thịt bẩn và thực phẩm chế biến không rõ nguồn gốc. \n\n**Điểm cốt lõi:** Cơ quan chức năng đẩy mạnh thanh tra, kiểm tra đột xuất các cơ sở sản xuất, kinh doanh thịt và sản phẩm từ thịt, kiên quyết xử lý nghiêm hành vi sử dụng nguyên liệu ôi thiu, không đảm bảo vệ sinh.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất, chế biến thực phẩm cần rà soát chặt chẽ hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS) và nguồn gốc nguyên liệu đầu vào, sẵn sàng cho các đợt kiểm tra cao điểm để tránh rủi ro pháp lý.",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPMjFVZ2o4S2JFQkZCM1ZIMEhsNzAzb2h3Yy04SmlCUll5eFdkYmZxY2NKQThwLUJzQUVuV2VlWWdEU19RS0x2MW1FUzZJbllLZ3k5Ny1tdnZHSUEyLUxGRWptaW1IY0VsNFlDaVJFYm9IcTlRZXUxSjRiUDVCOV9ZbVVSRTdUVTBacGpkc1oxODY3UW9yWlVqZ05GRVVBblZXdThmWllMOHM4SGgxSm9rM09YLW1jN3lpZDloVzJBS3pDR0pzNEdaSVNkUmVaM2NhUlZxUTJzbTVlQzA?oc=5",
+      "pub_date": "Sat, 05 Dec 2026",
+      "fetched_date": "05/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Công an xã Cát Tiên 3 phối hợp kiểm tra, tuyên truyền bảo đảm an toàn thực phẩm trên địa bàn",
+      "summary": "Công an xã Cát Tiên 3 vừa phối hợp triển khai đợt kiểm tra và tuyên truyền nhằm siết chặt kỷ ốc pháp lý trong kinh doanh thực phẩm trên địa bàn. \n\n**Điểm cốt lõi:** Hoạt động tập trung rà soát các điều kiện bảo đảm an toàn thực phẩm, tính hợp pháp của hồ sơ tự công bố sản phẩm, nguồn gốc nguyên liệu và việc tuân thủ quy định ghi nhãn đối với cơ sở kinh doanh.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần chuẩn bị đầy đủ hồ sơ pháp lý, kiểm nghiệm định kỳ và kiểm soát chặt nguồn gốc để vượt qua các đợt kiểm tra liên ngành tại địa phương.",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPdkFPWUpxd3pNVGlpY1N5U1RxSDF4YUN1UW9GOXVjTDh0WnZBX2ctbEU2TnBudDFzbUZpOHJEVl9hZ0JlenNGSFg5SG9nNXRtdUFXZ24tdTBuZ2lmZEpNSE05VTVxcW5QRmVxdF9ETklYY0J5Zzg1ZUI3UFd1cFpSMTZ3aDQ5Mkt1SGpqLWJZdWVMNVpWdmIzb0t0Zk1HNGFtdkl6WXpLQ1Fld0pYR0R2aTdfUU5HdHhWTE1ndml3UDBZYmZndUphWWpuVk1xQQ?oc=5",
+      "pub_date": "Thu, 03 Dec 2026",
+      "fetched_date": "05/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Hộ kinh doanh thực phẩm nhỏ lẻ cần phải tuân thủ điều kiện bảo đảm an toàn thực phẩm nào theo quy định?",
+      "summary": "Hộ kinh doanh thực phẩm nhỏ lẻ cần phải tuân thủ điều kiện bảo đảm an toàn thực phẩm nào theo quy định?",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxONVhuZTFGRVlTYlFFUVVDQzNBOUFudGROSE15Y2cwYjVmTmpRQVVGY3B3cFFSMklReHl1UFdlVnhodVFGZFNHSjJzSWFEd3AyU0VVWVlLWk9fb3pXY2FRX1RRZWRQTnRDMnBKcmtVLXl5SHZIV3UwM1ZwalZ3UWJPSzBYWDB3X1BydEhkSFJneklZNUh5a19NMERCWFAxbHRFRnVXcUVTak9VNzhPbDlfMXdZZWtKaUZrZlpDaFdxRUN0aHlYSEI0eVVIaERESG9aNHlnNUZza19LVUdVV0cxWUlR?oc=5",
+      "pub_date": "Sat, 05 Dec 2026",
+      "fetched_date": "05/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Xã Hương Sơn tăng cường kiểm tra an toàn thực phẩm dịp Tết Trung thu năm 2026",
