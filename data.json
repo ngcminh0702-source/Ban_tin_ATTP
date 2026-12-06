@@ -1,12 +1,35 @@
 {
-  "updated_at": "09:07 ngày 06/12/2026",
+  "updated_at": "13:56 ngày 06/12/2026",
   "models_used": [
-    "gemini-4-hydrogen",
     "gemini-3.5-flash-lite"
   ],
-  "new_today": 2,
+  "new_today": 3,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Thông tư số 72/2026/TT-BCT  Ban hành Quy chuẩn kỹ thuật quốc gia  đối với bún, phở tươi",
+      "summary": "Thông tư số 72/2026/TT-BCT chính thức ban hành Quy chuẩn kỹ thuật quốc gia đối với sản phẩm bún và phở tươi, tạo khung pháp lý chuẩn hóa chất lượng.\n\n**Điểm cốt lõi:** Văn bản thiết lập các chỉ tiêu kỹ thuật bắt buộc về giới hạn an toàn thực phẩm, chỉ tiêu lý hóa và vi sinh vật đối với sản phẩm bún, phở tươi lưu thông trên thị trường.\n\n**Góc nhìn thực chiến:** Các doanh nghiệp sản xuất buộc phải rà soát lại quy trình, cập nhật Tiêu chuẩn cơ sở (TCCS) và tiến hành kiểm nghiệm lại sản phẩm để đảm bảo hợp quy trước khi thực hiện thủ tục tự công bố.",
+      "link": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-72-2026-tt-bct-471993.htm",
+      "pub_date": "Công báo Chính phủ • 06/12/2026",
+      "fetched_date": "06/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Thông tư số 73/2026/TT-BCT ban hành Quy chuẩn kỹ thuật quốc gia đối với bánh snack",
+      "summary": "Thông tư số 73/2026/TT-BCT vừa chính thức được ban hành, thiết lập hành lang pháp lý chuẩn hóa cho ngành hàng bánh snack tại thị trường Việt Nam. \n\n**Điểm cốt lõi:** Văn bản ban hành Quy chuẩn kỹ thuật quốc gia đối với sản phẩm bánh snack, quy định rõ các chỉ tiêu an toàn thực phẩm bắt buộc bao gồm giới hạn vi sinh vật, hàm lượng kim loại nặng và các chất ô nhiễm. \n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất và nhập khẩu bắt buộc phải rà soát lại quy trình kiểm nghiệm, cập nhật chỉ tiêu kỹ thuật để kịp thời điều chỉnh Tiêu chuẩn cơ sở (TCCS) và thực hiện thủ tục tự công bố sản phẩm, tránh rủi ro bị thu hồi khi hậu kiểm.",
+      "link": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-73-2026-tt-bct-471994.htm",
+      "pub_date": "Công báo Chính phủ • 06/12/2026",
+      "fetched_date": "06/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Đằng sau những bàn ăn ở Đà Lạt là bài toán an toàn thực phẩm",
+      "summary": "Đà Lạt đang đối mặt với những thách thức lớn về an toàn thực phẩm tại các cơ sở kinh doanh dịch vụ ăn uống.\n\n**Điểm cốt lõi:** Cơ quan chức năng tăng cường kiểm tra nguồn gốc nông sản, điều kiện vệ sinh cơ sở và việc tuân thủ các quy định pháp luật về an toàn thực phẩm tại các bếp ăn tập thể, nhà hàng.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất, cung ứng nông sản và dịch vụ ăn uống tại đây phải siết chặt kiểm soát chuỗi cung ứng, hoàn thiện hồ sơ tự công bố, kiểm nghiệm định kỳ và tuân thủ nghiêm ngặt tiêu chuẩn kỹ thuật để tránh rủi ro bị xử phạt hoặc thu hồi giấy phép.",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQOVRHMzZDa1h0cjBISmV0aHQwVl9ZWjBDV2M0blJORlk3UWYxLVcyVHV4aU5BQ2lhVVZiRFl6RmN4MWdjSzdENEl0bVViTlkxN3h4NlNNaW15TWxlNzZhSzY5X0Nlcm9tU3JXVTE0LWNUQktIYzM5RDZwaWNvOG5iVVF4bHJCZ2liZjFiX1MtTGZXb0ZqV3dVaWJxUGY1TE9fVWJMV25sYlhhb0U?oc=5",
+      "pub_date": "Sun, 06 Dec 2026",
+      "fetched_date": "06/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Tăng cường kiểm tra, siết chặt an toàn thực phẩm và bảo vệ môi trường tại các bếp ăn tập thể khu công nghiệp",
