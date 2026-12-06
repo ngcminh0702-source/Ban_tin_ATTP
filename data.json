@@ -1,11 +1,28 @@
 {
-  "updated_at": "13:51 ngày 05/12/2026",
+  "updated_at": "09:07 ngày 06/12/2026",
   "models_used": [
+    "gemini-4-hydrogen",
     "gemini-3.5-flash-lite"
   ],
-  "new_today": 3,
+  "new_today": 2,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Tăng cường kiểm tra, siết chặt an toàn thực phẩm và bảo vệ môi trường tại các bếp ăn tập thể khu công nghiệp",
+      "summary": "Không thể thực hiện việc kiểm tra và tóm tắt bài viết theo yêu cầu do phần **Nội dung gốc** bị lỗi thu thập dữ liệu (hệ thống/trang web chặn truy cập tự động với thông báo *\"We're sorry... your computer or network may be sending automated queries...\"*) và không chứa nội dung văn bản thực tế. \n\nMặc dù tiêu đề có đề cập đến lĩnh vực an toàn thực phẩm (kiểm tra bếp ăn tập thể khu công nghiệp), nhưng do thiếu hoàn toàn nội dung chi tiết (số hiệu văn bản, quy định cụ thể, thời điểm áp dụng, nội dung thanh kiểm tra), việc tóm tắt \"Điểm cốt lõi\" và \"Góc nhìn thực chiến\" là không thể thực hiện chính xác nếu không suy diễn thông tin. Vui lòng cung cấp lại nội dung đầy đủ của bài viết để tiếp tục xử lý.",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9qRjhPRklRT2NMejVsWTY1UFpGMVJrY2FCeVUtdFdxb0NJemJfRHc2c1lXb3Q0YWNvSldkX05TWXFycDU0S1NVMnd5MjZ2d2djS1NCSU0zb1hfZzNILUFtcW9xSnBtRE13WTlRU2I5TU83YVdKQUFVZ285WkRmQjQ?oc=5",
+      "pub_date": "Sat, 05 Dec 2026",
+      "fetched_date": "06/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Đề xuất kiểm soát thực phẩm nhập khẩu theo mức độ nguy cơ",
+      "summary": "Bộ Y tế vừa đề xuất siết chặt quản lý chuỗi cung ứng với phương án kiểm soát thực phẩm nhập khẩu dựa trên phân loại mức độ nguy cơ cụ thể.\n\n**Điểm cốt lõi:** Hàng hóa sẽ được phân luồng kiểm tra chuyên ngành khắt khe hơn theo mức độ rủi ro, tối ưu hóa nguồn lực kiểm tra nhà nước về an toàn thực phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp nhập khẩu và phân phối cần chủ động chuẩn nhận hồ sơ tự công bố, kết quả kiểm nghiệm đạt chuẩn và chứng nhận QCVN tương ứng để tránh ách tắc thông quan.",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQNTZxSTBsTjc2dy05RFhQZnFRQ2lsdDZJaUluVDJhWjk2V2NmNWZCcEZXRktaVkwwX1NiS0ZsODVhcTZ2SWUwMWtUNVNGdHRrOEx5Q1QxRnVYd3g0XzJ3ZktjbUR0X1dHSmQ2Q1YwT2ItaVItWFk1UFg2Tk1pczc2V1NyODZZdEtJZW8ySG9jYWlDeEE0Q3dnbURMdDFZZTNnZDQzMg?oc=5",
+      "pub_date": "Sat, 05 Dec 2026",
+      "fetched_date": "06/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Phú Thọ: Siết chặt kiểm soát an toàn thực phẩm dịp cuối năm, cảnh báo nguy cơ từ thịt bẩn chế biến",
