@@ -1,11 +1,43 @@
 {
-  "updated_at": "13:56 ngày 06/12/2026",
+  "updated_at": "09:13 ngày 07/12/2026",
   "models_used": [
     "gemini-3.5-flash-lite"
   ],
-  "new_today": 3,
+  "new_today": 4,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "TPHCM: Đồng loạt kiểm tra an toàn thực phẩm tại trường học, cơ sở kinh doanh",
+      "summary": "Thực hiện đợt cao điểm kiểm tra an toàn thực phẩm tại TPHCM, các cơ quan chức năng đang rà soát toàn diện bếp ăn trường học và các hộ kinh doanh thực phẩm.\n\n**Điểm cốt lõi:** Cơ quan quản lý siết chặt việc kiểm tra nguồn gốc nguyên liệu, điều kiện vệ sinh cơ sở, chất lượng thực phẩm và việc chấp hành các quy định pháp luật về an toàn thực phẩm tại chỗ.\n\n**Góc nhìn thực chiến:** Doanh nghiệp và cơ sở kinh doanh cần ngay lập tức rà soát hồ sơ tự công bố, chuẩn hóa tiêu chuẩn cơ sở (TCCS), kiểm soát chặt chứng từ đầu vào của nguyên liệu và phụ gia để sẵn sàng đối phó với các đợt thanh kiểm tra đột xuất.",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMmRMbldMbVh5R09jVUxOLWgtdjM1UkVGa0trampORlJyZnhjVWpNT192S1B3b2FNWjRtOTBpM1pZUlVvbTZzTXNUdk1DZm9hUU9FRkhac05LRUtXQ3NMVDZxOWpGWDNaSjVnT2NmUVMzakhYZFIwR2FYY0ZMdFlyUG92WmR2ekFSY1pub0xqUHNPMW93eExhZmNGdG9lQQ?oc=5",
+      "pub_date": "Sun, 06 Dec 2026",
+      "fetched_date": "07/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Số hóa truy xuất nguồn gốc, bảo đảm an toàn thực phẩm",
+      "summary": "Việc số hóa công tác quản lý và truy xuất nguồn gốc đang trở thành yêu cầu cấp bách của Bộ Y tế nhằm minh bạch hóa chuỗi cung ứng thực phẩm trên thị trường.\n\n**Điểm cốt lõi:** Đẩy mạnh ứng dụng công nghệ thông tin trong việc cập nhật dữ liệu chuỗi cung ứng, giúp cơ quan chức năng và người tiêu dùng dễ dàng tra cứu nguồn gốc, xuất xứ nguyên liệu và thành phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất, kinh doanh thực phẩm cần chuẩn hóa ngay quy trình lưu trữ hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS) và kết quả kiểm nghiệm trên nền tảng số để đáp ứng yêu cầu thanh tra, tránh rủi ro bị xử phạt hoặc thu hồi sản phẩm.",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPZ2NYR0E1bmk0eUZMY2JSQkNxY00wQTZrX0ZTMFV2aTBybmxTRHlOdjhTaHNGckVKUEUzNFQtM0Q1STVkdTQtaUZjYTZLQi1FTnE1aEQ1RHZQTFpSWmhWTVg0eXpTU3cwSG1yVWJPdloxX3hnQmx1WENXTWpYaU5yZnRfUVRlMmVqdzJ1eA?oc=5",
+      "pub_date": "Sun, 06 Dec 2026",
+      "fetched_date": "07/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Công an tỉnh Gia Lai siết chặt an toàn thực phẩm, bảo đảm an ninh tuyệt đối phục vụ các sự kiện lớn cuối năm 2026",
+      "summary": "Công an tỉnh Gia Lai đang triển khai đợt cao điểm siết chặt quản lý an toàn thực phẩm, bảo đảm an ninh tuyệt đối cho các sự kiện lớn cuối năm 2026.\n\n**Điểm cốt lõi:** Lực lượng chức năng tăng cường thanh tra, kiểm tra toàn diện các cơ sở sản xuất, kinh doanh thực phẩm, dịch vụ ăn uống, kiên quyết xử lý nghiêm các hành vi vi phạm về nguồn gốc, chất lượng và điều kiện vệ sinh.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất và kinh doanh thực phẩm tại khu vực cần nhanh chóng rà soát lại toàn bộ hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS), kiểm nghiệm định kỳ và điều kiện thực hành vệ sinh an toàn thực phẩm để sẵn sàng đối phó với các đợt thanh kiểm tra gắt gao.",
+      "link": "https://news.google.com/rss/articles/CBMioAJBVV95cUxNenZhdEc5QW5OWk5MR1N0SlJNbVdkLUM2cURYeWpVU2JHVHpLdzV6OEk0MEhPYnU0Sy1QdmhiNEZNbGtKaHVoYW9SWUUxM09qaDJZMGpNV20zOUxmSDZVTTJhTjdBMEE3MnFLUzh2UWFqMlJ0c0ZvZ2k3TXVkYjRrVHB1dVpvZzUyTW8ybzh6bFkyX1c4cGFQZDlVVGJOMlpsd25obzd1M0xDUXVrZG1oVkg2UlRlcFpSTUdvRnNENmRaMHFTb2NhbVk4UkdaaTltUkl4b2VXeHZ4ZGx3NVFqd2VDc0JBbEx2OVZMZGprZU9LM3J4ZGh3Q1ZKWm94UDVlZ2RzQlJsb0Q1cDA3ZGtScWVvV05VZXJtWnBDZ2ZSZXo?oc=5",
+      "pub_date": "Fri, 04 Dec 2026",
+      "fetched_date": "07/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Tải về Phụ lục Thông tư 59/2026/TT-BYT về mẫu biểu báo cáo về an toàn thực phẩm",
+      "summary": "Thông tư 59/2026/TT-BYT vừa ban hành mang đến những thay đổi quan trọng về chế độ báo cáo công tác quản lý nhà nước trong lĩnh vực an toàn thực phẩm.\n\n**Điểm cốt lõi:** Văn bản chuẩn hóa hệ thống mẫu biểu báo cáo định kỳ về an toàn thực phẩm, quy định rõ ràng biểu mẫu, thời gian gửi và quy trình tổng hợp số liệu từ cấp cơ sở đến trung ương.\n\n**Góc nhìn thực chiến:** Dù không trực tiếp thay đổi chỉ tiêu kiểm nghiệm hay hồ sơ tự công bố, doanh nghiệp sản xuất và kinh doanh thực phẩm cần nắm rõ các tiêu chí báo cáo mới này để phối hợp cung cấp số liệu chính xác khi cơ quan quản lý tiến hành thanh kiểm tra hoặc yêu cầu giải trình định kỳ.",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQaXFSZ1RjYV9lM1R5LUtuVWZZdjN4R2xqOUJWNkh6WHFYSU9rcVV1dERNZEJOSlN5N2huZmZFSUs1dTdtWkhCX0QyRG9OanRmblJMeE1nQWhaRlp1aEF3bjVIa1R1bWJ0cjg4dzBQZUpNcUpQS0MxTF95VEdEdG5NNGc1YVo0OWpya3hYSmhJR1RTNWpIZE1FS1NYandBUWt1dTlnbjBwZG1CTndHekhfb0JaNTMxTmtkT2RtMG9VbTlQcnpiWE5JQkc0TnF1ckJ1QTF6emhubV9rdFRvcTNhag?oc=5",
+      "pub_date": "Wed, 02 Dec 2026",
+      "fetched_date": "07/12/2026"
+    },
     {
       "category": "Văn bản Pháp luật",
       "title": "Thông tư số 72/2026/TT-BCT  Ban hành Quy chuẩn kỹ thuật quốc gia  đối với bún, phở tươi",
