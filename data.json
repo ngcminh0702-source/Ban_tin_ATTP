@@ -1,12 +1,43 @@
 {
-  "updated_at": "09:10 ngày 08/12/2026",
+  "updated_at": "13:58 ngày 08/12/2026",
   "models_used": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.6-flash"
+    "gemini-3.5-flash-lite"
   ],
-  "new_today": 10,
+  "new_today": 4,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Lâm Đồng: Cơ sở ăn uống bị phạt 6 triệu đồng vì vi phạm an toàn thực phẩm",
+      "summary": "Công tác kiểm tra, giám sát dịch vụ ăn uống vừa ghi nhận thêm một quyết định xử phạt vi phạm hành chính tại địa phương.\n\n**Điểm cốt lõi:** Cơ sở kinh doanh dịch vụ ăn uống tại Lâm Đồng bị phạt tiền 6 triệu đồng do có hành vi vi phạm các quy định pháp luật về an toàn thực phẩm.\n\n**Góc nhìn thực chiến:** Vụ việc là lời cảnh tỉnh cho các cơ sở sản xuất, kinh doanh thực phẩm và dịch vụ ăn uống cần siết chặt kiểm soát điều kiện vệ sinh, nguồn gốc nguyên liệu và tuân thủ nghiêm ngặt quy chuẩn ATTP để tránh bị xử phạt hành chính.",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcktqY3hJVWFuV2RmUlo3aWFfRkgyVmJIRFJYejhaTXctYmRuTVZSR29IUXNpQVRlakhQYVBldndJeDRFblhCcFJqR3dMMDE3LXZudm5GR0c0dVlTeVFmb0RUaEljZDh3SXNrX0czaVhXMGdlWWNOUXdydUdZRm1RalNsQW1OV1ItZFVPZENWMXhQMEYzZng0MjBlWm9FVlR4SGhiMnl5T196NE9zVGpHWjloLVY4aFN1eTFZ?oc=5",
+      "pub_date": "Tue, 08 Dec 2026",
+      "fetched_date": "08/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Quản chặt an toàn thực phẩm cuối năm",
+      "summary": "Cao điểm cuối năm, Bộ Y tế siết chặt quản lý nhằm ngăn chặn thực phẩm \"bẩn\", hàng giả và sản phẩm không rõ nguồn gốc lưu thông trên thị trường.\n\n**Điểm cốt lõi:** Tăng cường thanh tra đột xuất, lấy mẫu kiểm nghiệm các mặt hàng tiêu thụ mạnh dịp Tết (bánh kẹo, rượu bia, thịt, rau củ), tập trung kiểm soát chất lượng, phụ gia và nguồn gốc xuất xứ.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần chuẩn bị sẵn sàng hồ sơ tự công bố, kết quả kiểm nghiệm đạt chuẩn, nhãn mác hợp lệ và kiểm soát chặt chuỗi cung ứng để vượt qua các đợt hậu kiểm gắt gao.",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPVEw5bkotLUJjZHZXUUl3VGVCa2FYTHU0eUtkZTZ5eWRJS3VURHdLZHcwUFJHR3J6Z2FLdGlLX0ZvS2JmS01NbXdaYTM3VVloUlc1dHcxNXNlUWVhZFB3UDhMVVRVX21aUVNsYU5ndHBlc3N6RjRWa2VaRFctVWh5MmlR?oc=5",
+      "pub_date": "Mon, 07 Dec 2026",
+      "fetched_date": "08/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Đồng Nai: Phát hiện 182 kg thịt heo không rõ nguồn gốc, không bảo đảm an toàn thực phẩm",
+      "summary": "Đồng Nai vừa triệt phá vụ vận chuyển 182 kg thịt heo không rõ nguồn gốc và không bảo đảm an toàn thực phẩm. \n\n**Điểm cốt lõi:** Cơ quan chức năng phát hiện và thu giữ lượng lớn sản phẩm động vật trôi nổi, không có giấy kiểm dịch, không đạt chuẩn vệ sinh thú y lưu thông trên thị trường.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất và kinh doanh thực phẩm buộc phải siết chặt kiểm soát chuỗi cung ứng, tuyệt đối tuân thủ quy định về nguồn gốc xuất xứ nguyên liệu và kiểm nghiệm định kỳ để tránh rủi ro pháp lý và xử phạt vi phạm hành chính.",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPc2lNM01ENUczMWYyVHFwWXhVanBmdjc0YkYtQ3V5UWtKNWVVNldDeGd5cE5JZlRsNjVYV0x0QnAyWDZvUkp3V3dfc2dCZ2dTc3lEN09IUTB5d2tQd2NWMHhaai1CeUtyZTRaeGJKUG16LVRqUkg3SnhlRlVpR0ZsZklmX1g3dHdsXzdvNUZVbDUyQTh4SG9wN09xdUgwLXFkckFTcHc0R1ZQOHR2VDhCU2g1LTdub1VIaGI0ZVhMWE1CUk9RU04tUWtMRmI?oc=5",
+      "pub_date": "Tue, 08 Dec 2026",
+      "fetched_date": "08/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Văn bản hợp nhất số 138/2026/VBHN-TT-BCT của Bộ Công thương: Ban hành Quy chuẩn kỹ thuật quốc gia đối với các sản phẩm sữa dạng lỏng",
+      "summary": "Bộ Công Thương vừa ban hành Văn bản hợp nhất số 138/2026/VBHN-TT-BCT về Quy chuẩn kỹ thuật quốc gia đối với các sản phẩm sữa dạng lỏng, thiết lập khung pháp lý chuẩn hóa cho ngành sữa.\n\n**Điểm cốt lõi:** Văn bản quy định cụ thể các chỉ tiêu an toàn thực phẩm, giới hạn vi sinh vật, hàm lượng dinh dưỡng và yêu cầu quản lý chất lượng áp dụng cho toàn bộ các sản phẩm sữa dạng lỏng lưu thông trên thị trường.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất và nhập khẩu bắt buộc phải rà soát lại chỉ tiêu kiểm nghiệm, cập nhật tiêu chuẩn cơ sở (TCCS) và hoàn thiện hồ sơ tự công bố sản phẩm theo chuẩn mới để tránh rủi ro pháp lý.",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE4xampDNE05YUdraDVQNy1rcE42alAzLXdYZjNZWEFtN2Niay10Vll4UUlNc1hvemNJVi14VG93bWYzdzlzSXRmUU9CVGVERVF6M1FZRVdHR0FXcW02dkpwcm1kTQ?oc=5",
+      "pub_date": "Thu, 03 Dec 2026",
+      "fetched_date": "08/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Chuyển mạnh sang hậu kiểm trong quản lý an toàn thực phẩm",
