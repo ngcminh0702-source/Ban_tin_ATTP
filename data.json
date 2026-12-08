@@ -1,9 +1,92 @@
 {
-  "updated_at": "14:04 ngày 07/12/2026",
-  "models_used": [],
-  "new_today": 0,
+  "updated_at": "09:10 ngày 08/12/2026",
+  "models_used": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash"
+  ],
+  "new_today": 10,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Chuyển mạnh sang hậu kiểm trong quản lý an toàn thực phẩm",
+      "summary": "sang \"hậu kiểm\" nhằm tạo điều kiện thông thoáng cho thị trường.\" (26 words)\n        - \"**Điểm cốt lõi:** Cơ quan chức năng gia tăng tần suất",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQd0hrWmxuTjRQUm9LNmx0OWItU2RIbG5PSU1zNl9lZkpFS0ktRXFtMVMwQzJVWUk2bmI1VmlQeXRTODdwc00xMnRyOFN0ZHB1SFVSa3lkMTNmdnBvbDQ2bGo4clhuNWhhclhSek5HY3gzU2tpYnNVNWR4SHZhM1JoSGRsT1VCQjVYM1doQVhUTUJVVkhtSDhiMmc5SQ?oc=5",
+      "pub_date": "Mon, 07 Dec 2026",
+      "fetched_date": "08/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Kiểm soát an toàn thực phẩm từ bếp ăn học đường",
+      "summary": "Trước tình trạng ngộ độc thực phẩm gia tăng, Bộ Y tế vừa triển khai chiến dịch đặc biệt siết chặt quản lý ATTP tại các bếp ăn học đường. \n\n**Điểm cốt lõi:** Tăng cường kiểm soát toàn diện từ khâu lựa chọn nguyên liệu, kiểm nghiệm đầu vào, điều kiện sơ chế, chế biến đến vận chuyển và lưu mẫu thực phẩm tại các trường học.\n\n**Góc nhìn thực chiến:** Các doanh nghiệp cung cấp suất ăn công nghiệp và thực phẩm vào trường học cần lập tức chuẩn hóa hồ sơ tự công bố, kiểm soát chặt tiêu chuẩn nhà xưởng (TCCS/QCVN) và lưu giữ đầy đủ kết quả kiểm nghiệm để vượt qua các đợt thanh tra đột xuất.",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPWWRORkJ6NGdWZ0JqU2ZQREpYRDBPSDJwSUhqQlN5SFFxbmJYdHlHY0k2ZkJ3NWJxQ1BGdW1BY1RFWHRIbEtHbW9DaDRRVWVCRy1jSDFaXzBYa1RiZTRqWjl3ekMzOW9rYjA2ZXRXRldtZklDTVJVSDlpNzJzOGhGQ0FBYlVpNDBnd3pTeHpJUzFpd2drQlctejRoRQ?oc=5",
+      "pub_date": "Mon, 07 Dec 2026",
+      "fetched_date": "08/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "QCVN 30:2026/BCT quy định chất lượng, an toàn thực phẩm đối với đồ uống có cồn",
+      "summary": "Bộ Y tế vừa ban hành QCVN 30:2026/BCT, thiết lập chuẩn mực mới về chất lượng và an toàn thực phẩm đối với các loại đồ uống có cồn lưu thông trên thị trường.\n\n**Điểm cốt lõi:** Quy chuẩn áp dụng các chỉ tiêu kỹ thuật nghiêm ngặt về giới hạn hàm lượng kim loại nặng, hàm lượng methanol, aldehyde và các chất độc hại khác trong đồ uống có cồn, nhằm bảo vệ sức khỏe người tiêu dùng.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất, nhập khẩu bắt buộc phải rà soát lại quy trình pha chế, cập nhật chỉ tiêu kiểm nghiệm và chuẩn hóa hồ sơ tự công bố sản phẩm theo đúng giới hạn mới trước khi đưa hàng hóa ra thị trường.",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUUdTTTBXa1d6NlljaXRNU2V1MklMRVVLYnZKMmVpY1F1a1l0U2NrVmxFTWJpZV9mRVlaUndBMGdXM05mMDNoM0pHY2YxZTJkMUJOdDZmUkVpRTRmZlR1dHFpcGpoZERFaXU1ek1lMmZBSHBGUGxwOGw4REpFQ2V5WC03cTJfNDMwbGpYaXpfOWd0YzdrdkNqa2dLa1FZR1lzTXBfclRUdW42a05V?oc=5",
+      "pub_date": "Mon, 07 Dec 2026",
+      "fetched_date": "08/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Hà Nội: Xử phạt 3 doanh nghiệp vi phạm quy định về an toàn thực phẩm",
+      "summary": "Hà Nội vừa quyết liệt siết chặt trật tự thị trường khi ban hành quyết định xử phạt hành chính đối với 3 doanh nghiệp có hành vi vi phạm pháp luật về an toàn thực phẩm.\n\n**Điểm cốt lõi:** Cơ quan chức năng đã phát hiện và xử lý nghiêm các sai phạm liên quan đến điều kiện sản xuất, kinh doanh và chất lượng sản phẩm thực phẩm theo đúng quy định hiện hành.\n\n**Góc nhìn thực chiến:** Động thái này là lời cảnh tỉnh mạnh mẽ cho các doanh nghiệp; đòi hỏi đơn vị sản xuất phải tuân thủ nghiêm ngặt từ khâu kiểm nghiệm, xây dựng tiêu chuẩn cơ sở (TCCS) đến hoàn thiện hồ sơ tự công bố sản phẩm để tránh rủi ro pháp lý.",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQYTlkOHZOMDQ1VVMtWVI0WFVtSEE0V2hLNzJpdlFubkxUbnk4N0pPeVkxZXRaWGRCMjhVc1UxQ3Vma1hzakRsREpXZkF1aER1Zk5RRzQ3QkF0YWVxc2pIQUFZenZudm1HOUlEUS1pMjU5N0RNVUwxRE9lVWQwVVFEYTBERTVZMDloQmZDby1aNWJod0N3aDl4dURjdWlOc2F0MkVnX0xiU2FMRUFDYUQxdlB3LTE?oc=5",
+      "pub_date": "Mon, 07 Dec 2026",
+      "fetched_date": "08/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Chuẩn bị điều kiện bàn giao quản lý an toàn thực phẩm về một đầu mối là Bộ Y tế",
+      "summary": "nhất (32). -> 32 words\n    - **Điểm cốt lõi:** (2 words) Động (33) thái (34) này (35",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUENJclo4UkR5ZWhLVTRlTnZPMWhhOS1taUwwLTd3YVBqeE9WWXpvNHVxakRVNDZBSzlPZTJYS2VHcXNsQ2tOdzNNdlFSeUVCT1FfWVN4bktDV3llMWNDNEZwTnkyaFgzNThJUFpfa2VwWGhzVklHQm8yM2dzcFFkOEZGb0V6SGdJYnBHaGduQXlaWmxfMzZONzI5MlQ1NmV2TVdsclVPcHBEa1BQaERqclppRFpNc2RPNnBSUzBudEJjREZZ?oc=5",
+      "pub_date": "Mon, 07 Dec 2026",
+      "fetched_date": "08/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Quản lý an toàn thực phẩm từ gốc, kiểm soát nguy cơ trong toàn bộ chuỗi cung ứng",
+      "summary": "Bộ Y tế vừa nhấn mạnh yêu cầu siết chặt công tác quản lý an toàn thực phẩm ngay từ khâu sản xuất ban đầu nhằm kiểm soát toàn diện nguy cơ trong toàn bộ chuỗi cung ứng.\n\n**Điểm cốt lõi:** Tập trung kiểm soát chặt chẽ các yếu tố nguy cơ từ nông/thủy sản, nguyên liệu đầu vào, phụ gia đến bao bì tiếp xúc trực tiếp với thực phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần chủ động chuẩn hóa chỉ tiêu kiểm nghiệm, rà soát lại tiêu chuẩn cơ sở (TCCS) và hồ sơ tự công bố sản phẩm, đảm bảo tuân thủ nghiêm ngặt từ gốc để tránh rủi ro khi thanh tra.",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPVVp5RU1ZUGRhSy1IdUtJX0Q5WXRBYjFTRFh6Tm1QNUdvZGEzc0N5VE1nTlZnbGlILVN0TkFDVmJTY0dNRWtBWFZvRk9VZnA3NUJ1VGRNRndxYVoxTGRMeXIxU0dGQjNuNE5Zb25JUE10LWYyQUROU3dqUlNIOVJyRUdyWUNzT1F0bF9Xa2RWQzNkZEFOU0dkUl9xODV1YUxuYUJmcXJVMERDVjZodFZHQnZreVMwUWJXLW5zVA?oc=5",
+      "pub_date": "Thu, 03 Dec 2026",
+      "fetched_date": "08/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Thanh Hóa: Minh bạch nguồn gốc, siết chặt an toàn thực phẩm từ các gian hàng nông sản",
+      "summary": "Thanh Hóa đang đẩy mạnh chiến dịch kiểm soát chặt chẽ chuỗi cung ứng nông sản nhằm minh bạch hóa nguồn gốc xuất xứ và nâng cao chuẩn mực an toàn thực phẩm trên địa bàn.\n\n**Điểm cốt lõi:** Cơ quan chức năng siết chặt quản lý các gian hàng nông sản, yêu cầu tuân thủ nghiêm ngặt các tiêu chuẩn về truy xuất nguồn gốc, điều kiện bảo quản và chất lượng sản phẩm bày bán.\n\n**Góc nhìn thực chiến:** Doanh nghiệp và hộ kinh doanh nông sản bắt buộc phải chuẩn hóa hồ sơ tự công bố, hoàn thiện tài liệu kỹ thuật (TCCS) và kiểm nghiệm định kỳ để tránh rủi ro bị thanh tra, xử phạt hoặc thu hồi sản phẩm.",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUXZGTmp0RnAwbzVTamNFVGkzZEpPUzFSd0hHNHdFMG1TTGlWYmRDYWRhWncyYWRvZGxqa2ctZHVuSFY4QjNrb1pTWGJmNW95U1dTYkFuZnZCbDZBM1VUUFQwZjFBc3g1bFgydC14UC1fOGw5czMyUDg4dEFUalo2NU1odUdoRkhzSGhWRFluRXBEM1l3VFZqNHZCRC1vanFQamRIYlc0eE1OQQ?oc=5",
+      "pub_date": "Mon, 07 Dec 2026",
+      "fetched_date": "08/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Phạt cơ sở bánh mì vi phạm an toàn thực phẩm",
+      "summary": "Vụ việc cơ sở bánh mì bị xử phạt vì vi phạm an toàn thực phẩm là hồi chuông cảnh báo mạnh mẽ cho các doanh nghiệp trong ngành.\n\n**Điểm cốt lõi:** Cơ quan chức năng đã tiến hành xử lý nghiêm các lỗi vi phạm về điều kiện vệ sinh, nguồn gốc nguyên liệu và an toàn chế biến tại cơ sở kinh doanh bánh mì.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất cần siết chặt kiểm soát chất lượng từ khâu nguyên liệu đầu vào đến thành phẩm, duy trì nghiêm ngặt tiêu chuẩn cơ sở (TCCS) và điều kiện vệ sinh để tránh các án phạt nặng và nguy cơ thu hồi sản phẩm.",
+      "link": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE1obnYyTXdRQWdrREl5ZXQ2eVBnUF8zWFpycDhqRTlubzkzeU5McHhYYlU2OTVHdnNYb3RZejl5NmY?oc=5",
+      "pub_date": "Mon, 07 Dec 2026",
+      "fetched_date": "08/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Hải Phòng số hóa hành trình thực phẩm, bảo vệ sức khỏe từ mỗi bữa ăn",
+      "summary": "Hải Phòng vừa chính thức triển khai hệ thống số hóa hành trình thực phẩm, tạo bước đột phá trong công tác quản lý an toàn thực phẩm trên địa bàn.\n\n**Điểm cốt lõi:** Ứng dụng công nghệ số để truy xuất nguồn gốc toàn diện từ khâu nuôi trồng, chế biến đến tiêu thụ, giúp minh bạch hóa thông tin chuỗi cung ứng thực phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp và cơ sở sản xuất cần nhanh chóng chuẩn hóa dữ liệu hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS) và kết quả kiểm nghiệm lên hệ thống số, nhằm tránh rủi ro pháp lý và tạo lợi thế cạnh tranh khi phân phối sản phẩm.",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOamdVSnlMX3p3X3FyZmVQR1lfYkllVFlHWVJTZFFpcklRbnltMHc3WlFTWWRqR0RUR2l1VlpEa3FuZV9MY1lHNGNzTWxWYVN3UWY2SjdEOUxGWk1QaHBaZTZGbm5ja016SWE5c2FUQlRmOXpld1JUUXQ4anA4MU4xYlYxc0hEMWI4RUl4U0xNbERBMThEX1l2WkhEa0pnZzlUWjFPOGp0YU5ZWTZMT2c?oc=5",
+      "pub_date": "Mon, 07 Dec 2026",
+      "fetched_date": "08/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Thông tư 59/2026/TT-BYT chế độ báo cáo và mẫu biểu báo cáo về an toàn thực phẩm ngành y tế mới nhất",
+      "summary": "Thông tư 59/2026/TT-BYT chính thức ban hành quy định mới nhất về chế độ và biểu mẫu báo cáo an toàn thực phẩm thuộc quản lý của ngành y tế. \n\n**Điểm cốt lõi:** Chuẩn hóa toàn bộ hệ thống biểu mẫu và tần suất báo cáo định kỳ về công tác bảo đảm an toàn thực phẩm, từ khâu sản xuất đến lưu thông thị trường.\n\n**Góc nhìn thực chiến:** Doanh nghiệp và cơ sở sản xuất cần cập nhật ngay biểu mẫu mới để tránh sai sót hành chính, đồng thời tối ưu hóa quy trình lưu trữ hồ sơ tự công bố và kiểm nghiệm khi cơ quan chức năng thanh kiểm tra.",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOQi1BNFNqcnNNcW1HbGhIZFNDYmRIcTdJT1pqWllHSUlHRU4xa2UwUjZhRW9aZVdjMl9BLS1DLWx4WkZWMzhPSEZldGF5eDRnS1RFU3RDUi1nbFhseUtaakJ0Z2dQRXdjdkJvekk3TlJ5VExWYkpPdE5YczA0Q1gzX3NOQ0JPOURXcHVKWEozaFlPbGw3UXVlb056MGw1bzV2Z0hDMS1JcGtvNEZmUm1GRFRWWGFhQXdpbGRIQzFNZ0dQUmJzZk9GbHpfa3VlSmxYcVZnOE5iUG9OaF9XRGVJbm9GbTM0UQ?oc=5",
+      "pub_date": "Tue, 01 Dec 2026",
+      "fetched_date": "08/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "TPHCM: Đồng loạt kiểm tra an toàn thực phẩm tại trường học, cơ sở kinh doanh",
