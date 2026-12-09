@@ -1,11 +1,67 @@
 {
-  "updated_at": "09:05 ngày 09/12/2026",
+  "updated_at": "14:31 ngày 09/12/2026",
   "models_used": [
     "gemini-3.5-flash-lite"
   ],
-  "new_today": 1,
+  "new_today": 7,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Công an xã A Sào tăng cường kiểm tra vệ sinh an toàn thực phẩm tại bếp ăn trường mầm non A Sào",
+      "summary": "Công an xã A Sào vừa đẩy mạnh công tác thanh tra, kiểm tra đột xuất tại các bếp ăn tập thể trường học nhằm siết chặt kỷ ức pháp lý trong chế biến. \n\n**Điểm cốt lõi:** Cơ quan chức năng tập trung kiểm soát nguồn gốc nguyên liệu, điều kiện vệ sinh cơ sở vật chất, quy trình kiểm thực ba bước và lưu mẫu thức ăn theo đúng quy định hiện hành về an toàn thực phẩm.\n\n**Góc nhìn thực chiến:** Hoạt động này phát đi hồi chuông cảnh báo cho các đơn vị cung suất ăn học đường; đòi hỏi doanh nghiệp phải chuẩn hóa ngay hồ sơ tự công bố, kiểm định nguồn cung và tuân thủ nghiêm ngặt chuẩn kỹ thuật để tránh chế tài xử phạt nặng.",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNZlpDUFRrSUMwb3JrQW1mVXZyYm1TQzhCMm1iNU5LMUpxenRvbDdlSVAyOFN5OFgyQXhfU0VnQnExRFBVTjQwXzhVa1dtNGRCUzdqNE84b1B6cG9nWGpUMVlvVkZjVDNRckVhbEMxTk05N3haUGJ4ajZNNnVjd2djVG5tS0NmLVA5cnBRaURNaHFsOUgtbjdKTFFYc3RMeUxYeko0TE1lNFlNZjZlOUhNS2hIbkhTbl9hNDRJNGtsU192Ukk0LUtQYTJEU3ZodzFSUk5R?oc=5",
+      "pub_date": "Wed, 09 Dec 2026",
+      "fetched_date": "09/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Phú Thọ siết chặt kiểm tra, hậu kiểm an toàn thực phẩm",
+      "summary": "Phú Thọ đang đẩy mạnh công tác thanh tra, hậu kiểm toàn diện nhằm siết chặt kỷ ốc quản lý nhà nước về an toàn thực phẩm trên địa bàn.\n\n**Điểm cốt lõi:** Cơ quan chức năng tập trung kiểm soát chặt chẽ nguồn gốc nguyên liệu, điều kiện sản xuất, kinh doanh, chất lượng sản phẩm, việc ghi nhãn và quảng cáo thực phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần lập tức rà soát lại toàn bộ hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS), kết quả kiểm nghiệm định kỳ và điều kiện vệ sinh cơ sở để sẵn sàng đối phó với đợt hậu kiểm gắt gao này.",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVWx4RlRkalkydXhKMUl5QWxlZDU2TXAzYkNpMVkxamg2T3FHQzhFUnBlWG5wYmFWTVBiZTVUbEJhVE1tZGtqYnJVeldWREY5SmQ5aHJGbmZwMk1kR2lVRFljNEtWWGI4czB4X3h6MkwwQlFTMnZtUnFxeFV6c3d1ZUhsNDNwZUR1?oc=5",
+      "pub_date": "Wed, 09 Dec 2026",
+      "fetched_date": "09/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Siết chặt kiểm soát an toàn thực phẩm từ sản xuất đến tiêu dùng",
+      "summary": "Bộ Y tế vừa phát động đợt cao điểm siết chặt quản lý toàn diện chuỗi cung ứng thực phẩm nhằm bảo vệ sức khỏe người tiêu dùng.\n\n**Điểm cốt lõi:** Tăng cường kiểm soát chặt chẽ từ khâu nuôi trồng, sản xuất, chế biến, bao bì tiếp xúc đến lưu thông và tiêu dùng; đồng thời xử lý nghiêm các hành vi vi phạm về tự công bố, tiêu chuẩn kỹ thuật (QCVN/TCVN) và nhãn hàng hóa.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất, kinh doanh thực phẩm và thực phẩm bảo vệ sức khỏe cần rà soát gấp hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS), kết quả kiểm nghiệm và điều kiện vệ sinh để tránh rủi ro bị thanh tra, xử phạt hoặc thu hồi sản phẩm.",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUUg1SEU3eFRvcEcySWRZNUI3aGVEbEcyblFsZDgtTWpySXBkdjhjdGM1UURHWFB2RlYzVF9DV1lfREFxYkNIM2FWSnR6UjE2dGdMRDUzbjQ3QTk0cFFEekx6cnRMQUI0ellyNzJGR29nTjdkanhucTJEZFJzR3d1V0NXMldTSXZFRHdUTkh3RQ?oc=5",
+      "pub_date": "Wed, 09 Dec 2026",
+      "fetched_date": "09/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Siết kiểm soát an toàn thực phẩm trong hệ thống phân phối",
+      "summary": "Bộ Y tế vừa phát động đợt cao điểm siết chặt quản lý an toàn thực phẩm trên toàn hệ thống phân phối nhằm ngăn chặn triệt để hàng kém chất lượng.\n\n**Điểm cốt lõi:** Cơ quan chức năng sẽ tăng cường kiểm tra nguồn gốc, hóa đơn chứng từ, điều kiện bảo quản và hồ sơ tự công bố của các sản phẩm bày bán tại siêu thị, chợ và cửa hàng tiện lợi.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất và phân phối cần rà soát ngay tính pháp lý của hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS) và kết quả kiểm nghiệm để tránh rủi ro bị thu hồi hoặc xử phạt nặng khi đoàn thanh tra bất ngờ ập đến.",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbUR4TXZ2dG4yaV9NaE1zUk80SUNLdXJ0dGpJMG1IVmlUVnBnTVNtM1ZtQ2s1cWNMT2dObXRLTWktUlpUWHMtdVBRbF8yVDlEelM4Z0p1LTI5MzJsOEdjUk5lYW9SSUR4Q01VbFpWYnJSRmlnbzhrTE5TYUpDdFJvWHhOTlJFQnRSRFRLLVQ2bF94bnJpME9pYktPXzhRZFdxRzMxbVUyRQ?oc=5",
+      "pub_date": "Wed, 09 Dec 2026",
+      "fetched_date": "09/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Hải Phòng xử phạt 21 cơ sở vi phạm an toàn thực phẩm",
+      "summary": "Hải Phòng vừa mạnh tay xử lý 21 cơ sở vi phạm, gióng lên hồi chuông cảnh báo về tình trạng chấp hành pháp luật tại các doanh nghiệp.\n\n**Điểm cốt lõi:** Cơ quan chức năng tăng cường thanh kiểm tra, xử lý nghiêm các hành vi vi phạm về điều kiện sản xuất, kinh doanh và chất lượng an toàn thực phẩm trên địa bàn.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần lập tức rà soát lại toàn bộ hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS), kết quả kiểm nghiệm định kỳ và điều kiện vệ sinh nhà xưởng để tránh rủi ro bị xử phạt hành chính hoặc đình chỉ hoạt động.",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQN1poMHRZTF9Da2tKRWxyM3NCQmFrOUJGeDk3ZGJONTlmN0VrRlRpam85WE9sS2RGZDQyR20xQnlnYjFSZzFKS0dHcEh6V3VFSVZsX1dZNUZVVFVSRmpCcjBsbkd3MUtfekJGbXhYSVlTU2ZOZUQ0ejh1VTBYekNicXlka0lWaC1CdFp3VkpJYw?oc=5",
+      "pub_date": "Tue, 08 Dec 2026",
+      "fetched_date": "09/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "An toàn thực phẩm: Siết hậu kiểm, rõ trách nhiệm",
+      "summary": "Bộ Y tế vừa phát động đợt cao điểm siết chặt quản lý nhà nước về an toàn thực phẩm, nhấn mạnh việc chuyển trọng tâm từ tiền kiểm sang hậu kiểm. \n\n**Điểm cốt lõi:** Cơ quan chức năng sẽ tăng cường thanh tra đột xuất, kiểm soát nghiêm ngặt các chỉ tiêu chất lượng, nhãn mác, phụ gia và nguồn gốc nguyên liệu của sản phẩm lưu thông trên thị trường.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần lập tức rà soát lại hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS) và kết quả kiểm nghiệm, đảm bảo thực tế sản xuất khớp tuyệt đối với hồ sơ để tránh rủi ro bị thu hồi sản phẩm và xử phạt nặng trong đợt hậu kiểm này.",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPSmZyUmJqNF85QWZWMFZNR1dxZUowdXh3YVYySVVIX01jUDVsQXIzVXd4SE1wMk9TaVBjSHlNc3l2ZmJmcFhrSlZEcnB0aE96cFhzanl3REtPU2FIemxXQ3gzTGR2eS1tdTQzZTNnSFRxcDh2YS1lRGpzVlQxU1MyZnRDZHFKR1E?oc=5",
+      "pub_date": "Tue, 08 Dec 2026",
+      "fetched_date": "09/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Tuyên Quang: Xử phạt 3 cơ sở kinh doanh ăn uống vi phạm an toàn thực phẩm",
+      "summary": "Công tác thanh kiểm tra an toàn thực phẩm tại Tỉnh Tuyên Quang đang được đẩy mạnh nhằm siết chặt kỷ ốc trong kinh doanh dịch vụ ăn uống.\n\n**Điểm cốt lõi:** Cơ quan chức năng đã tiến hành xử phạt nghiêm 3 cơ sở kinh doanh ăn uống có hành vi vi phạm các quy định pháp luật về an toàn thực phẩm. \n\n**Góc nhìn thực chiến:** Động thái này nhắc nhở các doanh nghiệp và hộ kinh doanh F&B phải luôn duy trì nghiêm ngặt điều kiện vệ sinh cơ sở, nguồn gốc nguyên liệu và kiểm soát mối nguy, tránh rủi ro bị thanh tra đột xuất và xử phạt nặng.",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOblAxSjlvV0V1MG02X1I1VllaTXJySzFjbTNVenNzdjJRV0k3WVRsSk9BdExzUnBSZG1EWmNNUHdqRFh4cHlCMDlYZF9hTGsxVW5uZXdLQktQWTJoMWdWRGt4QUlLaE5rcEhjUzV1b0tKOXl4X3dKejhkVklsWEpvRk5mUzFBQXprUmRoVm4yVTFtQnFtQThBVExDOFVua1FDclR4Y3B5aUh5dw?oc=5",
+      "pub_date": "Tue, 08 Dec 2026",
+      "fetched_date": "09/12/2026"
+    },
     {
       "category": "Văn bản Pháp luật",
       "title": "Văn bản hợp nhất 138/2026 VBHN-TT-BCT hợp nhất Thông tư Quy chuẩn kỹ thuật quốc gia sản phẩm sữa dạng lỏng",
