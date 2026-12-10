@@ -1,11 +1,52 @@
 {
-  "updated_at": "09:37 ngày 10/12/2026",
+  "updated_at": "14:28 ngày 10/12/2026",
   "models_used": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash"
   ],
-  "new_today": 12,
+  "new_today": 5,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Số vụ ngộ độc thực phẩm tăng 45%, cảnh báo nguy cơ từ bếp ăn tập thể và thức ăn đường phố",
+      "summary": "Tình hình ngộ độc thực phẩm toàn quốc vừa ghi nhận mức tăng nóng 45%, đặt ra thách thức lớn cho các cơ quan quản lý và doanh nghiệp.\n\n**Điểm cốt lõi:** Nguy cơ mất an toàn vệ sinh thực phẩm tập trung cao tại các khu vực bếp ăn tập thể, trường học, khu công nghiệp và hệ thống thức ăn đường phố.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất, cung cấp suất ăn công nghiệp và kinh doanh dịch vụ ăn uống cần siết chặt kiểm soát nguồn gốc nguyên liệu, thực hiện nghiêm túc việc kiểm nghiệm định kỳ và hoàn thiện hồ sơ tự công bố sản phẩm để tránh các đợt thanh tra, xử phạt diện rộng.",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQRjI0RE0xcVlVSklZMGxnSWRnc2lCT2MxZUxxTlJ0cnZyaVp1cFYySkRqME5vc04xV1h2SjRoQ0NqTTlKVGR1ckV5QXVrdndicnN6VFQtZ2VmdmZVdkZDVC1temtKVE1sRHduTnJkMVphVFdybHY2YkFFMmFyeXQ5cXFNWHpCZ0NkbThSUW1ZS3B2TkJjcWx2U3NqNmRfcndqU2FDb1J0TkQ4QjBGeVByUW5rY2ZVT0NqcjB0VWF3QmtjQWtMbnc?oc=5",
+      "pub_date": "Thu, 10 Dec 2026",
+      "fetched_date": "10/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Mỗi xã sẽ có 'đội đặc nhiệm' kiểm tra an toàn thực phẩm, xe chuyên dụng và trụ sở riêng",
+      "summary": "Mỗi xã sẽ sớm thiết lập \"đội đặc nhiệm\" chuyên trách kiểm tra an toàn thực phẩm kèm theo cơ sở vật chất và xe chuyên dụng riêng. \n\n**Điểm cốt lõi:** Đề xuất tăng cường lực lượng kiểm tra tận gốc tại cấp xã, siết chặt quản lý chuỗi cung ứng thực phẩm ngay từ tuyến cơ sở.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất và kinh doanh thực phẩm phải đặc biệt lưu ý chuẩn hóa hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS) và điều kiện vệ sinh tại cơ sở, bởi tần suất và phạm vi thanh tra, hậu kiểm sẽ diễn ra thường xuyên, gắt gao hơn.",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMmFnTUxYS0ZoMEtfaXlfZHJMX0otaHpsRHZySC14c1dSYlFrTUtfN09PV3k1VWtlTHhpay1mQzZaYTZaOHh4ZUpvVjdZVnh0V2NrcjVSVm9xdER1QUVYYWZJa3ZYU2puTnd1NENZaFRHOVpKREFvbjZNeU94eTlzQWEzU3JGSHYwQVlVQ0xxMzV0N1NpdjgwZkdHbmNNaVFHaTBUc1pOS0lVOHRralVfM2lqaU8zcklvVndvRQ?oc=5",
+      "pub_date": "Thu, 10 Dec 2026",
+      "fetched_date": "10/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Lào Cai siết chặt kiểm soát an toàn thực phẩm trong các cơ sở giáo dục",
+      "summary": "Lào Cai đang triển khai đợt cao điểm siết chặt kiểm soát an toàn thực phẩm tại toàn bộ các bếp ăn tập thể và cơ sở giáo dục trên địa bàn.\n\n**Điểm cốt lõi:** Cơ quan chức năng tăng cường thanh tra nguồn gốc nguyên liệu, hợp đồng cung ứng thực phẩm, quy trình kiểm thực ba bước và lưu mẫu thức ăn tại các trường học.\n\n**Góc nhìn thực chiến:** Doanh nghiệp và đơn vị cung cấp suất ăn công nghiệp vào trường học cần rà soát ngay hồ sơ tự công bố, kiểm nghiệm định kỳ nguyên liệu và tuân thủ tuyệt đối tiêu chuẩn vệ sinh để tránh rủi ro bị thu hồi giấy phép hoặc xử phạt nặng.",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNOHEzUkg5dHN5NUhmTmFodXQ5NWw5Zk1HZ19KS1puSGZvdWVPX2R1TzI2MUxjekdkSTZVcG1vMUI3VFpnZEpmYV9UVUVzbVlQVF9VdVhtMWU5TTZiMm5nbU12cUJvcVhrSm0zZnk2ZWlCN01sb2JManV2UERJNTBORWdsT2p0bDh3WEpCTmhkbmlNRnA2VW1URW4zX19kdDFRUkFmRWhKbWJNMS1kdVRyRjMwcjlhdzdf?oc=5",
+      "pub_date": "Wed, 09 Dec 2026",
+      "fetched_date": "10/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Tinh gọn đầu mối, nâng cao trách nhiệm quản lý an toàn thực phẩm",
+      "summary": "Bộ Y tế vừa nhấn mạnh yêu cầu tinh gọn đầu mối và nâng cao trách nhiệm quản lý nhà nước về an toàn thực phẩm. \n\n**Điểm cốt lõi:** Kiện toàn bộ máy thanh tra, kiểm tra chuyên ngành nhằm khắc phục tình trạng chồng chéo, đùn đẩy trách nhiệm giữa các tuyến quản lý.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất, kinh doanh thực phẩm và thực phẩm bảo vệ sức khỏe cần chuẩn hóa ngay hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS) và kết quả kiểm nghiệm, bởi quy trình hậu kiểm và thanh tra liên bộ sẽ siết chặt và minh bạch hơn thời gian tới.",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOcGQ1Zjh6NHNTeDZ4Vm1uaFRhZVdYS3o3OEVFMGVFaHh1Ti14T0JmRS02OWUyY3VIVkxjZmtqLUdhcWtQcVdFaElLOS00T3F4bG9jX0p6azNzb3FxS0ZIVWRyb29KckdMbExHNG4xYUxjVWdrcl80cVFTSHZNMHB1ZDNGbmtIMEZVVkFuNDRJeDJaS2FfUkZ6NXdOTFY?oc=5",
+      "pub_date": "Mon, 07 Dec 2026",
+      "fetched_date": "10/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Nhìn lại những vụ hàng giả lớn về thực phẩm chức năng, thuốc và mỹ phẩm năm 2026",
+      "summary": ") về (20) làn (21) sóng (22) sản (23) xuất, (24) kinh (25) doanh (26) hàng (",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNY1ZOcUR4dXFtQVFNY3JwUGhFN3h2UkNwUnpQSkZVRWZiVXNyZXQtdFUtWjVTQURsYWZUX3FBZ3R5WlZNZE83QUswMlFSQXM4ODJQZDM3azRDLXNhYTlQblpqUlVoR3NrM0RYbHFLZmI0enNDX2ZyMmc0Z3o2VDNnc2phOXF3OTJkVjFfeVV1UGNmb0o3VVlKTlZ1cHdDZlZnVFM3VnRJVUdydUhMbnB1R2REb18wcmhCa3ZPZEVHS2xEdw?oc=5",
+      "pub_date": "Tue, 08 Dec 2026",
+      "fetched_date": "10/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Lạng Sơn siết chặt kiểm soát an toàn thực phẩm, chống hàng giả",
