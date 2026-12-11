@@ -1,12 +1,68 @@
 {
-  "updated_at": "09:40 ngày 11/12/2026",
+  "updated_at": "14:23 ngày 11/12/2026",
   "models_used": [
-    "gemini-3.5-flash-lite",
-    "gemini-4-hydrogen"
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite"
   ],
   "new_today": 7,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Bảo đảm an toàn thực phẩm của các bếp ăn tập thể và thức ăn đường phố",
+      "summary": "Bộ Y tế vừa phát động đợt cao điểm siết chặt quản lý an toàn thực phẩm, tập trung đặc biệt vào hệ thống bếp ăn tập thể và dịch vụ thức ăn đường phố.\n\n**Điểm cốt lõi:** Cơ quan chức năng yêu cầu kiểm soát nghiêm ngặt nguồn gốc nguyên liệu, điều kiện vệ sinh cơ sở, trang thiết bị và quy trình chế biến, kiên quyết xử lý các cơ sở không đảm bảo tiêu chuẩn ATTP.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cung suất ăn và đơn vị dịch vụ ăn uống cần rà soát ngay hồ sơ tự công bố, kiểm nghiệm định kỳ nguồn nước và nguyên liệu đầu vào để tránh rủi ro bị thanh tra đột xuất.",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQ1FqSDFmQVZMSWNxbGlqREZ6VVF4dGtNY0s2eHZiYmR6WDhBZElQbWJIbVp1S004aG1La2t5Z3dEYUtxNDZjOGo2ay1qcjlwbU9BMFlDTVRid1FuT3dxN2VxZ01sNkhESW0xSXZ3LXRGQm9BZnlxdmx6STNHY2VwTkZfYUg1RERrTVpfLXdTTlJOS2hsdUo4NFdMMXo1Qld5a0I1a0QzQXk?oc=5",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "11/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Tiềm ẩn nguy cơ mất an toàn thực phẩm dịp cận Tết",
+      "summary": "Cận Tết Nguyên đán là thời điểm thị trường tiêu thụ thực phẩm tăng mạnh, kéo theo nhiều tiềm ẩn về nguy cơ mất an toàn thực phẩm, hàng giả, hàng kém chất lượng.\n\n**Điểm cốt lõi:** Cơ quan chức năng tăng cường thanh tra, kiểm tra đột xuất các cơ sở sản xuất, kinh doanh thực phẩm, tập trung vào các mặt hàng thiết yếu tiêu thụ nhiều trong dịp Tết như bánh kẹo, rượu mứt, thịt và sản phẩm từ thịt.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát chặt chẽ hồ sơ tự công bố sản phẩm, tiêu chuẩn cơ sở (TCCS), kiểm nghiệm định kỳ và nhãn mác hàng hóa, đồng thời đảm bảo nguồn gốc nguyên liệu để tránh rủi ro bị xử phạt hoặc thu hồi sản phẩm trong đợt cao điểm.",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPX29qc0Nad1ZERzhkRDlaOVNRa3hYaENOdC1jX1NsNHVvMjVGbjVscGlUYWgyTWlBS1NvaTRCSTYwc3lUSFpGZHgzU3V4bG1RN3FCZVdWYkEwREctYmEzc0tKczZ5R3AxQXp6X0NQRVRhWG9YS1RVTG1pWVo5eXhHbHM2aV9WZC1pbHNaQnc2Qms?oc=5",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "11/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Hà Tĩnh triển khai đợt cao điểm về an toàn thực phẩm tại bếp ăn trường học",
+      "summary": "Hà Tĩnh vừa chính thức ra quân đợt cao điểm kiểm tra toàn diện công tác bảo đảm an toàn thực phẩm tại các bếp ăn tập thể trong trường học. \n\n**Điểm cốt lõi:** Cơ quan chức năng tập trung kiểm soát chặt chẽ nguồn gốc nguyên liệu thực phẩm, hợp đồng cung ứng, điều kiện vệ sinh cơ sở vật chất và quy trình chế biến, bảo quản thức ăn tại chỗ.\n\n**Góc nhìn thực chiến:** Đây là lời cảnh báo buộc các đơn vị cung cấp suất ăn và trường học phải rà soát ngay hồ sơ pháp lý, tiêu chuẩn cơ sở (TCCS), kiểm nghiệm nguyên liệu đầu vào và tuân thủ tuyệt đối quy định ATTP để tránh bị xử phạt nặng.",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVHJzaEI5MGFheUdubVRaRm9sOFEyd0FPNFZwenlKcE5XQ1lKYzF2R05XdHhlT05NaVBYdDFMbEhielpRVjUtV0tKbUxwRzRmby1LOFJrbDBpQm1RN0dNeU5ORklRLV84M293YU1STThtTGhoVHEtSkhOOTM1YTdQQzFQTTloM29BRk1kZ1FRY2RvRmpGZWs0WGZJell2TGpSeHg4cXE1UUl2cDM0?oc=5",
+      "pub_date": "Wed, 09 Dec 2026",
+      "fetched_date": "11/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "TP Hồ Chí Minh tổ chức lại Sở An toàn thực phẩm thành Chi cục thuộc Sở Y tế",
+      "summary": "Việc TP. Hồ Chí Minh tổ chức lại Sở An toàn thực phẩm thành Chi cục thuộc Sở Y tế đánh dấu sự thay đổi quan trọng trong bộ máy quản lý nhà nước về lĩnh vực này.\n\n**Điểm cốt lõi:** Việc sắp xếp lại cơ quan quản lý chuyên ngành trực tiếp tinh gọn bộ máy, thay đổi thẩm quyền và đầu mối tiếp nhận hồ sơ thủ tục hành chính liên quan đến an toàn thực phẩm trên địa bàn thành phố.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần cập nhật ngay thông tin thay đổi về cơ quan quản lý để điều chỉnh quy trình nộp hồ sơ tự công bố sản phẩm, kiểm nghiệm và làm việc khi có thanh tra, kiểm tra ATTP.",
+      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOeUg3aFhGNTJCVjBiSjEwMERad0ZxZmRITV9OZXpTY3lETXJ4RW9CR2hQZDJkOGJBa2pmQ1BuVVlycnNPNGJiMHpITGZLbUtDMXFSTWNON3N5cVRjYk1HMl9XaE5GblBwZmlFRWRoZkFnQmh6UGJQQ1FFYWlmTHlYTzk2ZndFSjFyejlTRDlkV1FJU1oxVUEzZTVDX3BhUThuUWdQbmloa2E4NkZyVDUyV2RzRzRVeXdZaG9qRzZjOFhEcnZDeVFxWm1HX2RldGNGNnI4eXp0QQ?oc=5",
+      "pub_date": "Wed, 09 Dec 2026",
+      "fetched_date": "11/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Hà Nội xử phạt vi phạm hành chính 4 doanh nghiệp về an toàn thực phẩm",
+      "summary": "Hà Nội vừa cương quyết xử lý nghiêm 4 doanh nghiệp vi phạm các quy định pháp luật về an toàn thực phẩm. \n\n**Điểm cốt lõi:** Các cơ quan chức năng đã ban hành quyết định xử phạt hành chính đối với 4 doanh nghiệp do có hành vi vi phạm nghiêm trọng trong lĩnh vực an toàn thực phẩm trên địa bàn Thủ đô.\n\n**Góc nhìn thực chiến:** Động thái này gióng lên hồi chuông cảnh báo cho các doanh nghiệp sản xuất, kinh doanh thực phẩm. Các đơn vị phải rà soát ngay điều kiện sản xuất, hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS) và kiểm nghiệm định kỳ để tránh rủi ro pháp lý.",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOa1I3MndCYXJjMElvMDhGOEJKOHpJNUM5bWQtNzV6Um9CcmE1Y2NWTzlqdmxQeEpSVHV0dWctclZ6dGhEUGc5ejcyUkR4NUthNGRaNDFfY3A0Y0N5cDRTb1JNaWtZb0VPTUVfRXBsZWVINVV5LUp0WEtsSzVmQ0hOdUhxQ1ltaWxtbW16cFNQdkgyWFNRVjNGY2RWa0NLcGQtVHAySg?oc=5",
+      "pub_date": "Thu, 10 Dec 2026",
+      "fetched_date": "11/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Công văn 5091 kiểm tra giám sát an toàn thực phẩm với thực phẩm có nguồn gốc thực vật nhập khẩu ra sao?",
+      "summary": ".\n        **Góc nhìn thực chiến:** Doanh nghiệp nhập khẩu nông sản thực phẩm cần chủ động kiểm soát chất lượng từ khâu nhà cung cấp, rà soát lại chỉ tiêu kiểm",
+      "link": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQb1lub2JjM3E4ai1vUk1GeVdSNkJSaENucDR5Njc5QTk5TzE0MGJ4eWZTUnNkQlFVXzFRczdZVkQ5OHFPcWhCLTh0SGxXVGdUbTF1NHBlSlJZTVNzZURJOS1HeGhoaVNUci1Ma3JTSE0wRDFjZ0pqeU1DOU0zM0dqajlDaWlRdWhWRm9IQ1BCQUdFdWpjSUp0Z2RGeVhSOXQ2SVpjeFNXQ2pxQ19wR3VCSHRVYUJCMDhuaUlWeE5SQk5SMnJxelh5dy1hb0lMWGppRFVCT2RnNVJZaDVIQnJCb2N3TFFXNjllYXdyV0E0UFgxQ21UdXIweU44Yk1sSTRHSXRhRXFubGdTZnZtTEY5R1Rwai1rd1RjZzZGWWRkeW5JQQ?oc=5",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "11/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Công văn 5091/TTTV-ATTPMT kiểm tra an toàn thực phẩm đối với thực phẩm có nguồn gốc thực vật nhập khẩu có nội dung ra sao?",
+      "summary": "Công văn 5091/TTTV-ATTPMT vừa được ban hành, siết chặt quản lý đối với các lô hàng thực phẩm nguồn gốc thực vật nhập khẩu.\n\n**Điểm cốt lõi:** Văn bản hướng dẫn cụ thể về quy trình, thủ tục kiểm tra nhà nước về an toàn thực phẩm, các chỉ tiêu kiểm nghiệm bắt buộc và hồ sơ pháp lý cần thiết đối với nhóm nông sản, thực phẩm có nguồn gốc thực vật khi thông quan vào thị trường Việt Nam.\n\n**Góc nhìn thực chiến:** Doanh nghiệp nhập khẩu cần chuẩn bị sẵn sàng hồ sơ tự công bố, kết quả kiểm nghiệm đạt chuẩn và kiểm soát chặt nguồn gốc xuất xứ để tránh ùn tắc hàng hóa và rủi ro bị từ chối thông quan.",
+      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNWWF0UG5OckNBVkMwaW5XTFpwdEREbG8xOWY1R0JPTXppSlVTc3VOSWdYd08yR0xoYVI5TFlVQjNfMUtpNFBBQm9PMWlOTEZmR0xWRlcwTFBmX3ZzOUd1TzNWM3A0N2ZLUUxTakd3eXFJMFRZMFN5MjFtUjVmNmdvQmU0OXNPaFBpZlR2WEE1bnBVRF9pa013MnpSc0ZKN1BLSW8yY3FmbWI1V2lIZVF5MUgwWWJnVXFVUVJEQW4wczcyQWdvejRVSFVXOUNWMm53X1NLMVJ6aG9pRjBmMUUxSkhsTnpCaENLNlUwa0xiZ2U?oc=5",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "11/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Hà Nội: Vi phạm quy định về an toàn thực phẩm, 4 doanh nghiệp bị xử phạt",
