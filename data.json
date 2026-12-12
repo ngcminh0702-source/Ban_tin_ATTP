@@ -1,9 +1,51 @@
 {
-  "updated_at": "09:32 ngày 12/12/2026",
-  "models_used": [],
-  "new_today": 0,
+  "updated_at": "14:05 ngày 12/12/2026",
+  "models_used": [
+    "gemini-3.5-flash-lite"
+  ],
+  "new_today": 5,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Đảm bảo an toàn thực phẩm phục vụ Tết Dương lịch, Tết Nguyên đán và Lễ hội Xuân năm 2027",
+      "summary": "Nhằm siết chặt kỷ cương thị trường, Bộ Y tế vừa triển khai cao điểm đảm bảo an toàn thực phẩm phục vụ Tết Dương lịch, Tết Nguyên đán và Lễ hội Xuân năm 2027.\n\n**Điểm cốt lõi:** Tăng cường thanh tra, kiểm tra đột xuất các cơ sở sản xuất, kinh doanh thực phẩm, tập trung vào nhóm hàng tiêu thụ mạnh trong dịp lễ tết như bánh kẹo, rượu bia, thịt và các sản phẩm từ thịt, kiên quyết xử lý nghiêm các hành vi vi phạm về chất lượng và nguồn gốc.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần khẩn trương rà soát lại tính pháp lý của hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS), kết quả kiểm nghiệm định kỳ và nhãn mác sản phẩm, đồng thời kiểm soát chặt chẽ điều kiện vệ sinh kho bãi để sẵn sàng đối phó với các đợt thanh kiểm tra diện rộng này.",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWERZMTQzb2tnUFlHVnFtZVJRVXJuRWc4TDRlQThEZWk1ZkNoMjNFaWtwZ3FZamhJU3lQSFdIU1pRM043TnZuZVNxckhVOWVSZEx5ZE85MHhMaVYxUzdYY3F2c3hNRzhySG5fQW43dlpRYVpraGQ5bElXd1lfZzROVTNYb3A4VEo0SXhpZWtlcnh6MThUVmFUYzBmSjZUMHBEa0J0cm1uMWc4OUxzOExaZXB6RlJSMFNpUkZLdg?oc=5",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Công an xã Khoái Châu tăng cường phối hợp kiểm tra, bảo đảm an toàn thực phẩm tại các trường học",
+      "summary": "Công an xã Khoái Châu tăng cường phối hợp kiểm tra, bảo đảm an toàn thực phẩm tại các trường học\nSKIP",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNbVlrSjQ3blEtV1h3cGp1SGYwVVBsOXlGUGlqdVRDZE9GVE9GbG5vRVJpNVVJV2tCQWRVQUpHNDB3X3BpTk1LNDNGQm41WXFscmpKNnFUSVR2MFhPSktNUFJDbXN2eGdxZUVlUUQwQjJnZXpWM1BxOEhMUXVZdVBlNU9NbFBDczF4S3U0eTV5U2p5WjVTcWRkUnJNbVJqUHVvMFUtQ3JEZ0FfSDREWGVTTEh1RlNTODBrdG5wLU5QTlVrWGdZR1JLN2Q5M25WSmU0czZKWg?oc=5",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Xã Quốc Oai thực hiện nhiều giải pháp bảo đảm an toàn thực phẩm trên địa bàn",
+      "summary": "Xã Quốc Oai đang triển khai đồng bộ nhiều giải pháp tăng cường quản lý nhà nước nhằm siết chặt kỷ luật thị trường và bảo vệ sức khỏe người tiêu dùng.\n\n**Điểm cốt lõi:** Địa phương tập trung đẩy mạnh công tác thanh tra, kiểm tra điều kiện bảo đảm ATTP đối với các cơ sở sản xuất, kinh doanh thực phẩm, dịch vụ ăn uống và thức ăn đường phố trên địa bàn.\n\n**Góc nhìn thực chiến:** Doanh nghiệp và hộ kinh doanh tại đây cần rà soát ngay giấy chứng nhận cơ sở đủ điều kiện ATTP, nguồn gốc nguyên liệu và nhãn mác sản phẩm để sẵn sàng đáp ứng các đợt kiểm tra đột xuất, tránh rủi ro bị xử phạt.",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPc19wQ1kzckFVN0tyb0pyR2tLOVlkZHF3TWlRb3UzYkhFZWxZQkg1aEZiV0NvVDd0allhalJKVUU3VXluUXZ1MjBGMXYzZWpJZ2Rqb0JmMW9hbWhmcmdOTy1OVkRuczJ1eEVBVy0xUmNGeVpEZ1BDOHIwckFXQUJ5NTNNQWhHdFFiQ0RWX2NSalcyS2VJVlg0V0NKcG9PX0ZM?oc=5",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "XÃ NGUYỄN VĂN LINH TĂNG CƯỜNG KIỂM TRA, GIÁM SÁT CÔNG TÁC BẢO ĐẢM AN TOÀN THỰC PHẨM TẠI CÁC CƠ SỞ GIÁO DỤC CÓ TỔ CHỨC ĂN BÁN TRÚ",
+      "summary": "Xã Nguyễn Văn Linh đang đẩy mạnh thanh tra, kiểm tra đột xuất công tác bảo đảm an toàn thực phẩm tại các bếp ăn bán trú trong trường học nhằm phòng ngừa ngộ độc thực phẩm. \n\n**Điểm cốt lõi:** Cơ quan chức năng siết chặt quản lý nguồn gốc nguyên liệu, hợp đồng cung cấp thực phẩm, quy trình kiểm thực ba bước và việc lưu mẫu thức ăn tại các cơ sở giáo dục.\n\n**Góc nhìn thực chiến:** Doanh nghiệp và đơn vị cung cấp suất ăn công nghiệp cho trường học cần rà soát ngay hồ sơ tự công bố, kiểm nghiệm định kỳ, giấy chứng nhận cơ sở đủ điều kiện ATTP và nguồn gốc nông/thủy sản để tránh rủi ro bị đình chỉ hoặc xử phạt khi kiểm tra.",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOdjdIUmxYZ1F3SERFWG96el9fSFNBRXBLQUFmbkZoT3pUcWNJbk1Mb196Q1ppQjlJTEhucFdlWGp0dmZuOXhUTGRiVThpYXVZSmxGRnFwaHVMYlI3VEpZN1lkQ0l2eFAzRXo4b196V255TExTbi10dm16YzMyM3loQmg0dGl5YXVNeWpka0lsOXVsNnF3S2FNWnVveGdRTkFsbExod3VBbWEtdHVmZDVpRGVBNk54SG5ncVZ0MDFpX0FQNVNuRW1vdl9EVURKSXVtLVk2Y19rWUFsTmdWVGFQN0NwVQ?oc=5",
+      "pub_date": "Tue, 08 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Tải về Bộ câu hỏi xác nhận kiến thức an toàn thực phẩm của Bộ Y tế cho chủ cơ sở sản xuất kinh doanh thực phẩm ở đâu?",
+      "summary": "Việc cập nhật tài liệu tập huấn là yêu cầu bắt buộc khi triển khai các thủ tục pháp lý trong ngành.\n\n**Điểm cốt lõi:** Bộ Y tế ban hành và cập nhật bộ câu hỏi chính thức dùng cho việc kiểm tra, xác nhận kiến thức về an toàn thực phẩm, áp dụng đối với chủ cơ sở và người trực tiếp sản xuất, kinh doanh thực phẩm.\n\n**Góc nhìn thực chiến:** Nắm vững bộ câu hỏi này giúp doanh nghiệp chủ động đào tạo nhân sự, hoàn thiện điều kiện pháp lý cơ sở, từ đó thuận lợi vượt qua các đợt thanh tra và đẩy nhanh tiến độ tự công bố sản phẩm.",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOcHk2Y2o5NS13b3lxVEhzbmJHSElZWUJiS1p0eS1zVjVXMm9TRWdPeU5Id0NJZ01SZUJyUFhoSm44SUxKaEY0VUVfQ0dXcTl3dDRnN1Voa19hWjdEZnBYVjVzNnFkSGdnOGptUlFQR2VwOXlZVTVhcFRPaHA5ZVhfdWtsRDU3WkVjSEs3cGh0QnJBdVNpZ29vTjRUTHRwRC0tQ1lDaXdXaVM1dFlReVhscEdxcWQyMW45WTBRa3FrUkZYRWtYR1pvYWlwRXNpVGxBS1ctaVhpVVFpVm1fXzVwblpB?oc=5",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Siết chặt quản lý an toàn thực phẩm",
