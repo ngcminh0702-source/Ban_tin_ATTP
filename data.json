@@ -1,12 +1,100 @@
 {
-  "updated_at": "14:23 ngày 11/12/2026",
+  "updated_at": "09:10 ngày 12/12/2026",
   "models_used": [
     "gemini-3.6-flash",
     "gemini-3.5-flash-lite"
   ],
-  "new_today": 7,
+  "new_today": 11,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Siết chặt quản lý an toàn thực phẩm",
+      "summary": "Trước tình hình các vi phạm về an toàn thực phẩm diễn biến phức tạp, Bộ Y tế vừa phát động đợt cao điểm siết chặt kỷ cương trong toàn ngành. \n\n**Điểm cốt lõi:** Tăng cường kiểm tra đột xuất các cơ sở sản xuất, kinh doanh thực phẩm, thực phẩm bảo vệ sức khỏe và dịch vụ ăn uống; xử lý nghiêm hành vi gian lận nguồn gốc nguyên liệu, sử dụng phụ gia quá hạn và quảng cáo sai sự thật.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát ngay hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS), kiểm nghiệm định kỳ và nhãn mác sản phẩm để tránh rủi ro bị thanh tra xử phạt hoặc thu hồi sản phẩm.",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1RZTdlMWp4M3RaRUVCMDJ4bVVtOVVrNnBRVnBzdXBZc0t5cnVCV2otZVNaaFhfTVhJNWUycTlXWG9GbWg3Z25vdjdocm1xZFJvdENxVlYxN1AxdzBQeGlTNm9KN2FUeDBHWXoxSUcyaEpOdTh6X0dscVMyOA?oc=5",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Cục An toàn thực phẩm đề nghị xác minh hoạt động kinh doanh sản phẩm SAMJIN HWANG BO HWAN",
+      "summary": "Cục An toàn thực phẩm (Bộ Y tế) vừa phát đi cảnh báo yêu cầu khẩn trương xác minh hoạt động kinh doanh sản phẩm SAMJIN HWANG BO HWAN trên thị trường.\n\n**Điểm cốt lõi:** Cơ quan chức năng tiến hành rà soát tính hợp pháp, nguồn gốc xuất xứ và hồ sơ công bố của sản phẩm nêu trên nhằm ngăn chặn kịp thời các nguy cơ ảnh hưởng đến sức khỏe người tiêu dùng.\n\n**Góc nhìn thực chiến:** Doanh nghiệp nhập khẩu và phân phối cần lập tức kiểm tra lại toàn bộ hồ sơ tự công bố, nhãn mác, phiếu kiểm nghiệm và chứng từ truy xuất nguồn gốc của sản phẩm để sẵn sàng giải trình khi cơ quan thanh tra kiểm tra đột xuất.",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVFoxMVN6ZnB4NEhhUVloY2hUNDlZYWtxcTJRUVVHc2Q2cWFDcmN0MTI0cno4VzBETDY5ZUxlNl9DNmk0elR3b1BmWFVrSDVlNGVDVGZJY21SdjQwQ183cjJHb2ZPejhpQnpNVVNJeVAtbkYzak5BTHROaWRTdTFNYmlGdnpCcTc1c0h1cnQ2Ym9pR2loYzdkQW1OdGhqdXRKWWljR2hDUHF0SGtsNl82c1VuNHNoYTFLZ3V6dGtVTQ?oc=5",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Liên tục phát hiện trái cây tươi nhập khẩu vi phạm an toàn thực phẩm, yêu cầu siết chặt kiểm tra",
+      "summary": "Tình trạng trái cây tươi nhập khẩu liên tục vi phạm các quy định về an toàn thực phẩm đang gióng lên hồi chuông cảnh báo, đòi hỏi cơ quan quản lý phải siết chặt gọng kìm kiểm soát.\n\n**Điểm cốt lõi:** Cơ quan chức năng yêu cầu tăng cường tần suất lấy mẫu kiểm nghiệm tồn dư hóa chất, thuốc bảo vệ thực vật và kiểm soát nghiêm ngặt hồ sơ kiểm tra nhà nước đối với lô hàng trái cây tươi nhập khẩu.\n\n**Góc nhìn thực chiến:** Doanh nghiệp nhập khẩu cần chuẩn bị sẵn sàng hồ sơ pháp lý, kiểm soát chặt nguồn gốc CO/CQ và chủ động kiểm nghiệm độc lập đạt chuẩn trước khi thông quan để tránh rủi ro bị giữ hàng, tiêu hủy hoặc xử phạt.",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOalFWYm03UGViR2k0UC1RNVB2WENWaWl0a25tYzJIVVIyNk1icVZvU3drZ3VFMUs3cUxkZWhEOE9md0VWWGNpRFppM1lDb01waEtyQjFrUU1GaUFJVmhaQUNzN0FJeXZfUVRjckJ6TGZETm11d0RLeVB4UFYwREFpbzhIclZ6czBZbjBQMXFlS25wczl4UHltVTFTVWlrUFRYd0V0cmJpRzdlZzdCZERPUXJUZURsNzZHa05fcnBVU09DSmlrLWdZY25Ibk03OHM?oc=5",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Lào Cai tăng cường bảo đảm an toàn thực phẩm trong trường học",
+      "summary": "Trước tình trạng ngộ độc thực phẩm học đường diễn biến phức tạp, ngành y tế Lào Cai vừa siết chặt quản lý bếp ăn tập thể.\n\n**Điểm cốt lõi:** Tăng cường kiểm tra đột xuất nguồn gốc nguyên liệu, hợp đồng cung ứng thực phẩm, quy trình kiểm thực ba bước và lưu mẫu thức ăn tại 100% bếp ăn trường học.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cung suất ăn công nghiệp và thực phẩm vào trường học phải chuẩn hóa ngay hồ sơ tự công bố, kết quả kiểm nghiệm định kỳ, đảm bảo pháp lý và truy xuất nguồn gốc minh bạch nếu không muốn bị đình chỉ.",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNay1nQ0tMaTdTUG1kaF9FR0c4SzlISmRrTndRZEVWN0tOMzk5N3VwcWRwMmFKNjcwUlliMFZHRVd0MUN1MTdqNThpLVA4MERFM2hHOVg2a3JjNUJ5a0pCZmtjcXMwekRoc2ZfQ2ZDT0pheE0wTWpMMVJ5ZWZvZWFBTjBrRmxESHNHNkZvZQ?oc=5",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Ngộ độc thực phẩm tăng hơn 400%, báo động nguy cơ từ thức ăn đường phố",
+      "summary": "Thống kê mới nhất từ Bộ Y tế cho thấy số vụ ngộ độc thực phẩm tăng vọt hơn 400%, gióng lên hồi chuông cảnh báo về an toàn vệ sinh tại các cơ sở kinh doanh và thức ăn đường phố. \n\n**Điểm cốt lõi:** Nguy cơ mất an toàn hiện hữu từ nguyên liệu trôi nổi, thiếu kiểm soát nguồn gốc và điều kiện vệ sinh kém tại các điểm bán lẻ, dịch vụ ăn uống nhỏ lẻ.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất và kinh doanh thực phẩm cần siết chặt kiểm soát chuỗi cung ứng, đảm bảo nghiêm ngặt hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS) và kết quả kiểm nghiệm định kỳ để tránh rủi ro pháp lý và thanh kiểm tra đột xuất.",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxON1hDdXlSbVIyMkEybUdsNEFFOW1vc2I4cUs4V1Fzc1dHYTh4TDl0eEhZdmRRbElPSDdkd0xVYm9EVTlVb1dvNGJ4d0RhTkZuUU5GV216dDZod3MwdmxtNTRzX0xSTEhWLWc3c1B5UTItLVlWYW04UUc1QTZlYWtyYzZTbWpIRWtXUkdkUnJNdmpEbXZ0NVE?oc=5",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Siết kiểm tra rau quả sau lô hàng dâu tây, quýt nhập dư thuốc trừ sâu",
+      "summary": "Bộ Y tế vừa chỉ đạo siết chặt kiểm soát an toàn thực phẩm đối với rau quả nhập khẩu sau khi phát hiện các lô hàng dâu tây và quýt tồn dư thuốc bảo vệ thực vật vượt mức cho phép. \n\n**Điểm cốt lõi:** Tăng tần suất lấy mẫu kiểm nghiệm chỉ tiêu dư lượng hóa chất độc hại, thuốc trừ sâu đối với các mặt hàng nông sản tươi nhập khẩu trước khi thông quan.\n\n**Góc nhìn thực chiến:** Doanh nghiệp nhập khẩu rau quả cần chuẩn bị sẵn sàng hồ sơ tự công bố, kiểm định độc lập từng lô hàng kỹ lưỡng để tránh rủi ro bị giữ hàng, tiêu hủy hoặc xử phạt vi phạm hành chính.",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOT3FqMkZBVm0tUFVwc3ZucTQ2aExOczk0MkpIUUhrcXZvblkxeDFfWnFDLXQzcmhuSnFVOGJ4aHJ0RkVBY0JLQnJpUkFmVEVmNDZPSS1oa2xXTDgySVo0dHlLOGNhZ1NXbC11ZjBJTTJUM0pRV3NXY19SaER1OWdfVG00eG1GZmJCczV2S19vUXZyR0c0anc?oc=5",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Cảnh báo tổn thương gan có thể gặp khi dùng thực phẩm chức năng",
+      "summary": "Bộ Y tế vừa phát đi cảnh báo quan trọng về nguy cơ tổn thương gan tiềm ẩn khi người tiêu dùng sử dụng thực phẩm chức năng không rõ nguồn gốc.\n\n**Điểm cốt lõi:** Cơ quan quản lý nhấn mạnh tình trạng lạm dụng thực phẩm bảo vệ sức khỏe, sản phẩm trôi nổi có thể gây quá tải cho gan, dẫn đến ngộ độc cấp tính hoặc mãn tính. \n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất cần siết chặt kiểm soát chất lượng nguyên liệu, hoàn thiện hồ sơ tự công bố, kiểm nghiệm độc chất nghiêm ngặt và minh bạch thông tin trên nhãn để tránh rủi ro pháp lý.",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPV01RdE1PRHdRRk1GR2pZSnBKeTNrRW1fWTNlY1ZoZlUtNEUzSXd3YW1CRWhzMGNzRm15S3hGSUNCRTBlS1dVOVp5TGV1bHhqV0pKb3RQZXlNSXlIWGlfRHVkVkh2SnNVTXdsbUtldzlPVWN1b3pqSlVMb0VpOGZGTDR4d0szclRDYVlveWZnVWF2dmdFSTBqZXNWV3ptU2FlaWp0dmpLTnNqS2UtaFAzMVNR?oc=5",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Thực phẩm chức năng giá rẻ được bán giá cao gấp hàng chục lần",
+      "summary": "Thực trạng loạn giá thực phẩm chức năng (TPCN) hiện nay đang đẩy người tiêu dùng vào ma trận “treo đầu dê bán thịt chó” với mức chênh lệch lên đến hàng chục lần.\n\n**Điểm cốt lõi:** Các sản phẩm TPCN giá rẻ bị thổi phồng công dụng, bán với giá cắt cổ, vi phạm nghiêm trọng quy định về quảng cáo và minh bạch thông tin sản phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất, kinh doanh TPCN cần siết chặt việc kiểm duyệt nội dung tự công bố, hồ sơ pháp lý và nhãn mác. Cơ quan chức năng đang đẩy mạnh thanh tra, xử phạt nặng các đơn vị lợi dụng kẽ hở để trục lợi.",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOajJIYkNOWFVvRlpoOWN3YURXQkl1R0NHVEdpZFNQeVJSOUlYWnp1RUdScHA1d1g2RTFUcnBoTUc5TmY3a3JLSGVhRHM2Sk81eEZIdWFndHo4S2xtbGJacDB4enY4M0lCTV9kcFU1dHBLbHRzLTZtNEJyeUdrWF9YM2d1Q2tOVGJaeTMzMjh0SGp3X0xrTWFSLXVZbzE?oc=5",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Thanh tra Chính phủ: Công ty Traphaco dùng phụ gia thực phẩm để sản xuất 21 loại thuốc",
+      "summary": ":** Sai phạm xuất phát từ việc dùng phụ gia thực phẩm thay thế nguyên liệu dược dụng khi chưa được phê duyệt phù hợp với quy chuẩn và hồ sơ lưu hành, gây rủi ro lớn về tính",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNdVktenFQRUJjY1lQb210UVBrdHAtZHdiZlpqOTNUTFB1cWJxQlgyWE5YNFltb0tpZmlFSmlpVm42WURSUVotQUNKM3BrNDB6bkhac1BPWF9QdjdhVWtPQUhTUUNTMlNHeEd2alpQWUtZam5TckJEYTlKZ1JWdGZ2Qzd0R1NWblBTbDYtajlHMTRXMVQ4WnVCR0NrQ00wZFV5Uk9jTHV5NUlmRVY5bVZwWm5peHJJYjhnQ2c?oc=5",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Doanh nghiệp thực phẩm cần chuẩn bị gì trước lộ trình chuyển tiếp của luật mới?",
+      "summary": "Doanh nghiệp thực phẩm cần chuẩn bị gì trước lộ trình chuyển tiếp của luật mới?",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQY0dmVG5qb2NmQlhheXc5ZlRNejdhV0VLVHNjdnY3TjREUWNIX3p4VS03QnZHMnhqRzZOQTZmTGpiM3dILTJnTjhoZF9sS3BqWDBPQm56Q21xeUNVaEVTbUIyaGQycVNydmNoSmVrZGppaW5wRFg5RFpPaGJBQms2aHZWQ25zNnJpS25zajVxaXVKYVludHNxd2luZkRSQ3d0TFdGOUt6N216clh3V2RwR3VYc0oxZGE1TmpQZ21YQlk?oc=5",
+      "pub_date": "Thu, 10 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Công văn 5091/TTTV-ATTPMT 2026 kiểm tra an toàn thực phẩm có nguồn gốc thực vật nhập khẩu",
+      "summary": "Công văn 5091/TTTV-ATTPMT 2026 siết chặt quản lý đối với hoạt động kiểm tra an toàn thực phẩm.\n\n**Điểm cốt lõi:** Văn bản hướng dẫn cụ thể quy trình, thủ tục và tần suất kiểm tra nhà nước về an toàn thực phẩm đối với các lô hàng có nguồn gốc thực vật nhập khẩu vào thị trường Việt Nam.\n\n**Góc nhìn thực chiến:** Doanh nghiệp nhập khẩu nông sản và nguyên liệu thực vật cần chuẩn bị sẵn sàng hồ sơ kiểm tra chuyên ngành, tối ưu hóa thời gian thông quan và kiểm nghiệm để tránh phát sinh chi phí lưu kho, chậm tiến độ sản xuất.",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQQnp4SEZ2SnVfcVppX1lBWEVHQ1hpbEJaZlF0TXhIZ1d5TWcxMVZ5OG82eGlwVTlwQi1zSjQxakk1RUR3UUg4Smw0T2Mwd3plazJGSDJzd1d6YUMwTWJ5OFBDSXRzSzRzVjNsdFU4Zkc0Vmxpa3JNM2NvRUdBcFNyNzNLVHQwS1U5d0hpdjFzcmk5dmY3aUlzS2FrcjRjQmZlUnJWUzJzUXZXbTdIYW84TmlQUWZXeEtjNTB2WE8yQ2toRzU4eC1NSDJwTlUyTHZsYlBpeU1tSFMxZ2VEUDlWMVZSOWlpUUE?oc=5",
+      "pub_date": "Wed, 09 Dec 2026",
+      "fetched_date": "12/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Bảo đảm an toàn thực phẩm của các bếp ăn tập thể và thức ăn đường phố",
