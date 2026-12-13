@@ -1,11 +1,109 @@
 {
-  "updated_at": "14:05 ngày 12/12/2026",
+  "updated_at": "09:28 ngày 13/12/2026",
   "models_used": [
+    "gemini-4-hydrogen",
+    "gemini-3.6-flash",
     "gemini-3.5-flash-lite"
   ],
-  "new_today": 5,
+  "new_today": 12,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Công an xã Tánh Linh phối hợp kiểm tra an toàn thực phẩm dịp cuối năm 2026",
+      "summary": "Đợt cao điểm cuối năm 2026, lực lượng chức năng đang tăng cường siết chặt quản lý thị trường.\n\n**Điểm cốt lõi:** Công an xã Tánh Linh phối hợp kiểm tra đột xuất các cơ sở sản xuất, kinh doanh thực phẩm, tập trung vào nguồn gốc nguyên liệu, điều kiện vệ sinh, nhãn mác và hạn sử dụng nhằm ngăn chặn hàng gian, hàng giả.\n\n**Góc nhìn thực chiến:** Doanh nghiệp phải chuẩn bị sẵn sàng hồ sơ tự công bố, bản kiểm nghiệm định kỳ, hóa đơn chứng minh nguồn gốc nguyên liệu và tuân thủ nghiêm ngặt điều kiện bảo quản để tránh bị xử phạt nặng.",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNTV6dFB0SEQ5a0paQ1NXZjNvZGc1ZTBjVFhxa0lobGZ2YWlzWE5sNDl4b1duV21ka2dueEJBcTUyS2h1TnZKYU1FNXk4YzVMcmZYOEVFY0lxUjh5RjNZZEh0Z3BBeVhPS3kyb2pmODNkUnVmdEhWRm1HeTlPS0d1QVJhSXlaWENOeFlJZlF3VmZfYkFEX3BTTVVZcW53U3FFTWZnNlVDRHlmVlhsbzF5OWtIU1F3T0k?oc=5",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Quảng Ngãi: Xử phạt 85 triệu đồng đối với chủ cơ sở bánh mì Ông Bảy",
+      "summary": "Cơ quan chức năng tỉnh Quảng Ngãi vừa ra quyết định xử phạt vi phạm hành chính số tiền 85 triệu đồng đối với chủ cơ sở bánh mì Ông Bảy do vi phạm các quy định về an toàn thực phẩm.\n\n**Điểm cốt lõi:** Cơ sở này bị xử lý nghiêm vì để xảy ra sự cố về an toàn thực phẩm trong quá trình sản xuất, kinh doanh dịch vụ ăn uống, vi phạm các điều kiện đảm bảo an toàn thực phẩm theo quy định pháp luật.\n\n**Góc nhìn thực chiến:** Vụ việc là hồi chuông cảnh báo cho các doanh nghiệp, cơ sở sản xuất kinh doanh thực phẩm và dịch vụ ăn uống. Quá trình vận hành phải luôn duy trì nghiêm ngặt các điều kiện vệ sinh, kiểm soát chặt chẽ nguồn nguyên liệu đầu vào và tiêu chuẩn kỹ thuật nhằm phòng ngừa tuyệt đối sự cố ngộ độc, tránh các án phạt tài chính nặng và nguy cơ đình chỉ hoạt động.",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQb3h3RUxOZG1BT1pKNDJoVm4yVEVhUmRabk9yXzlwOGdaOWNFNGVkNnR3a0k4eWljT2l4ZkpzN3hzXzFNX2w0SE5NWDBLbmRhYXVKazluWTBtMmFBdzRDYmctam9sSDNYNUdFRlA2aTFDYTJ6SjBES25hNFRoLXRpbVFvMXRkVEVWSXlZZENjam9vQ1V0NlA2Nm5ncU15WmhaY1RuX0VUTXk1dw?oc=5",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Phạt 85 triệu đồng chủ cơ sở bánh mì Ông Bảy gây ngộ độc thực phẩm",
+      "summary": "Cơ quan chức năng vừa ban hành quyết định xử phạt nặng đối với hành vi vi phạm pháp luật về an toàn thực phẩm.\n\n**Điểm cốt lõi:** Chủ cơ sở bánh mì Ông Bảy bị phạt 85 triệu đồng do để xảy ra vụ ngộ độc thực phẩm ảnh hưởng nghiêm trọng đến sức khỏe cộng đồng.\n\n**Góc nhìn thực chiến:** Đây là lời cảnh tỉnh mạnh mẽ cho các doanh nghiệp, hộ kinh doanh dịch vụ ăn uống và sản xuất thực phẩm; đòi hỏi việc kiểm soát chặt chẽ điều kiện vệ sinh, nguồn gốc nguyên liệu và mối nguy kiểm nghiệm để tránh mức xử phạt kỷ lục và nguy cơ đình chỉ hoạt động.",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNaFlORjc2YU9OT2F5Y2hvdzlPZVc3VUpBNEs0ZDFPUVdZa09ja1ZtamlTZ2tPVVFROUpsSGxZOGNLR3ZTczNQdWUyUTJEaUlPQW82UXFmY0ZwbTFuWG00MGJ5bGlCN2l0dGxWS0h5QVlLRmI1eEFzX0NYLW1ndG1MMXlYM0ppSmRBLWhrQWY2U1AyMlZZVGhzNUpZS0xULWdPOHFhQQ?oc=5",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Chủ động kiểm soát an toàn thực phẩm dịp cận Tết",
+      "summary": "Bộ Y tế vừa phát động cao điểm kiểm tra liên ngành, siết chặt quản lý ATTP dịp cận Tết nguyên đán nhằm ngăn chặn triệt để thực phẩm bẩn, hàng giả lưu thông trên thị trường.\n\n**Điểm cốt lõi:** Tập trung thanh tra đột xuất các cơ sở sản xuất, kinh doanh bánh kẹo, rượu bia, thịt, rau củ quả và dịch vụ ăn uống; kiểm soát chặt nguồn gốc nguyên liệu, phụ gia thực phẩm và điều kiện vệ sinh.\n\n**Góc nhìn thực chiến:** Doanh nghiệp và hộ kinh doanh cần rà soát ngay tính pháp lý của hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS), nhãn mác sản phẩm và kết quả kiểm nghiệm để sẵn sàng đối phó với các đợt thanh kiểm tra diện rộng, tránh nguy cơ bị thu hồi sản phẩm hoặc phạt nặng.",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQVkJZMzF2X3NGOUlCanJabFNNa2dud2E1QlV2ajZ2a1Y5bVhhdHVUWkdxcTZKZEZiU29GNWJWT1pvNkE2X0trZ1NNTVlPZlowMXVKcFhiZ0FoaDlSMm1udDctRlBqWGszWktGeER4QUpmWnlxa1lXbGJJRUtUb2hleVpQVkRweU4tNUJmUQ?oc=5",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Liên tiếp xảy ra ngộ độc bánh mì ở Quảng Ngãi, thêm một cơ sở bị xử phạt",
+      "summary": "Liên tiếp các vụ ngộ độc thực phẩm do bánh mì tại Quảng Ngãi vừa qua gióng lên hồi chuông cảnh báo về việc siết chặt quản lý điều kiện bảo quản nguyên liệu.\n\n**Điểm cốt lõi:** Cơ quan chức năng đã tiến hành kiểm tra đột xuất, phát hiện nhiều vi phạm nghiêm trọng về điều kiện an toàn thực phẩm tại các cơ sở kinh doanh bánh mì và ban hành quyết định xử phạt vi phạm hành chính, yêu cầu tạm đình chỉ hoạt động để khắc phục hậu quả.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất và kinh doanh thức ăn đường phố, bánh mì cần ngay lập tức rà soát tiêu chuẩn cơ sở (TCCS), quy trình kiểm soát nguồn gốc nguyên liệu đầu vào, điều kiện vệ sinh trang thiết bị và kiểm nghiệm định kỳ nhằm tránh rủi ro bị thanh tra xử phạt và thu hồi giấy phép.",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdU15T3lXRXkyTXlHdTVoZGtKaGt5NWtxZkNtcW83TlVmdnhNNHFPd3JYejdLc2dkcTYwOUQ3WXU1ZTFDOGY1R3l3b3FkREwxVDNOZ1hKOTE1cFh0c1dxTTRLSWY3Zldxbm82eHF3MXVuUnZjdjNtam40VjBDWEZ6c2wwUlVTcjV5QXBkanBSRDlwTXdnZzZuSlZNejZ3VnZWTzlQY1hPR3EtVmhtejRvc29CQQ?oc=5",
+      "pub_date": "Sun, 13 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Số người ngộ độc thực phẩm tăng 182%, đáng lo những bữa ăn cuối năm",
+      "summary": "Số người ngộ độc thực phẩm tăng vọt 182% đặt ra thách thức lớn về an toàn thực phẩm trong giai đoạn tiêu thụ cao điểm cuối năm.\n\n**Điểm cốt lõi:** Tình trạng vi phạm an toàn thực phẩm, thực phẩm bẩn và kiểm soát mối nguy tại các cơ sở kinh doanh dịch vụ ăn uống đang gia tăng, đòi hỏi siết chặt quản lý chuỗi cung ứng thực phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất, kinh doanh thực phẩm cần lập tức rà soát hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS), kiểm nghiệm định kỳ và điều kiện vệ sinh để phòng ngừa rủi ro thanh kiểm tra và xử phạt nghiêm ngặt.",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOWnlKNTl6cDZ5ajRWQnhXY1lkbVJIck5aUWV3RUVuODhqWXVsSFN6M0RXR0NFZEpET0FZQVFMM2NxTi0wNmRuR2ZIOE9GZHhpOHBWTHRHdlRUU0hGRWZhYnlJTUkySWJtbnQ4cUFHVlpKOWlIM2JpaWRGeXktTGRGUE05NVNpWi0tYW9JYm9hZDB1SjZwQjhaSjhhckNIQzcwVDNlS0dNWmZrT01IUUJv?oc=5",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Sắp thay đổi cách quản lý an toàn thực phẩm, tập trung kiểm soát từ cơ sở",
+      "summary": "Sắp tới, Bộ Y tế sẽ áp dụng phương thức quản lý an toàn thực phẩm mới với nhiều bước đột phá trong kiểm soát chất lượng tận gốc.\n\n**Điểm cốt lõi:** Thay đổi phương thức quản lý theo hướng chuyển mạnh từ hậu kiểm sang tiền kiểm, tập trung siết chặt điều kiện bảo đảm an toàn thực phẩm ngay từ khâu sản xuất tại cơ sở và kiểm soát chặt chuỗi cung ứng thực phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất, kinh doanh cần chủ động rà soát lại tiêu chuẩn cơ sở (TCCS), chuẩn hóa điều kiện vệ sinh nhà xưởng và quy trình kiểm nghiệm để thích ứng với cơ chế kiểm soát mới, tránh rủi ro khi cơ quan chức năng thanh tra.",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPX3FmQWhDR2I4Zm9pXzdCQ0tHLWs0OXNCc0dQMEJIOThGaUhFYllTb0RsQ3VXUjNFTDNtcjVxSGE5ZnlWLXBhMjhndnhHeU01cEpNbnUzNHByN2N3MDdQdWlGWGZ2cnRBRUlodk9lLXRmUUh1X0RIalNWWFRWV2s5RGg1ZXlNQzRzYUdCVkY2enBFMWFyTEU4TFU2cUdzbGduV2hJYU9MeFlHSGVJQU1ESFZQVlZGMWZkZ3ZtWUdR0gG7AUFVX3lxTE1fU19oNTRVMmVSTVZJeDI1UUJtREpNMnN4bE9fMjE2MmIwbFI0YlVXbG1LdFVucjlmR0k2YWQydFpyaFE5MW9vcE96VWo3RFROYnNIc09Wa2hIZDNrZnlScFl2NnNpTzhZci1NVUJCcm1wM0Q3ODVueEtZRmkxb3BERFZMZFpuQXQ4SUhWWkpNY1RpWDg4SzVzZFUtYkpXWDJ1V29IYXp3a3p3V1hrWFBkcElZck5jbTRwNzg?oc=5",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Sửa Luật An toàn thực phẩm theo hướng quản lý cả chuỗi, siết trách nhiệm bằng dữ liệu",
+      "summary": "Bộ Y tế vừa đề xuất sửa đổi Luật An toàn thực phẩm nhằm nâng cao hiệu lực quản lý nhà nước trong tình hình mới.\n\n**Điểm cốt lõi:** Định hướng sửa luật chuyển trọng tâm từ hậu kiểm sang quản lý xuyên suốt cả chuỗi cung ứng thực phẩm, đồng thời siết chặt trách nhiệm của doanh nghiệp thông minh hóa bằng hệ thống dữ liệu số.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất, kinh doanh cần chuẩn hóa ngay hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS) và kết quả kiểm nghiệm minh bạch, sẵn sàng kết nối dữ liệu truy xuất nguồn gốc với cơ quan quản lý.",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQ0RpMnpLdjcyQnBGOGVFbjl4Ulo0QzZ4VlhMQWNZV1c2Y1pJQnhNNFpMakgxY1FqWVZ4V3p5c00tbXlqSmU1QVZ2UkRibURSNlc2YXhYS21VMi0zYW5jb2E5VWFqTm9sX2J6b05sbzVmZmVEcENobUFOeGltTWlXQ2NaU3kta1ZDbTVfRy04REswaHRhRnlrckpiQVl2bHQ2RTdiSWhYWERaTno4eURtWVRKVlMzQlE5?oc=5",
+      "pub_date": "Wed, 09 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Xuất nhập khẩu thực phẩm: Gỡ nút thắt từ khâu kiểm tra chuyên ngành",
+      "summary": "Bộ Y tế vừa ghi nhận những chuyển biến đáng chú ý nhằm tháo gỡ vướng mắc trong công tác kiểm tra chuyên ngành đối với hoạt động xuất nhập khẩu thực phẩm.\n\n**Điểm cốt lõi:** Tập trung rà soát, đơn giản hóa quy trình kiểm tra an toàn thực phẩm tại cửa khẩu, giảm thủ tục chồng chéo và rút ngắn thời gian",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNTVktcE1QZl81aDFLMGl6QzloVHE1cjV0bDE1WEFMTTJFQTBQdEZqa2J4bzN6cTd3YjQwd1NqVGhVdWplMmdTUDBEanJFdjI1VnlMOEFERUpjclItMmlzTjFBRnVPVm8xYks4QTZsTVVFZVR3VU5heUV3TVI0YnMzQ3JER3Z2blNsb3hhN3Jpbk5IMHZUQzhYXzdGcFBvLVI0dmRMYTNleGlFS0ZENzBKSWFybw?oc=5",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Vụ 15 người ngộ độc: Phạt chủ cơ sở bánh mì Ông Bảy 85 triệu đồng",
+      "summary": "Vụ ngộ độc thực phẩm khiến 15 người mắc bệnh tại cơ sở bánh mì Ông Bảy vừa vấp phải chế tài xử phạt nghiêm khắc từ cơ quan chức năng.\n\n**Điểm cốt lõi:** Chủ cơ sở bánh mì Ông Bảy chính thức bị phạt tiền 85 triệu đồng do vi phạm các quy định về an toàn thực phẩm, dẫn đến hậu quả xảy ra ngộ độc tập thể. \n\n**Góc nhìn thực chiến:** Vụ việc là lời cảnh tỉnh mạnh mẽ cho các cơ sở kinh doanh thức ăn đường phố và dịch vụ ăn uống. Doanh nghiệp bắt buộc phải kiểm soát chặt chẽ nguồn gốc nguyên liệu, điều kiện vệ sinh cơ sở và tuân thủ nghiêm ngặt các quy định pháp luật về ATTP nhằm tránh mức phạt kịch khung và rủi ro pháp lý.",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPYVVob3VBbVgxT2lHY0ZRSmc4VXBYTVNYY05uTHFfN1RERVJIQ2pvaWlibFlkMDZUc2VJd1piN0lEOHYwQWtxSTd0Uy1vaUxmelRSQXM5UmFsdFlTYnlNWk9JZHlidWtkb0JfaS11R3JnUUN0THJRZWhkbkJrQUE4dU5vNnIwd2dINFVqUUNmdWl5aWg1QXkwaTl1UVJacDlMRTYtdlVVMFhZM2tDLXJz?oc=5",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Ngăn chặn thuốc giả, thực phẩm bảo vệ sức khỏe giả trên nền tảng số",
+      "summary": "Trước sự bùng nổ của thương mại điện tử, Bộ Y tế đang đẩy mạnh phối hợp liên ngành nhằm quyết liệt ngăn chặn tình trạng kinh doanh thực phẩm bảo vệ sức",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVWVWalctQ3lwRmpkSHNzSEtlMEwzcDhjMlcwSXo2eFZ4Ync3LU9sdUg3NFc2T3VkN3NVWjU1Vm42WFVNWDlmS1dmV3NjLXVXSURaUUt0ZHJlbDBUTm9pTzdVcE1IOUJrV0JJYll5UTJPMDlKNGljRTVhY2N6LUQyN1JQTDFwWU9UZDRwR0FMamNzSFpuZnZMT0NaY2FodUdY?oc=5",
+      "pub_date": "Sun, 06 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "toàn thực phẩm phục vụ Tết Dương lịch, Tết Nguyên đán Đinh Mùi và Lễ hội",
+      "summary": "các (18) cơ (19) quan (20) chức (21) năng (22) vừa (23) đẩy (24) mạnh (25)",
+      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNcC1GQ0FTRDdkaXdHdGtCSWR0ZXZZdmw5ZnZSVDh6WUdGcDQ3dm1XN3pLQno2ekk2ZzNUMHgwUDRMTEIxc1YtY2ZLRFptVm5XalpkNHExM0JGUVlXVG5BWktfajVMQ1JiQVV5c0g2eWRVYTlVQzBIY1lISkJ1SjlLb2E3cVk3WlhoWi02Q3YtT1o5LUxiX1hLUmN5d04zTENtSENXTW54SWVReDRrTkZ0LW5KdF8zME1KUHJnZ0IyckJ6NGJJODZJYWcwZ21PTFVnUHFnaG9FeWs3dDNVSUVxUk9nQTdyUy1IOFU4?oc=5",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Đảm bảo an toàn thực phẩm phục vụ Tết Dương lịch, Tết Nguyên đán và Lễ hội Xuân năm 2027",
