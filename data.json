@@ -1,13 +1,43 @@
 {
-  "updated_at": "09:28 ngày 13/12/2026",
+  "updated_at": "14:38 ngày 13/12/2026",
   "models_used": [
-    "gemini-4-hydrogen",
-    "gemini-3.6-flash",
     "gemini-3.5-flash-lite"
   ],
-  "new_today": 12,
+  "new_today": 4,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Tăng cường kiểm tra, kiểm soát an toàn thực phẩm dịp Tết Dương lịch, Tết Nguyên đán",
+      "summary": "Đợt cao điểm dịp Tết Dương lịch và Tết Nguyên đán đang đến gần, Bộ Y tế vừa phát động chiến dịch tăng cường kiểm tra, kiểm soát toàn diện an toàn thực phẩm trên phạm vi toàn quốc.\n\n**Điểm cốt lõi:** Đoàn liên ngành tập trung rà soát các cơ sở sản xuất, kinh doanh thực phẩm, dịch vụ ăn uống, chú trọng nhóm hàng tiêu dùng mạnh trong dịp Tết như thịt, sản phẩm từ thịt, bánh kẹo, rượu mứt, nước giải khát và phụ gia thực phẩm nhằm ngăn chặn hàng giả, hàng kém chất lượng.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần lập tức rà soát lại tính pháp lý của hồ sơ tự công bố sản phẩm, tiêu chuẩn cơ sở (TCCS), kiểm soát nghiêm ngặt nguồn gốc nguyên liệu đầu vào, nhãn mác và kết quả kiểm nghiệm mẫu định kỳ để sẵn sàng đối phó với các đợt thanh, kiểm tra đột xuất.",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNQ0xMX2tHMHF2TXN1SVprZlg2em5yWktaMWp6TXNNc01MaW5yanJ0SzdvZGxndERQTG1nNnFLQ3g0aXZXMGUwR2h4R1YtbHpQWG9BS3BhN1ZXczNKMmpIdEdOaFFWSWV2TnJxU1MxRk5ONFZWY1FaNWwtRng3MkJQY3RNYW91TkljTDNXYl9paEdpMVBEV2RMZkUzYWpxZkh5SkUwNFNGSTNZRFBGX3ZSWlFVeWdlVEw3Rk5QN080VUpBclh2Uy1sNVNB?oc=5",
+      "pub_date": "Sun, 13 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Chặn thực phẩm giả, kém chất lượng trước mùa cao điểm Tết",
+      "summary": "Bộ Y tế vừa phát động đợt cao điểm kiểm tra nhằm ngăn chặn triệt để thực phẩm giả và kém chất lượng tràn lan dịp Tết.\n\n**Điểm cốt lõi:** Cơ quan chức năng siết chặt quản lý nguồn gốc, chất lượng và nhãn mác sản phẩm lưu thông trên thị trường, tập trung vào nhóm hàng tiêu dùng mạnh trong dịp lễ.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần khẩn trương rà soát toàn bộ hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS), kết quả kiểm nghiệm và điều kiện vệ sinh cơ sở sản xuất để phòng ngừa rủi ro bị thanh tra, thu hồi sản phẩm.",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNcmRHRWxyaVlObGFfY2ZSU0ItWUppTGZsYk9Md3NGWEFIUElhbjEya01PM0RDYzFDSGZILVVyZU1qVXBtUF9fSU1PTkNXQjJFeWhTX0xCZVd3WXhDMmdvSnM1bnlWekx3NkVCcm0tYVlKclJ3MnFFWl92MzR6NXJPcVluS2pWOHF6d25xZWFEeHl3MGM?oc=5",
+      "pub_date": "Sun, 13 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "TP Hồ Chí Minh: Siết quản lý an toàn thực phẩm dịp Tết Nguyên đán 2027",
+      "summary": "Nhằm siết chặt kỷ cương thị trường, TP. Hồ Chí Minh triển khai đợt cao điểm kiểm tra an toàn thực phẩm dịp Tết Nguyên đán 2027 với quy mô toàn diện.\n\n**Điểm cốt lõi:** Lực lượng chức năng tập trung thanh tra điều kiện sản xuất, nguồn gốc nguyên liệu, phụ gia thực phẩm, chất lượng bao bì tiếp xúc trực tiếp và việc tuân thủ quy định ghi nhãn đối với các mặt hàng tiêu thụ mạnh dịp Tết.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần khẩn trương rà soát hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS), kết quả kiểm nghiệm định kỳ và nhãn mác sản phẩm để sẵn sàng đối phó với các đoàn thanh tra cao điểm.",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRUJaVXhUajNpX05MdEoxVHA5THFwVTBhbV9US0NiXzIwUXUxdWl0LVFkT0JHcGxjU0V0SFJHNF83T3Jha3lpTWowZnl2N3J0UTl1c090WlkzTFk2UVdkQU4xbUk3bzZheW5YekZQcTUtYzhQMkVac2dSM2l1bWhSV1ZKZkFpN0syaXRXZkNRQ3ZYeUllNFVSQTlTOEdGRzN5RlQyM240amhrWGRqbHhRVVRB?oc=5",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Ngộ độc thực phẩm tăng mạnh, thức ăn đường phố tiềm ẩn nhiều nguy cơ",
+      "summary": "Tình trạng ngộ độc thực phẩm và thức ăn đường phố đang diễn biến phức tạp, đặt ra thách thức lớn về kiểm soát an toàn thực phẩm.\n\n**Điểm cốt lõi:** Nguy cơ mất an toàn từ thực phẩm đường phố gia tăng mạnh, đòi hỏi siết chặt quản lý điều kiện vệ sinh, nguồn gốc nguyên liệu và kiểm soát mối nguy sinh học, hóa học tại các cơ sở kinh doanh dịch vụ ăn uống.\n\n**Góc nhìn thực chiến:** Doanh nghiệp và hộ kinh doanh cần gấp rút rà soát tiêu chuẩn cơ sở (TCCS), kiểm soát nghiêm ngặt nguồn gốc nguyên liệu đầu vào và kết quả kiểm nghiệm để phòng ngừa rủi ro pháp lý và xử phạt vi phạm hành chính.",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPRzBFbXMxdThaczAzQ2FJUzRDdlFxV0RvNzQ0X2UzNm5yMFd5eVhTT0FJUGxENHV6WXJ6VldiQWhqRVNrNjZpd2hqc1ZsQ05fanppWk45cUFpelRmN2gtVHIyU0dyNWp2SlE0VUhiVWhXMC13ZWZuU1puQzZLWjAxMkxydHZlUG9LY05uNm1FM2F6VFR3dXo1bkhWVVRZVncxUGFQYkJlc0xaNmpoeWtwNE1kOFRPa202T241b3Jn?oc=5",
+      "pub_date": "Wed, 09 Dec 2026",
+      "fetched_date": "13/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Công an xã Tánh Linh phối hợp kiểm tra an toàn thực phẩm dịp cuối năm 2026",
