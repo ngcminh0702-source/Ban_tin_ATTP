@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Dựng Video Reels/TikTok ATTP (9:16)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --panel: #1e293b;
+            --border: #334155;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #3b82f6;
+            --green: #10b981;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 24px 18px;
+            font-family: "Be Vietnam Pro", system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+        }
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 390px minmax(0, 1fr);
+            gap: 26px;
+            align-items: start;
+        }
+        @media (max-width: 920px) {
+            .wrap { grid-template-columns: 1fr; }
+        }
+        .phone-panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: sticky;
+            top: 20px;
+        }
+        canvas {
+            width: 340px;
+            height: 604px;
+            border-radius: 14px;
+            background: #081426;
+            box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+        }
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        button {
+            flex: 1;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 11px 14px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: opacity 0.15s;
+        }
+        button:hover { opacity: 0.92; }
+        button:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-play { background: var(--accent); color: #fff; }
+        .btn-export { background: var(--green); color: #052e16; }
+        .status-note {
+            font-size: 12.5px;
+            color: #93c5fd;
+            margin-top: 10px;
+            text-align: center;
+            min-height: 18px;
+        }
+        .content-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .box {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+        h1 { font-size: 20px; margin: 0 0 6px 0; }
+        h2 { font-size: 15.5px; margin: 0 0 12px 0; color: #93c5fd; }
+        .sub { font-size: 13px; color: var(--muted); margin: 0; }
+        .scene-editor {
+            display: grid;
+            gap: 10px;
+        }
+        .scene-row {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+        .scene-row label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 4px;
+        }
+        .scene-row input, .scene-row textarea {
+            width: 100%;
+            background: #0f172a;
+            color: #fff;
+            border: 1px solid #334155;
+            border-radius: 7px;
+            padding: 7px 10px;
+            font-family: inherit;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        .post-copy {
+            width: 100%;
+            min-height: 220px;
+            background: #0f172a;
+            color: #e2e8f0;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 13.5px;
+            line-height: 1.58;
+        }
+        .voice-list {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 13.5px;
+            color: #e2e8f0;
+        }
+        .voice-list li { margin-bottom: 8px; }
+        .copy-btn {
+            background: #334155;
+            color: #fff;
+            flex: none;
+            margin-top: 8px;
+            padding: 8px 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrap">
+    <div class="phone-panel">
+        <canvas id="reelCanvas" width="1080" height="1920"></canvas>
+        <div class="btn-row">
+            <button id="playBtn" class="btn-play" onclick="startPreview()">▶️ Xem thử Video (38s)</button>
+            <button id="exportBtn" class="btn-export" onclick="exportVideo()">🎬 Xuất file Video (1080p)</button>
+        </div>
+        <div id="statusText" class="status-note">Sẵn sàng phát hoặc xuất file video 1080×1920 (30fps).</div>
+    </div>
+
+    <div class="content-panel">
+        <div class="box">
+            <h1>🎬 Studio Dựng Video Ngắn ATTP (TikTok • FB Reels • YouTube Shorts)</h1>
+            <p class="sub">Đã dựng sẵn Video #1 từ chính tin nóng trên web của bạn. Bạn có thể bấm <b>Xuất file Video (1080p)</b> bên trái để tải file video chuyển động về máy, sau đó đưa vào <b>CapCut</b> thu âm giọng thật 38 giây theo kịch bản dưới đây.</p>
+        </div>
+
+        <div class="box">
+            <h2>🎙️ Lời thoại thu âm 38 giây (Đọc tự nhiên, dứt khoát)</h2>
+            <ol class="voice-list">
+                <li><b>[00s – 06s | Hook]:</b> "Nhiều quán ăn bị phạt tới 80–90 triệu khi xảy ra sự cố ngộ độc, không chỉ vì đồ ăn mà vì thiếu đúng 2 thứ này khi đoàn kiểm tra bước vào!"</li>
+                <li><b>[06s – 15s | Điểm 1]:</b> "Thứ nhất là Sổ kiểm thực 3 bước: kiểm trước khi chế biến, trong khi chế biến và trước khi ăn — kèm hóa đơn chứng minh nguồn gốc nguyên liệu đầu vào."</li>
+                <li><b>[15s – 24s | Điểm 2]:</b> "Thứ hai là Lưu mẫu thức ăn ít nhất 24 giờ theo đúng Quyết định 1246 của Bộ Y tế. Không có mẫu lưu, khi xảy ra sự cố quán gần như mất bằng chứng tự bảo vệ mình."</li>
+                <li><b>[24s – 32s | Giải pháp]:</b> "Làm F&B hay bếp ăn tập thể cuối năm đang vào đợt thanh tra cao điểm, đừng đợi đoàn tới mới cuống cuồng tìm biểu mẫu."</li>
+                <li><b>[32s – 38s | CTA]:</b> "Mình có để sẵn bộ biểu mẫu kiểm thực & checklist ATTP miễn phí ở phần bình luận / bio, ai cần nhắn mình gửi ngay nhé!"</li>
+            </ol>
+        </div>
+
+        <div class="box">
+            <h2>✏️ Chỉnh chữ trên từng cảnh Video (Tái sử dụng cho mọi tin tuần sau)</h2>
+            <div id="sceneEditor" class="scene-editor"></div>
+        </div>
+
+        <div class="box">
+            <h2>📝 Bài đăng mẫu Facebook / Fanpage / Group F&B & LinkedIn</h2>
+            <textarea id="fbPost" class="post-copy">🚨 QUÁN ĂN BỊ PHẠT NẶNG KHI XẢY RA SỰ CỐ ATTP: ĐỪNG BỎ QUÊN 2 "LÁ CHẮN PHÁP LÝ" NÀY!
+
+Cuối năm đang là cao điểm hậu kiểm ATTP tại các cơ sở ăn uống, bếp ăn tập thể và tiệm bánh/đồ ăn nhanh. Thực tế đi đánh giá hệ thống, mình thấy rất nhiều chủ quán nấu nướng rất sạch sẽ nhưng khi đoàn kiểm tra hỏi đến HỒ SƠ CHỨNG MINH thì lại trắng tay.
+
+Đối chiếu theo Nghị định 155/2018/NĐ-CP và Quyết định 1246/QĐ-BYT, các cơ sở dịch vụ ăn uống / bếp ăn cần đặc biệt lưu ý 3 chốt chặn sau:
+
+1️⃣ Hóa đơn, chứng từ nguồn gốc nguyên liệu đầu vào:
+Phải truy xuất được nhà cung cấp (nhất là thịt, pate, chả, nước sốt, phụ gia). Mua trôi nổi không giấy tờ là điểm gãy đầu tiên.
+
+2️⃣ Sổ kiểm thực 3 bước (theo QĐ 1246/QĐ-BYT):
+Ghi nhận kiểm tra trước khi chế biến – trong khi chế biến – trước khi ăn. Viết gọn nhưng phải làm thật, đều đặn hằng ngày.
+
+3️⃣ Lưu mẫu thức ăn tối thiểu 24 giờ (với cơ sở thuộc diện bắt buộc):
+Đúng lượng mẫu, có tem niêm phong ngày giờ và bảo quản lạnh riêng. Khi có nghi ngờ ngộ độc, đây là bằng chứng khoa học & pháp lý quan trọng nhất để phân định nguyên nhân.
+
+📌 Mình vẫn cập nhật điểm báo pháp luật ATTP & góc nhìn thực chiến hằng ngày tại:
+👉 https://ngcminh0702-source.github.io/Ban_tin_ATTP/
+
+Anh/chị chủ quán hoặc các bạn QA/QC cần file mẫu Checklist tự kiểm tra ATTP, rà soát nhãn sản phẩm, hồ sơ tự công bố hoặc hệ thống ISO 22000 / HACCP thì cứ nhắn trực tiếp cho mình qua Zalo nhé!
+
+#AnToanThucPham #ATTP #FnB #HACCP #ISO22000 #PhapCheThucPham</textarea>
+            <button class="copy-btn" onclick="copyPost()">📋 Copy bài viết</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const SCENES = [
+        {
+            duration: 6,
+            tag: "CẢNH BÁO PHÁP LÝ F&B",
+            accent: "#ef4444",
+            headline: "QUÁN ĂN BỊ PHẠT 85 TRIỆU",
+            sub: "Thiếu 2 'bằng chứng sống' này khi đoàn kiểm tra ATTP bước vào!",
+            badge: "Cao điểm kiểm tra cuối năm"
+        },
+        {
+            duration: 9,
+            tag: "CHỐT CHẶN SỐ 01",
+            accent: "#3b82f6",
+            headline: "SỔ KIỂM THỰC 3 BƯỚC",
+            sub: "1. Trước khi chế biến (hóa đơn, nguồn gốc)\n2. Trong khi chế biến (vệ sinh, nhiễm chéo)\n3. Trước khi ăn",
+            badge: "Quyết định 1246/QĐ-BYT"
+        },
+        {
+            duration: 9,
+            tag: "CHỐT CHẶN SỐ 02",
+            accent: "#0ea5e9",
+            headline: "LƯU MẪU THỨC ĂN 24 GIỜ",
+            sub: "Đủ định lượng • Dán nhãn ngày giờ • Bảo quản lạnh riêng để làm bằng chứng pháp lý khi có sự cố.",
+            badge: "Nghị định 155/2018/NĐ-CP"
+        },
+        {
+            duration: 8,
+            tag: "LỖI HAY MẮC NHẤT",
+            accent: "#f59e0b",
+            headline: "NẤU SẠCH NHƯNG... THIẾU HỒ SƠ",
+            sub: "Mua nguyên liệu không hóa đơn/COA hoặc ghi sổ chống đối cuối tháng sẽ bị phạt rất nặng theo NĐ 115 & NĐ 124.",
+            badge: "Góc nhìn ISO / HACCP"
+        },
+        {
+            duration: 6,
+            tag: "BẢN TIN PHÁP LUẬT ATTP",
+            accent: "#10b981",
+            headline: "NHẬN CHECKLIST ATTP MIỄN PHÍ",
+            sub: "Tư vấn Hồ sơ Tự công bố • Ghi nhãn • ISO 22000 & HACCP\nXem link ở Bio / Bình luận!",
+            badge: "Nguyễn Công Minh • Pháp chế & QA"
+        }
+    ];
+
+    const canvas = document.getElementById('reelCanvas');
+    const ctx = canvas.getContext('2d');
+    let animId = null;
+    let isRecording = false;
+
+    function buildEditor() {
+        const host = document.getElementById('sceneEditor');
+        host.innerHTML = SCENES.map((s, idx) => `
+            <div class="scene-row">
+                <label>Cảnh ${idx + 1} (${s.duration}s) — ${s.tag}</label>
+                <input type="text" value="${s.headline.replace(/"/g, '&quot;')}" oninput="SCENES[${idx}].headline = this.value; drawFrame(getSceneStart(${idx}) + 1);">
+                <textarea rows="2" oninput="SCENES[${idx}].sub = this.value; drawFrame(getSceneStart(${idx}) + 1);">${s.sub}</textarea>
+            </div>
+        `).join('');
+    }
+
+    function getTotalDuration() {
+        return SCENES.reduce((acc, s) => acc + s.duration, 0);
+    }
+
+    function getSceneStart(index) {
+        let t = 0;
+        for (let i = 0; i < index; i++) t += SCENES[i].duration;
+        return t;
+    }
+
+    function getSceneAt(t) {
+        let elapsed = 0;
+        for (let i = 0; i < SCENES.length; i++) {
+            const s = SCENES[i];
+            if (t < elapsed + s.duration || i === SCENES.length - 1) {
+                return { scene: s, index: i, localT: Math.max(0, t - elapsed) };
+            }
+            elapsed += s.duration;
+        }
+        return { scene: SCENES[0], index: 0, localT: 0 };
+    }
+
+    function wrapLines(context, text, maxWidth) {
+        const paragraphs = String(text || "").split('\n');
+        const lines = [];
+        paragraphs.forEach(para => {
+            const words = para.split(/\s+/).filter(Boolean);
+            let current = "";
+            words.forEach(w => {
+                const test = current ? current + " " + w : w;
+                if (context.measureText(test).width > maxWidth && current) {
+                    lines.push(current);
+                    current = w;
+                } else {
+                    current = test;
+                }
+            });
+            if (current) lines.push(current);
+        });
+        return lines;
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+    }
+
+    function drawFrame(t) {
+        const W = canvas.width;
+        const H = canvas.height;
+        const total = getTotalDuration();
+        const { scene, index, localT } = getSceneAt(t);
+
+        // Background gradient
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, "#071324");
+        grad.addColorStop(0.55, "#0d2342");
+        grad.addColorStop(1, "#09192f");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle animated glow circle
+        const pulse = Math.sin(t * 2.2) * 30;
+        const radial = ctx.createRadialGradient(W * 0.8, 360, 40, W * 0.8, 360, 520 + pulse);
+        radial.addColorStop(0, scene.accent + "44");
+        radial.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = radial;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle grid pattern
+        ctx.strokeStyle = "rgba(255,255,255,0.035)";
+        ctx.lineWidth = 2;
+        for (let x = 90; x < W; x += 120) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (let y = 120; y < H; y += 120) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+
+        // Top story progress bars
+        const barGap = 14;
+        const barW = (W - 160 - barGap * (SCENES.length - 1)) / SCENES.length;
+        for (let i = 0; i < SCENES.length; i++) {
+            const bx = 80 + i * (barW + barGap);
+            ctx.fillStyle = "rgba(255,255,255,0.18)";
+            roundRect(ctx, bx, 88, barW, 10, 5);
+            ctx.fill();
+
+            let ratio = i < index ? 1 : (i === index ? Math.min(1, localT / scene.duration) : 0);
+            if (ratio > 0) {
+                ctx.fillStyle = "#ffffff";
+                roundRect(ctx, bx, 88, barW * ratio, 10, 5);
+                ctx.fill();
+            }
+        }
+
+        // Brand header
+        ctx.fillStyle = "#93c5fd";
+        ctx.font = "700 32px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("⚖️ BẢN TIN PHÁP LUẬT ATTP", 84, 170);
+
+        // Entrance animation offset
+        const ease = Math.min(1, localT / 0.45);
+        const slideY = (1 - Math.pow(ease, 0.5)) * 45;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, localT / 0.3 + 0.15);
+        ctx.translate(0, slideY);
+
+        // Tag pill
+        ctx.font = "800 30px 'Be Vietnam Pro', sans-serif";
+        const tagW = ctx.measureText(scene.tag).width + 64;
+        ctx.fillStyle = scene.accent;
+        roundRect(ctx, 84, 370, tagW, 68, 34);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(scene.tag, 116, 415);
+
+        // Main Card
+        ctx.fillStyle = "rgba(15, 29, 53, 0.86)";
+        ctx.strokeStyle = scene.accent;
+        ctx.lineWidth = 4;
+        roundRect(ctx, 76, 480, W - 152, 910, 36);
+        ctx.fill();
+        ctx.stroke();
+
+        // Headline
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 72px 'Be Vietnam Pro', sans-serif";
+        const headLines = wrapLines(ctx, scene.headline, W - 260);
+        let cursorY = 610;
+        headLines.forEach(line => {
+            ctx.fillText(line, 130, cursorY);
+            cursorY += 92;
+        });
+
+        // Accent divider
+        ctx.fillStyle = scene.accent;
+        roundRect(ctx, 130, cursorY - 26, 150, 10, 5);
+        ctx.fill();
+
+        // Body points
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "600 46px 'Be Vietnam Pro', sans-serif";
+        const subLines = wrapLines(ctx, scene.sub, W - 260);
+        let subY = cursorY + 66;
+        subLines.forEach(line => {
+            ctx.fillText(line, 130, subY);
+            subY += 68;
+        });
+
+        // Legal reference badge inside card bottom
+        ctx.fillStyle = "rgba(255,255,255,0.1)";
+        roundRect(ctx, 130, 1255, W - 260, 86, 20);
+        ctx.fill();
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "700 36px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("📌 Căn cứ: " + scene.badge, 162, 1310);
+
+        ctx.restore();
+
+        // Footer bar
+        ctx.fillStyle = "rgba(255,255,255,0.75)";
+        ctx.font = "600 32px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Nguyễn Công Minh • Pháp lý Công bố & ISO/HACCP", 84, 1790);
+
+        // Overall progress bar bottom
+        ctx.fillStyle = scene.accent;
+        ctx.fillRect(0, H - 14, W * Math.min(1, t / total), 14);
+    }
+
+    function startPreview() {
+        if (isRecording) return;
+        if (animId) cancelAnimationFrame(animId);
+        const total = getTotalDuration();
+        const start = performance.now();
+        document.getElementById('statusText').textContent = "▶️ Đang phát bản xem thử...";
+
+        function loop(now) {
+            const elapsed = (now - start) / 1000;
+            if (elapsed >= total) {
+                drawFrame(total - 0.05);
+                document.getElementById('statusText').textContent = "✅ Đã phát xong (38 giây).";
+                return;
+            }
+            drawFrame(elapsed);
+            animId = requestAnimationFrame(loop);
+        }
+        animId = requestAnimationFrame(loop);
+    }
+
+    function exportVideo() {
+        if (isRecording) return;
+        if (animId) cancelAnimationFrame(animId);
+
+        const stream = canvas.captureStream(30);
+        const mimeCandidates = [
+            'video/webm;codecs=vp9',
+            'video/webm;codecs=vp8',
+            'video/webm'
+        ];
+        const mimeType = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+        const recorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: 6000000 } : {});
+        const chunks = [];
+
+        isRecording = true;
+        document.getElementById('exportBtn').disabled = true;
+        document.getElementById('playBtn').disabled = true;
+
+        recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+        recorder.onstop = () => {
+            const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'attp_reel_1080x1920.webm';
+            a.click();
+            isRecording = false;
+            document.getElementById('exportBtn').disabled = false;
+            document.getElementById('playBtn').disabled = false;
+            document.getElementById('statusText').textContent = "✅ Đã tải xong attp_reel_1080x1920.webm! Đưa thẳng vào CapCut lồng tiếng là đăng được ngay.";
+        };
+
+        recorder.start();
+        const total = getTotalDuration();
+        const start = performance.now();
+
+        function recLoop(now) {
+            const elapsed = (now - start) / 1000;
+            document.getElementById('statusText').textContent = `🔴 Đang render & ghi hình: ${Math.min(total, Math.round(elapsed))}/${total}s (giữ tab này mở)...`;
+            if (elapsed >= total) {
+                drawFrame(total - 0.05);
+                recorder.stop();
+                return;
+            }
+            drawFrame(elapsed);
+            requestAnimationFrame(recLoop);
+        }
+        requestAnimationFrame(recLoop);
+    }
+
+    function copyPost() {
+        const el = document.getElementById('fbPost');
+        el.select();
+        navigator.clipboard.writeText(el.value);
+        document.getElementById('statusText').textContent = "📋 Đã copy bài viết mẫu vào clipboard!";
+    }
+
+    buildEditor();
+    document.fonts.ready.then(() => drawFrame(0.6));
+</script>
+</body>
+</html>

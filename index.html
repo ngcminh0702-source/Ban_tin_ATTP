@@ -3,164 +3,805 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bản Tin Pháp Luật ATTP</title>
+    <title>Bản Tin Pháp Luật & Hệ Thống ATTP | Tư Vấn Công Bố • ISO 22000 • HACCP</title>
+    <meta name="description" content="Cập nhật hằng ngày văn bản pháp luật An toàn thực phẩm (ATTP), QCVN, Nghị định, thu hồi - xử phạt và góc nhìn thực chiến về Tự công bố, Ghi nhãn, ISO 22000 & HACCP.">
+    <meta property="og:title" content="Bản Tin Pháp Luật & Hệ Thống ATTP">
+    <meta property="og:description" content="Điểm báo pháp chế ATTP hằng ngày & góc nhìn thực chiến cho doanh nghiệp thực phẩm, cơ sở F&B và QA/QC.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="Logo%20IFT.png">
     <link rel="icon" type="image/png" href="Logo%20IFT.png">
     <link rel="apple-touch-icon" href="Logo%20IFT.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #f8f9fa; --card: #ffffff; --text: #1a1a1a;
-            --muted: #666666; --accent: #0f62fe; --border: #e5e7eb;
+            --bg: #f3f6fb;
+            --card: #ffffff;
+            --navy: #0c2340;
+            --navy-2: #163a66;
+            --text: #0f172a;
+            --body: #334155;
+            --muted: #64748b;
+            --accent: #0b63f6;
+            --accent-soft: #eef4ff;
+            --zalo: #0068ff;
+            --teal: #0d9488;
+            --border: #e2e8f0;
+            --danger: #dc2626;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 28px rgba(12, 35, 64, 0.07);
+            --radius: 14px;
         }
+
+        * { box-sizing: border-box; }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg); color: var(--text);
-            line-height: 1.6; margin: 0; padding: 20px 16px;
+            font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.62;
+            margin: 0;
+            padding: 0 0 84px 0;
         }
-        .container { max-width: 780px; margin: 0 auto; }
-        header {
-            border-bottom: 2px solid var(--text); padding-bottom: 16px; margin-bottom: 20px;
-            display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+
+        /* Top Hero Bar */
+        .hero-wrap {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #0f4c81 100%);
+            color: #ffffff;
+            padding: 26px 18px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
-        .header-left { display: flex; align-items: center; gap: 14px; }
-        .header-logo { width: 48px; height: 48px; object-fit: contain; border-radius: 8px; }
-        h1 { font-size: 24px; margin: 0 0 4px 0; letter-spacing: -0.5px; }
-        .meta { font-size: 13px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
-        
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .hero-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-logo {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.14);
+            color: #dbeafe;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0 0 4px 0;
+            letter-spacing: -0.4px;
+            color: #ffffff;
+        }
+
+        .hero-sub {
+            font-size: 13.5px;
+            color: #cbd5e1;
+            margin: 0 0 8px 0;
+        }
+
+        .meta {
+            font-size: 12.5px;
+            color: #93c5fd;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-zalo-hero {
+            background: #ffffff;
+            color: var(--navy);
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-zalo-hero:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+        }
+
         .refresh-btn {
-            background: var(--accent); color: #fff; border: none;
-            padding: 9px 15px; border-radius: 8px; font-size: 13px; font-weight: 600;
-            cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-            transition: opacity 0.2s; white-space: nowrap;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+            white-space: nowrap;
+            font-family: inherit;
         }
-        .refresh-btn:hover { opacity: 0.9; }
-        .refresh-btn:disabled { background: #94a3b8; cursor: not-allowed; }
-        
+
+        .refresh-btn:hover { background: rgba(255, 255, 255, 0.2); }
+        .refresh-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* Main Layout */
+        .main-wrap {
+            padding: 22px 18px 0;
+        }
+
+        .layout-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 330px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 940px) {
+            .layout-grid {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                order: -1;
+            }
+        }
+
         .status-banner {
-            display: none; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
-            padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px;
+            display: none;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            padding: 11px 15px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            margin-bottom: 16px;
         }
 
+        /* Upcoming Legal Alert */
         .upcoming-box {
-            display: none; background: #fff5f5; border: 1px solid #feb2b2;
-            border-left: 5px solid #e53e3e; border-radius: 10px;
-            padding: 16px 18px; margin-bottom: 20px;
+            display: none;
+            background: linear-gradient(180deg, #fff5f5 0%, #ffffff 100%);
+            border: 1px solid #fecaca;
+            border-left: 5px solid var(--danger);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
         }
-        .upcoming-header {
-            font-size: 15px; font-weight: 700; color: #9b2c2c;
-            margin: 0 0 10px 0; display: flex; align-items: center; gap: 6px;
-        }
-        .upcoming-item {
-            background: #ffffff; border: 1px solid #fed7d7; border-radius: 8px;
-            padding: 12px 14px; margin-bottom: 8px;
-        }
-        .upcoming-item:last-child { margin-bottom: 0; }
-        .upcoming-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-        .countdown-badge {
-            font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px;
-            background: #e53e3e; color: #fff;
-        }
-        .countdown-badge.soon { background: #dd6b20; }
-        .upcoming-title { font-size: 15px; font-weight: 700; color: #1a202c; margin: 0 0 4px 0; }
-        .upcoming-note { font-size: 13.5px; color: #4a5568; margin: 0 0 6px 0; }
 
-        .controls { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+        .upcoming-header {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #991b1b;
+            margin: 0 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .upcoming-item {
+            background: #ffffff;
+            border: 1px solid #fee2e2;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+        }
+
+        .upcoming-item:last-child { margin-bottom: 0; }
+        .upcoming-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .countdown-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .countdown-badge.soon { background: #d97706; }
+        .upcoming-title { font-size: 14.5px; font-weight: 700; color: var(--text); margin: 0 0 4px 0; }
+        .upcoming-note { font-size: 13px; color: var(--body); margin: 0 0 6px 0; }
+
+        /* Search & Filters */
+        .toolbar-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
         .search-box {
-            flex: 1; min-width: 220px; padding: 10px 14px;
-            border: 1px solid var(--border); border-radius: 8px;
-            font-size: 14px; background: var(--card);
+            flex: 1;
+            min-width: 220px;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #f8fafc;
+            transition: border-color 0.15s, background 0.15s;
         }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #ffffff;
+        }
+
         .date-select {
-            padding: 10px 14px; border: 1px solid var(--border);
-            border-radius: 8px; font-size: 14px; background: var(--card); cursor: pointer;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-family: inherit;
+            background: #f8fafc;
+            cursor: pointer;
+            font-weight: 500;
         }
-        .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 16px; }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
         .filter-btn {
-            background: var(--card); border: 1px solid var(--border);
-            padding: 6px 14px; border-radius: 20px; font-size: 13px;
-            cursor: pointer; white-space: nowrap; font-weight: 500;
+            background: #f1f5f9;
+            border: 1px solid transparent;
+            color: #334155;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 600;
+            transition: all 0.15s;
         }
-        .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+        .filter-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .filter-btn.active {
+            background: var(--navy);
+            color: #ffffff;
+        }
+
+        /* Article Cards */
         .article-card {
-            background: var(--card); border: 1px solid var(--border);
-            border-radius: 10px; padding: 20px; margin-bottom: 16px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.2s ease, transform 0.15s ease;
         }
+
+        .article-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
         .article-card.high-priority {
-            border-left: 4px solid #dc2626;
+            border-left: 4px solid var(--danger);
         }
-        .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-        .badges-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .badges-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
         .badge {
-            font-size: 11px; font-weight: 700; text-transform: uppercase;
-            color: var(--accent); background: #edf5ff; padding: 3px 8px; border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 3px 9px;
+            border-radius: 6px;
         }
+
         .priority-badge {
-            font-size: 11px; font-weight: 700;
-            color: #991b1b; background: #fee2e2; padding: 3px 8px; border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #991b1b;
+            background: #fee2e2;
+            padding: 3px 9px;
+            border-radius: 6px;
         }
+
         .tag-chip {
-            font-size: 11px; font-weight: 500;
-            color: #374151; background: #f3f4f6; padding: 2px 7px; border-radius: 12px;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 2px 9px;
+            border-radius: 999px;
         }
-        .fetched-tag { font-size: 12px; color: var(--muted); }
-        .article-title { font-size: 18px; font-weight: 700; margin: 0 0 12px 0; color: var(--text); }
-        .summary { font-size: 15px; color: #2d3748; margin-bottom: 16px; }
+
+        .fetched-tag {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .article-title {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.42;
+            margin: 0 0 12px 0;
+            color: var(--text);
+        }
+
+        .summary {
+            font-size: 14.8px;
+            color: var(--body);
+            margin-bottom: 16px;
+        }
+
         .summary p { margin: 0 0 10px 0; }
         .summary p:last-child { margin-bottom: 0; }
+        .summary strong { color: var(--text); }
+
         .summary .angle-box {
-            background: #f0f7ff; border-left: 3px solid var(--accent);
-            padding: 9px 12px; border-radius: 6px; margin-top: 8px;
+            background: linear-gradient(90deg, #f0f7ff 0%, #f8fbff 100%);
+            border: 1px solid #dbeafe;
+            border-left: 4px solid var(--accent);
+            padding: 11px 14px;
+            border-radius: 8px;
+            margin-top: 10px;
+            color: #1e293b;
         }
-        .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid #f0f0f0; padding-top: 12px; }
-        .date { font-size: 12px; color: var(--muted); }
-        .read-link { font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
-        .read-link:hover { text-decoration: underline; }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 12px;
+        }
+
+        .date {
+            font-size: 12.5px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .ask-link {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--zalo);
+            background: #eef6ff;
+            border: 1px solid #bfdbfe;
+            padding: 5px 11px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+
+        .ask-link:hover {
+            background: #dbeafe;
+        }
+
+        .read-link {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .read-link:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        /* Sidebar Consulting Profile */
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .consult-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .consult-head {
+            background: linear-gradient(135deg, var(--navy) 0%, #17467a 100%);
+            color: #ffffff;
+            padding: 18px 18px 16px;
+        }
+
+        .consult-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #bae6fd;
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .consult-name {
+            font-size: 17.5px;
+            font-weight: 800;
+            margin: 0 0 3px 0;
+        }
+
+        .consult-role {
+            font-size: 12.8px;
+            color: #cbd5e1;
+            margin: 0;
+        }
+
+        .consult-body {
+            padding: 16px 18px 18px;
+        }
+
+        .service-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 16px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .service-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            font-size: 13.3px;
+            color: var(--body);
+            line-height: 1.48;
+        }
+
+        .svc-icon {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+
+        .cta-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .btn-zalo-main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--zalo);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 11px 14px;
+            border-radius: 10px;
+            transition: opacity 0.15s;
+        }
+
+        .btn-zalo-main:hover { opacity: 0.93; }
+
+        .btn-phone-main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #f8fafc;
+            color: var(--navy);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 10px 14px;
+            border-radius: 10px;
+            transition: background 0.15s;
+        }
+
+        .btn-phone-main:hover { background: #f1f5f9; }
+
+        .checklist-card {
+            background: #ffffff;
+            border: 1px dashed #93c5fd;
+            border-radius: var(--radius);
+            padding: 15px 17px;
+        }
+
+        .checklist-card h3 {
+            font-size: 14px;
+            font-weight: 800;
+            margin: 0 0 6px 0;
+            color: var(--navy);
+        }
+
+        .checklist-card p {
+            font-size: 12.8px;
+            color: var(--body);
+            margin: 0 0 10px 0;
+        }
+
+        .checklist-link {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .checklist-link:hover { text-decoration: underline; }
+
+        /* Floating Contact Widget */
+        .floating-cta {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 90;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .float-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 16px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 8px 22px rgba(0, 104, 255, 0.28);
+            transition: transform 0.15s ease;
+        }
+
+        .float-pill:hover { transform: translateY(-2px); }
+
+        .float-zalo {
+            background: var(--zalo);
+            color: #ffffff;
+        }
+
+        .float-call {
+            background: var(--navy);
+            color: #ffffff;
+            box-shadow: 0 8px 22px rgba(12, 35, 64, 0.25);
+        }
+
+        .site-footer {
+            max-width: 1140px;
+            margin: 28px auto 0;
+            padding: 18px 18px 0;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
     </style>
 </head>
 <body>
-<div class="container">
-    <header>
-        <div class="header-left">
-            <img src="Logo%20IFT.png" alt="IFT Logo" class="header-logo" onerror="this.style.display='none'">
+
+<div class="hero-wrap">
+    <div class="container hero-inner">
+        <div class="brand-left">
+            <img src="Logo%20IFT.png" alt="Logo Bản Tin ATTP" class="header-logo" onerror="this.style.display='none'">
             <div>
+                <div class="eyebrow">⚖️ Pháp Chế Thực Phẩm & Quản Lý Chất Lượng</div>
                 <h1>Bản Tin Pháp Luật ATTP</h1>
+                <p class="hero-sub">Cập nhật QCVN, Nghị định, hậu kiểm & góc nhìn thực chiến Công bố • Ghi nhãn • ISO 22000 • HACCP</p>
                 <div class="meta">
-                    <span id="updated-time">Đang tải...</span>
+                    <span id="updated-time">Đang tải dữ liệu...</span>
                     <span>•</span>
                     <span id="total-count">0 văn bản lưu trữ</span>
                 </div>
             </div>
         </div>
-        <button id="sync-btn" class="refresh-btn" onclick="triggerUpdate()">🔄 Quét tin mới ngay</button>
-    </header>
-
-    <div id="status-banner" class="status-banner"></div>
-
-    <section id="upcoming-section" class="upcoming-box">
-        <div class="upcoming-header">⏰ CẢNH BÁO VĂN BẢN SẮP CÓ HIỆU LỰC (14 NGÀY TỚI)</div>
-        <div id="upcoming-list"></div>
-    </section>
-
-    <div class="controls">
-        <input type="text" id="search-input" class="search-box" placeholder="🔍 Tìm theo số hiệu, ngành hàng, từ khóa (VD: QCVN, sữa, phụ gia, nhãn...)" oninput="applyFilters()">
-        <select id="date-filter" class="date-select" onchange="applyFilters()">
-            <option value="ALL">📅 Tất cả các ngày</option>
-        </select>
+        <div class="hero-actions">
+            <a id="hero-zalo-btn" href="#" target="_blank" rel="noopener" class="btn-zalo-hero">💬 Tư vấn Hồ sơ / ISO-HACCP</a>
+            <button id="sync-btn" class="refresh-btn" onclick="triggerUpdate()">🔄 Quét tin mới</button>
+        </div>
     </div>
-
-    <div class="filters">
-        <button class="filter-btn active" onclick="setCategory('Tất cả', this)">Tất cả</button>
-        <button class="filter-btn" onclick="setCategory('HIGH', this)">🔥 Quan trọng</button>
-        <button class="filter-btn" onclick="setCategory('Bộ Y tế', this)">Bộ Y tế</button>
-        <button class="filter-btn" onclick="setCategory('Bộ Công Thương', this)">Bộ Công Thương</button>
-        <button class="filter-btn" onclick="setCategory('Bộ NN & Môi trường', this)">Bộ NN & Môi trường</button>
-        <button class="filter-btn" onclick="setCategory('Văn bản Pháp luật', this)">Văn bản Pháp luật</button>
-    </div>
-
-    <div id="news-feed"></div>
 </div>
 
+<div class="container main-wrap">
+    <div id="status-banner" class="status-banner"></div>
+
+    <div class="layout-grid">
+        <main>
+            <section id="upcoming-section" class="upcoming-box">
+                <div class="upcoming-header">⏰ CẢNH BÁO VĂN BẢN SẮP CÓ HIỆU LỰC (14 NGÀY TỚI)</div>
+                <div id="upcoming-list"></div>
+            </section>
+
+            <div class="toolbar-card">
+                <div class="controls">
+                    <input type="text" id="search-input" class="search-box" placeholder="🔍 Tìm theo số hiệu, ngành hàng, nghiệp vụ (VD: QCVN, sữa, ghi nhãn, lưu mẫu, HACCP...)" oninput="applyFilters()">
+                    <select id="date-filter" class="date-select" onchange="applyFilters()">
+                        <option value="ALL">📅 Tất cả các ngày</option>
+                    </select>
+                </div>
+
+                <div class="filters">
+                    <button class="filter-btn active" onclick="setCategory('Tất cả', this)">Tất cả</button>
+                    <button class="filter-btn" onclick="setCategory('HIGH', this)">🔥 Quan trọng</button>
+                    <button class="filter-btn" onclick="setCategory('Văn bản Pháp luật', this)">📜 Văn bản mới</button>
+                    <button class="filter-btn" onclick="setCategory('Bộ Y tế', this)">Bộ Y tế</button>
+                    <button class="filter-btn" onclick="setCategory('Bộ Công Thương', this)">Bộ Công Thương</button>
+                    <button class="filter-btn" onclick="setCategory('Bộ NN & Môi trường', this)">Bộ NN & Môi trường</button>
+                </div>
+            </div>
+
+            <div id="news-feed"></div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="consult-card">
+                <div class="consult-head">
+                    <span class="consult-badge">Hỗ trợ chuyên môn</span>
+                    <h2 id="expert-name" class="consult-name">Nguyễn Công Minh</h2>
+                    <p id="expert-role" class="consult-role">Chuyên viên Pháp lý Thực phẩm & Hệ thống ISO 22000 / HACCP</p>
+                </div>
+                <div class="consult-body">
+                    <ul class="service-list">
+                        <li>
+                            <span class="svc-icon">01</span>
+                            <span><strong>Hồ sơ Tự công bố / Đăng ký công bố</strong> & xây dựng Tiêu chuẩn cơ sở (TCCS), chỉ tiêu kiểm nghiệm đúng quy chuẩn.</span>
+                        </li>
+                        <li>
+                            <span class="svc-icon">02</span>
+                            <span><strong>Rà soát nhãn thực phẩm & nhãn dinh dưỡng</strong> (NĐ 111/2021, TT 29/2023) tránh rủi ro phạt & in lại bao bì.</span>
+                        </li>
+                        <li>
+                            <span class="svc-icon">03</span>
+                            <span><strong>Tư vấn, đánh giá & hoàn thiện hồ sơ ISO 22000, HACCP</strong> sát thực tế vận hành nhà xưởng.</span>
+                        </li>
+                        <li>
+                            <span class="svc-icon">04</span>
+                            <span><strong>Rà soát hồ sơ đón đoàn hậu kiểm</strong>, sổ kiểm thực 3 bước & lưu mẫu thức ăn cho cơ sở F&B, bếp ăn.</span>
+                        </li>
+                    </ul>
+                    <div class="cta-stack">
+                        <a id="sidebar-zalo-btn" href="#" target="_blank" rel="noopener" class="btn-zalo-main">💬 Nhắn Zalo trao đổi nhanh</a>
+                        <a id="sidebar-phone-btn" href="tel:0837022003" class="btn-phone-main">📞 Gọi điện: <span id="phone-display">0837.022.003</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checklist-card">
+                <h3>📋 Cần mẫu Checklist tự kiểm tra ATTP?</h3>
+                <p>Nhận miễn phí checklist hồ sơ tự công bố, ghi nhãn bắt buộc & kiểm thực 3 bước cập nhật mới nhất.</p>
+                <a id="checklist-zalo-link" href="#" target="_blank" rel="noopener" class="checklist-link">Nhắn Zalo nhận file mẫu →</a>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<div class="floating-cta">
+    <a id="float-call-btn" href="#" class="float-pill float-call">📞 Gọi ngay</a>
+    <a id="float-zalo-btn" href="#" target="_blank" rel="noopener" class="float-pill float-zalo">💬 Chat Zalo</a>
+</div>
+
+<footer class="site-footer">
+    <span>© Bản Tin Pháp Luật & Hệ Thống ATTP — Biên tập & phân tích thực chiến ngành Thực phẩm.</span>
+    <span>Nội dung điểm báo phục vụ tra cứu nghiệp vụ; vui lòng đối chiếu văn bản gốc khi áp dụng pháp lý.</span>
+</footer>
+
 <script>
+    // =========================================================================
+    // ĐIỀN SỐ ĐIỆN THOẠI & ZALO THẬT CỦA BẠN TẠI ĐÂY (chỉ cần sửa đúng 3 dòng):
+    // =========================================================================
+    const CONTACT_CONFIG = {
+        name: "Nguyễn Công Minh",
+        role: "Pháp lý Hồ sơ Công bố & Đánh giá Hệ thống ISO 22000 • HACCP",
+        phoneRaw: "0837022003",          // Số điện thoại viết liền
+        phoneDisplay: "0837.022.003",    // Số hiển thị trên web
+        zaloNumber: "0837022003"         // Số Zalo viết liền
+    };
+
     const OWNER = "ngcminh0702-source";
     const REPO = "Ban_tin_ATTP";
     const WORKFLOW_FILE = "update.yml";
@@ -168,6 +809,29 @@
     let allArticles = [];
     let currentCategory = 'Tất cả';
     let lastUpdatedStr = "";
+
+    function buildZaloUrl(prefillText = "") {
+        const base = `https://zalo.me/${encodeURIComponent(CONTACT_CONFIG.zaloNumber.replace(/\D/g, ''))}`;
+        return prefillText ? `${base}?text=${encodeURIComponent(prefillText)}` : base;
+    }
+
+    function initContactBindings() {
+        document.getElementById('expert-name').textContent = CONTACT_CONFIG.name;
+        document.getElementById('expert-role').textContent = CONTACT_CONFIG.role;
+        document.getElementById('phone-display').textContent = CONTACT_CONFIG.phoneDisplay;
+
+        const zaloDefault = buildZaloUrl("Chào Minh, mình xem Bản tin ATTP và muốn trao đổi thêm về hồ sơ ATTP / ISO-HACCP.");
+        const zaloChecklist = buildZaloUrl("Chào Minh, cho mình xin bộ Checklist tự kiểm tra hồ sơ ATTP & ghi nhãn nhé.");
+        const telHref = `tel:${CONTACT_CONFIG.phoneRaw.replace(/\s+/g, '')}`;
+
+        document.getElementById('hero-zalo-btn').href = zaloDefault;
+        document.getElementById('sidebar-zalo-btn').href = zaloDefault;
+        document.getElementById('float-zalo-btn').href = zaloDefault;
+        document.getElementById('checklist-zalo-link').href = zaloChecklist;
+
+        document.getElementById('sidebar-phone-btn').href = telHref;
+        document.getElementById('float-call-btn').href = telHref;
+    }
 
     function escapeHtml(str) {
         return String(str ?? "")
@@ -184,9 +848,52 @@
         return "#";
     }
 
+    // Đồng bộ mọi định dạng ngày ('Mon, 14 Dec 2026', 'Sun, 06 Dec 2026', 'Nguồn • 14/12/2026') về '14/12/2026'
+    function formatVnPubDate(pubDateStr, fallbackDate = "") {
+        const raw = String(pubDateStr || "").trim();
+        if (!raw) return fallbackDate || "";
+
+        const vnMatch = raw.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/);
+        if (vnMatch) {
+            const d = vnMatch[1].padStart(2, '0');
+            const m = vnMatch[2].padStart(2, '0');
+            return `${d}/${m}/${vnMatch[3]}`;
+        }
+
+        const months = {
+            jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
+            jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'
+        };
+        const enMatch = raw.match(/\b(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})\b/);
+        if (enMatch) {
+            const d = enMatch[1].padStart(2, '0');
+            const m = months[enMatch[2].toLowerCase()];
+            if (m) return `${d}/${m}/${enMatch[3]}`;
+        }
+
+        const parsed = new Date(raw);
+        if (!isNaN(parsed.getTime())) {
+            const d = String(parsed.getDate()).padStart(2, '0');
+            const m = String(parsed.getMonth() + 1).padStart(2, '0');
+            return `${d}/${m}/${parsed.getFullYear()}`;
+        }
+        return fallbackDate || raw;
+    }
+
+    // Tự làm sạch câu lộ AI trên cả các bài cũ trong data.json
+    function cleanSummaryBlock(block) {
+        let cleaned = block.replace(
+            /(\*\*Góc nhìn thực chiến:\*\*\s*)(?:Do\s+(?:nội dung|thông tin|dữ liệu)[^,.]{0,90}(?:tiêu đề|tóm tắt|ngắn|chưa đầy đủ)[^,.]*[,.]\s*|Dựa\s+trên\s+tiêu\s+đề[^,.]*[,.]\s*)/i,
+            (_, prefix) => prefix
+        );
+        cleaned = cleaned.replace(/(\*\*Góc nhìn thực chiến:\*\*\s*)([a-zà-ỹ])/u, (_, p1, ch) => p1 + ch.toUpperCase());
+        return cleaned;
+    }
+
     function formatSummaryHtml(text) {
         const blocks = String(text || "").split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
-        return blocks.map(block => {
+        return blocks.map(rawBlock => {
+            const block = cleanSummaryBlock(rawBlock);
             const safe = escapeHtml(block)
                 .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
                 .replace(/\n/g, '<br>');
@@ -229,11 +936,14 @@
         try {
             const res = await fetch('data.json?t=' + Date.now());
             const data = await res.json();
-            allArticles = data.articles || [];
+            // Lọc bỏ các bản ghi cũ bị cắt cụt thiếu phần Góc nhìn thực chiến
+            allArticles = (data.articles || []).filter(a =>
+                a && a.summary && String(a.summary).includes('Góc nhìn thực chiến:')
+            );
             lastUpdatedStr = data.updated_at || "";
             document.getElementById('updated-time').textContent = 'Cập nhật: ' + (data.updated_at || 'N/A');
-            document.getElementById('total-count').textContent = `Lưu trữ: ${allArticles.length} tin`;
-            
+            document.getElementById('total-count').textContent = `${allArticles.length} bản tin phân tích`;
+
             renderUpcomingDocs(data.upcoming_docs || []);
             populateDateDropdown(allArticles);
             applyFilters();
@@ -298,7 +1008,7 @@
             if (response.status === 204) {
                 showBanner("🚀 Bot đã nhận lệnh! Hệ thống đang theo dõi trạng thái chạy trực tiếp từ GitHub Actions...");
                 let attempts = 0;
-                const maxAttempts = 40; // ~4 phút
+                const maxAttempts = 40;
                 const timer = setInterval(async () => {
                     attempts += 1;
                     const elapsed = Math.round((Date.now() - startTs) / 1000);
@@ -310,28 +1020,27 @@
                             if (run.status === 'queued') {
                                 showBanner(`⏳ Workflow đang xếp hàng trên GitHub (${elapsed}s)...`);
                             } else if (run.status === 'in_progress') {
-                                showBanner(`⚙️ Bot đang quét báo, giải mã URL và phân tích AI (${elapsed}s)...`);
+                                showBanner(`⚙️ Bot đang quét báo, đối chiếu VBQPPL và phân tích AI (${elapsed}s)...`);
                             } else if (run.status === 'completed') {
                                 clearInterval(timer);
                                 btn.disabled = false;
-                                btn.textContent = "🔄 Quét tin mới ngay";
+                                btn.textContent = "🔄 Quét tin mới";
                                 if (run.conclusion === 'success') {
                                     await loadBriefing();
-                                    showBanner(`✅ Hoàn tất sau ${elapsed}s! Nếu GitHub Pages chưa kịp xuất bản bản mới, đợi thêm 10–15 giây rồi nhấn F5.`);
+                                    showBanner(`✅ Hoàn tất sau ${elapsed}s! Nếu trang chưa kịp xuất bản bản mới, đợi thêm 10–15 giây rồi nhấn F5.`);
                                 } else {
                                     showBanner(`⚠️ Bot chạy lỗi (${escapeHtml(run.conclusion)}). <a href="${safeUrl(run.html_url)}" target="_blank" rel="noopener">Xem log lỗi ↗</a>`, true);
                                 }
                                 return;
                             }
                         } else if (attempts >= 5) {
-                            // Fallback kiểm tra trực tiếp data.json nếu API runs không phản hồi kịp
                             const checkRes = await fetch('data.json?t=' + Date.now());
                             const checkData = await checkRes.json();
                             if (checkData.updated_at && checkData.updated_at !== lastUpdatedStr) {
                                 clearInterval(timer);
                                 await loadBriefing();
                                 btn.disabled = false;
-                                btn.textContent = "🔄 Quét tin mới ngay";
+                                btn.textContent = "🔄 Quét tin mới";
                                 showBanner(`✅ Hoàn tất! Đã cập nhật lúc <b>${escapeHtml(checkData.updated_at)}</b> (Thêm <b>${escapeHtml(checkData.new_today)}</b> tin mới).`);
                                 return;
                             }
@@ -342,21 +1051,21 @@
                         clearInterval(timer);
                         await loadBriefing();
                         btn.disabled = false;
-                        btn.textContent = "🔄 Quét tin mới ngay";
-                        showBanner("ℹ️ Bot vẫn đang chạy hoặc GitHub Pages đang xuất bản chậm. Hãy nhấn F5 sau ít phút.");
+                        btn.textContent = "🔄 Quét tin mới";
+                        showBanner("ℹ️ Bot vẫn đang chạy hoặc trang đang xuất bản chậm. Hãy nhấn F5 sau ít phút.");
                     }
                 }, 6000);
             } else if (response.status === 401 || response.status === 403) {
                 localStorage.removeItem('gh_attp_token');
                 btn.disabled = false;
-                btn.textContent = "🔄 Quét tin mới ngay";
+                btn.textContent = "🔄 Quét tin mới";
                 showBanner("⚠️ Token không hợp lệ hoặc thiếu quyền <b>Actions (Read & Write)</b>. Hãy bấm lại nút để nhập Token mới.", true);
             } else {
                 throw new Error(`HTTP ${response.status}`);
             }
         } catch (err) {
             btn.disabled = false;
-            btn.textContent = "🔄 Quét tin mới ngay";
+            btn.textContent = "🔄 Quét tin mới";
             showBanner("⚠️ Không kết nối được tới GitHub Actions. Hãy kiểm tra lại mạng hoặc Token.", true);
         }
     }
@@ -402,10 +1111,22 @@
         renderArticles(filtered);
     }
 
+    function extractPublisherAndDate(item) {
+        let publisher = item.publisher || "";
+        let rawPub = item.pub_date || "";
+        if (!publisher && rawPub.includes("•")) {
+            const parts = rawPub.split("•");
+            publisher = parts[0].trim();
+            rawPub = parts.slice(1).join("•").trim();
+        }
+        const dateFormatted = formatVnPubDate(rawPub, item.fetched_date || "");
+        return { publisher, dateFormatted };
+    }
+
     function renderArticles(list) {
         const container = document.getElementById('news-feed');
         if (!list.length) {
-            container.innerHTML = '<p>Không tìm thấy văn bản nào phù hợp với bộ lọc.</p>';
+            container.innerHTML = '<div class="article-card"><p style="margin:0;color:#64748b;">Không tìm thấy bản tin nào phù hợp với bộ lọc hiện tại.</p></div>';
             return;
         }
         container.innerHTML = list.map(item => {
@@ -413,6 +1134,9 @@
             const tagsHtml = Array.isArray(item.tags)
                 ? item.tags.slice(0, 3).map(t => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join('')
                 : '';
+            const { publisher, dateFormatted } = extractPublisherAndDate(item);
+            const askUrl = buildZaloUrl(`Chào Minh, mình đang xem tin "${item.title}" và muốn hỏi thêm về hồ sơ/quy định liên quan.`);
+
             return `
             <article class="article-card${isHigh ? ' high-priority' : ''}">
                 <div class="card-top">
@@ -426,13 +1150,17 @@
                 <h2 class="article-title">${escapeHtml(item.title)}</h2>
                 <div class="summary">${formatSummaryHtml(item.summary)}</div>
                 <div class="card-footer">
-                    <span class="date">Xuất bản: ${escapeHtml(item.pub_date)}${item.publisher ? ' • ' + escapeHtml(item.publisher) : ''}</span>
-                    <a href="${safeUrl(item.link)}" target="_blank" rel="noopener" class="read-link">Đọc bài gốc ↗</a>
+                    <span class="date">Xuất bản: ${escapeHtml(dateFormatted)}${publisher ? ' • ' + escapeHtml(publisher) : ''}</span>
+                    <div class="footer-links">
+                        <a href="${askUrl}" target="_blank" rel="noopener" class="ask-link">💬 Hỏi quy định / Hồ sơ</a>
+                        <a href="${safeUrl(item.link)}" target="_blank" rel="noopener" class="read-link">Đọc bài gốc ↗</a>
+                    </div>
                 </div>
             </article>`;
         }).join('');
     }
 
+    initContactBindings();
     loadBriefing();
 </script>
 </body>

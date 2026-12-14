@@ -34,6 +34,7 @@ except ImportError:
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(SCRIPT_DIR, "data.json")
+LEGAL_NOTES_PATH = os.path.join(SCRIPT_DIR, "legal_notes.json")
 VN_TZ = timezone(timedelta(hours=7))
 
 # Đặt model phản hồi nhanh & ổn định lên đầu; mỗi lần gọi đều kèm HTTP timeout 25s để không bao giờ treo
@@ -43,6 +44,8 @@ MODEL_PRIORITY = [
     "gemini-3.6-flash",
     "gemini-3.8-flash",
     "gemini-4-hydrogen",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
 ]
 GEMINI_TIMEOUT_MS = 15000
 # Ghi nhớ model bị lỗi 404/503/504 để không mất công chờ lặp lại ở từng bài
@@ -286,10 +289,149 @@ JUNK_PHRASES = [
     "tổng biên tập",
 ]
 
-# Các cụm văn mẫu cần phát hiện & hạn chế ở phần Góc nhìn thực chiến
+# Các cụm văn mẫu hoặc câu lộ "AI chỉ đọc tiêu đề" cần chặn ở Góc nhìn thực chiến
 BOILERPLATE_PATTERNS = [
     r"rà soát (ngay |lại |lập tức )?(tính pháp lý của )?(toàn bộ )?hồ sơ tự công bố.{0,30}tccs",
+    r"do nội dung chỉ dừng ở mức tiêu đề",
+    r"thông tư 15/2012/tt-byt",
+    r"nghị định 38/2012/nđ-cp",
 ]
+
+AI_META_PREFIX_RE = re.compile(
+    r"^(?:do\s+(?:nội dung|thông tin|dữ liệu)[^,.]{0,80}(?:tiêu đề|tóm tắt|ngắn|chưa đầy đủ)[^,.]*[,.]\s*|"
+    r"dựa\s+trên\s+tiêu\s+đề[^,.]*[,.]\s*|"
+    r"mặc\s+dù\s+(?:bài viết|nội dung)\s+chỉ[^,.]*[,.]\s*)",
+    flags=re.IGNORECASE,
+)
+
+
+def load_legal_reference_block() -> str:
+    """Đọc ghi chú hiệu lực văn bản pháp luật từ legal_notes.json (cả custom_rules lẫn auto_discovered_rules)."""
+    default_rules = [
+        "Bếp ăn tập thể & dịch vụ ăn uống: Kiểm thực 3 bước và lưu mẫu 24 giờ theo Quyết định 1246/QĐ-BYT; điều kiện vệ sinh theo Nghị định 155/2018/NĐ-CP (KHÔNG dẫn Thông tư 15/2012/TT-BYT đã hết hiệu lực).",
+        "Tự công bố, đăng ký bản công bố & kiểm tra nhập khẩu: Nghị định 15/2018/NĐ-CP (sửa đổi bởi Nghị định 155/2018/NĐ-CP; KHÔNG dẫn Nghị định 38/2012/NĐ-CP).",
+        "Xử phạt vi phạm hành chính ATTP: Nghị định 115/2018/NĐ-CP sửa đổi, bổ sung bởi Nghị định 124/2021/NĐ-CP.",
+        "Ghi nhãn thực phẩm & nhãn dinh dưỡng: Nghị định 43/2017/NĐ-CP sửa đổi bởi Nghị định 111/2021/NĐ-CP; lộ trình ghi nhãn dinh dưỡng theo Thông tư 29/2023/TT-BYT.",
+        "Phụ gia thực phẩm: Thông tư 24/2019/TT-BYT sửa đổi, bổ sung bởi Thông tư 17/2023/TT-BYT.",
+    ]
+    custom_rules = default_rules
+    auto_rules = []
+    if os.path.exists(LEGAL_NOTES_PATH):
+        try:
+            with open(LEGAL_NOTES_PATH, "r", encoding="utf-8") as f:
+                payload = json.load(f)
+                custom = [
+                    str(r).strip()
+                    for r in payload.get("custom_rules", [])
+                    if str(r).strip()
+                ]
+                auto = [
+                    str(r).strip()
+                    for r in payload.get("auto_discovered_rules", [])
+                    if str(r).strip()
+                ]
+                if custom:
+                    custom_rules = custom
+                auto_rules = auto[:15]
+        except Exception as e:
+            print(f"  [LegalNotes] Không đọc được legal_notes.json: {e}")
+    combined = custom_rules + auto_rules
+    return "\n".join(f"  - {r}" for r in combined)
+
+
+def update_legal_notes_auto(portal_articles, upcoming_docs, max_auto=25):
+    """Tự động bổ sung VBQPPL/QCVN mới quét được vào auto_discovered_rules trong legal_notes.json."""
+    payload = {
+        "_huong_dan": "custom_rules: Luật nền cốt lõi & ghi chú tay từ Thư viện Pháp luật (bot KHÔNG ghi đè). auto_discovered_rules: Bot tự động bổ sung mỗi khi quét được VBQPPL/QCVN/Thông tư/Nghị định mới.",
+        "custom_rules": [],
+        "auto_discovered_rules": [],
+    }
+    if os.path.exists(LEGAL_NOTES_PATH):
+        try:
+            with open(LEGAL_NOTES_PATH, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    payload.update(loaded)
+        except Exception as e:
+            print(f"  [LegalNotes] Lỗi đọc khi cập nhật: {e}")
+
+    existing_auto = [str(x).strip() for x in payload.get("auto_discovered_rules", []) if str(x).strip()]
+    existing_custom = [str(x).strip() for x in payload.get("custom_rules", []) if str(x).strip()]
+    existing_norm = [x.lower() for x in (existing_custom + existing_auto)]
+
+    new_entries = []
+
+    def add_candidate(title, detail=""):
+        t = re.sub(r"\s+", " ", (title or "").strip())
+        if len(t) < 15:
+            return
+        # Chỉ tự động lưu các văn bản có dấu hiệu VBQPPL/QCVN/TCVN/VBHN rõ ràng
+        if not re.search(r"(nghị định|thông tư|quyết định|qcvn|tcvn|vbhn|văn bản hợp nhất|luật)", t, flags=re.IGNORECASE):
+            return
+        t_low = t.lower()
+        if any(t_low[:45] in ex for ex in existing_norm):
+            return
+        entry = f"{t}: {detail.strip()}" if detail and detail.strip() else t
+        if len(entry) > 260:
+            entry = entry[:257].rstrip() + "..."
+        existing_norm.append(entry.lower())
+        new_entries.append(entry)
+
+    for doc in (upcoming_docs or []):
+        eff = (doc.get("effect_date") or "").strip()
+        note = (doc.get("note") or "").strip()
+        detail = f"Hiệu lực từ {eff}. {note}".strip() if eff and eff != "UNKNOWN" else note
+        add_candidate(doc.get("title", ""), detail)
+
+    for art in (portal_articles or []):
+        lead = (art.get("summary") or "").split("\n\n")[0].strip()
+        add_candidate(art.get("title", ""), lead)
+
+    if not new_entries:
+        return 0
+
+    payload["auto_discovered_rules"] = (new_entries + existing_auto)[:max_auto]
+    try:
+        with open(LEGAL_NOTES_PATH, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+        print(f"[LegalNotes] Đã tự động bổ sung {len(new_entries)} văn bản mới vào legal_notes.json.")
+        return len(new_entries)
+    except Exception as e:
+        print(f"  [LegalNotes] Lỗi ghi legal_notes.json: {e}")
+        return 0
+
+
+def clean_practical_angle(text: str) -> str:
+    """Loại bỏ câu rào đón lộ dấu vết AI tóm tắt tiêu đề và chuẩn hóa chữ hoa đầu câu."""
+    cleaned = AI_META_PREFIX_RE.sub("", (text or "").strip()).strip()
+    if cleaned and cleaned[0].islower():
+        cleaned = cleaned[0].upper() + cleaned[1:]
+    return cleaned
+
+
+def format_vn_date(pub_date_str: str, fallback_str: str = "") -> str:
+    """Đồng bộ mọi định dạng ngày ('Mon, 14 Dec 2026...', 'Cổng TTĐT • 14/12/2026') về DD/MM/YYYY."""
+    raw = (pub_date_str or "").strip()
+    if not raw:
+        return fallback_str
+    m_vn = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", raw)
+    if m_vn:
+        d, mo, y = int(m_vn.group(1)), int(m_vn.group(2)), m_vn.group(3)
+        return f"{d:02d}/{mo:02d}/{y}"
+    try:
+        dt = parsedate_to_datetime(raw)
+        if dt.tzinfo is not None:
+            dt = dt.astimezone(VN_TZ)
+        return dt.strftime("%d/%m/%Y")
+    except Exception:
+        pass
+    # Fallback cho chuỗi bị cắt kiểu 'Sun, 13 Dec 2026'
+    for fmt in ("%a, %d %b %Y", "%d %b %Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(raw[:16].strip(), fmt).strftime("%d/%m/%Y")
+        except Exception:
+            continue
+    return fallback_str or raw
 
 
 # --- Pydantic schemas cho Structured Outputs ---
@@ -317,7 +459,7 @@ class ArticleSummary(BaseModel):
         description="Tóm tắt cô đọng các dữ kiện cốt lõi (quy định mới, chỉ tiêu kỹ thuật, mức phạt, sản phẩm/lô hàng bị ảnh hưởng, nguyên nhân hoặc mốc thời gian). Để rỗng nếu keep=false."
     )
     practical_angle: str = Field(
-        description="Góc nhìn thực chiến sắc bén: chỉ rõ ĐỐI TƯỢNG nào chịu tác động, RỦI RO cụ thể là gì và 1-2 HÀNH ĐỘNG thực tế cần làm ngay bám sát dữ kiện trong bài. Tuyệt đối KHÔNG viết văn mẫu chung chung 'rà soát TCCS, tự công bố, kiểm nghiệm' nếu bài không đề cập. Để rỗng nếu keep=false."
+        description="Góc nhìn thực chiến của chuyên gia Pháp chế & ISO/HACCP: chỉ rõ ĐỐI TƯỢNG chịu tác động, LỖI/RỦI RO dễ bị phạt nhất và HỒ SƠ/ĐIỂM KIỂM SOÁT cụ thể cần kiểm tra ngay (dẫn đúng VBQPPL còn hiệu lực nếu phù hợp). TUYỆT ĐỐI KHÔNG mở đầu kiểu 'Do nội dung chỉ dừng ở mức tiêu đề...' và KHÔNG viết văn mẫu chung chung. Để rỗng nếu keep=false."
     )
 
 
@@ -544,10 +686,11 @@ def is_recent_article(pub_date_str, max_days=7):
 
 
 def format_summary_text(data: ArticleSummary) -> str:
+    angle = clean_practical_angle(data.practical_angle)
     return (
         f"{data.lead.strip()}\n\n"
         f"**Điểm cốt lõi:** {data.core_points.strip()}\n\n"
-        f"**Góc nhìn thực chiến:** {data.practical_angle.strip()}"
+        f"**Góc nhìn thực chiến:** {angle}"
     )
 
 
@@ -558,39 +701,44 @@ def has_generic_boilerplate(text: str) -> bool:
 
 def summarize_with_gemini(client, title, paragraphs, source_name, has_full_text=True):
     raw_content = "\n".join(paragraphs)[:5500]
+    legal_ref_block = load_legal_reference_block()
     content_note = (
         raw_content
         if raw_content
-        else "(KHÔNG lấy được nội dung gốc — chỉ được phân tích thận trọng dựa trên tiêu đề, tuyệt đối không bịa chi tiết số liệu hoặc khẳng định có thay đổi TCCS/quy chuẩn nếu tiêu đề không nói)"
+        else "(Bài gốc chỉ trích xuất được tiêu đề/mô tả ngắn — chỉ tóm tắt sự kiện chắc chắn có trong tiêu đề, không tự bịa số tiền/số hiệu riêng lẻ)"
     )
 
-    prompt = f"""Bạn là chuyên gia pháp chế & quản lý chất lượng ngành An toàn thực phẩm (ATTP) tại Việt Nam (có kinh nghiệm thực tế về QCVN, Nghị định 15/2018, kiểm tra chuyên ngành, ghi nhãn, xuất nhập khẩu và vận hành nhà máy thực phẩm).
+    prompt = f"""Bạn là Chuyên gia Tư vấn Pháp chế ATTP & Đánh giá viên Hệ thống ISO 22000 / HACCP tại Việt Nam. Văn phong của bạn sắc sảo, gãy gọn, đi thẳng vào hồ sơ chứng cứ pháp lý và điểm kiểm soát tới hạn (CCP) ngoài thực tế doanh nghiệp/cơ sở ăn uống — đọc lên thấy ngay chất "người làm nghề thật", không viết giọng báo chí sáo rỗng.
 
-Nhiệm vụ: Đánh giá và tóm tắt bài viết sau thành bản điểm báo SẮC BÉN, THỰC TẾ, KHÔNG VĂN MẪU.
+Nhiệm vụ: Biên tập bản tin sau thành điểm báo chuyên sâu cho chủ doanh nghiệp thực phẩm, chủ cơ sở F&B và nhân sự QA/QC.
 
 Nguồn/Nhóm: {source_name}
 Tiêu đề: {title}
-Trạng thái dữ liệu gốc: {"ĐÃ CÓ NỘI DUNG BÀI BÁO ĐẦY ĐỦ" if has_full_text else "CHỈ CÓ TIÊU ĐỀ / ĐOẠN NGẮN"}
+Trạng thái dữ liệu gốc: {"ĐÃ CÓ NỘI DUNG BÀI BÁO ĐẦY ĐỦ" if has_full_text else "CHỈ CÓ TIÊU ĐỀ / MÔ TẢ RSS NGẮN"}
 Nội dung:
 {content_note}
 
+BẢNG NEO HIỆU LỰC PHÁP LÝ BẮT BUỘC TUÂN THỦ (cập nhật từ Thư viện Pháp luật):
+{legal_ref_block}
+- CẤM TUYỆT ĐỐI viện dẫn văn bản đã hết hiệu lực (như Thông tư 15/2012/TT-BYT, Nghị định 38/2012/NĐ-CP...). Nếu không chắc chắn 100% số hiệu văn bản chuyên ngành hẹp, hãy nêu đúng tên hồ sơ/nghiệp vụ pháp lý thay vì đoán bừa số hiệu cũ.
+
 QUY TẮC LỌC (trường `keep`):
-- `keep = true`: Liên quan trực tiếp đến thực phẩm, đồ uống, sữa, TPBVSK, nông/thủy sản làm thực phẩm, phụ gia/hương liệu, bao bì tiếp xúc thực phẩm, ghi nhãn, kiểm nghiệm, tự công bố/TCCS, QCVN/TCVN, VBHN, cảnh báo/thu hồi/xử phạt vi phạm ATTP hoặc kiểm tra xuất nhập khẩu thực phẩm.
+- `keep = true`: Liên quan trực tiếp đến thực phẩm, đồ uống, sữa, TPBVSK, nông/thủy sản làm thực phẩm, phụ gia/hương liệu, bao bì tiếp xúc thực phẩm, ghi nhãn, kiểm nghiệm, tự công bố/TCCS, QCVN/TCVN, VBHN, ISO 22000/HACCP, cảnh báo/thu hồi/xử phạt vi phạm ATTP hoặc kiểm tra xuất nhập khẩu thực phẩm.
 - `keep = false`: Tin ngoài phạm vi (thuế, tài nguyên nước, thiên tai, giao thông, bất động sản, khám chữa bệnh, dược phẩm thuần túy, mỹ phẩm thuần túy), HOẶC tin tuyên truyền/tập huấn hành chính cấp xã/phường không có vụ việc xử phạt/thu hồi hay quy định mới đáng lưu ý.
 
 QUY TẮC VIẾT (khi `keep = true`):
-1. `lead` (1 câu, 20-35 từ): Dẫn thẳng vào sự kiện/số hiệu văn bản/con số/địa bàn/mốc thời gian. Không mở đầu sáo rỗng kiểu "Đứng trước yêu cầu siết chặt..." hay "Trước tình hình diễn biến phức tạp...".
-2. `core_points` (35-65 từ): Nêu rõ dữ kiện thật trong bài (điều khoản mới, chỉ tiêu, mức phạt, tên sản phẩm/đơn vị vi phạm, nhóm hàng chịu kiểm tra, nguyên nhân sự cố).
-3. `practical_angle` (35-65 từ) — PHẦN QUAN TRỌNG NHẤT:
-   - Viết KHÁC NHAU theo từng `doc_type`:
-     • `vbqppl`: so sánh điểm mới vs quy định cũ, mốc hiệu lực, hồ sơ/nhãn/chỉ tiêu nào phải sửa trước ngày áp dụng.
-     • `xu_phat_thu_hoi`: chỉ rõ lỗi vi phạm dẫn đến bị phạt/thu hồi và biện pháp chặn đúng lỗi đó cho nhóm doanh nghiệp tương tự (bếp ăn, bánh mì, nhập khẩu, TMĐT, phân phối...).
-     • `thanh_tra_cao_diem`: nêu đúng nhóm hàng bị soi và checklist thực tế đoàn kiểm tra sẽ hỏi (hóa đơn đầu vào, nguồn gốc, điều kiện bảo quản, nhãn, hạn dùng...).
-     • `canh_bao_an_toan`: chỉ rõ mối nguy cụ thể (dư lượng thuốc BVTV, độc chất, nguồn gốc...) và cách kiểm soát thực tế (COA lô hàng, test nhanh/kiểm nghiệm lô, nhà cung cấp...).
-     • `tin_chuyen_nganh`: nêu hàm ý thực tế cho vận hành/chuỗi cung ứng/xuất nhập khẩu.
-   - CẤM tuyệt đối văn mẫu lặp đi lặp lại kiểu "doanh nghiệp cần rà soát hồ sơ tự công bố, tiêu chuẩn cơ sở (TCCS), kiểm nghiệm định kỳ và nhãn mác" trừ khi bài viết THỰC SỰ nói về TCCS/tự công bố/kiểm nghiệm.
-   - Nếu `has_full_text = False`: giữ trung thực, ghi rõ giới hạn thông tin từ tiêu đề, gợi ý ngắn gọn điểm cần mở bài gốc để xác nhận.
-4. `tags`: Chọn 1-3 tag ngắn gọn đúng ngành hàng/chủ đề trong bài."""
+1. `lead` (1 câu, 20-35 từ): Đi thẳng vào chủ thể, sự kiện, con số/số hiệu văn bản hoặc nhóm sản phẩm trọng tâm. Cấm mở đầu sáo rỗng kiểu "Đứng trước yêu cầu siết chặt..." hay "Trước tình hình diễn biến phức tạp...".
+2. `core_points` (35-65 từ): Tóm tắt sắc nét dữ kiện cốt lõi (điểm thay đổi của quy định, hành vi vi phạm dẫn tới mức phạt/thu hồi, mối nguy vi sinh/hóa học hoặc nhóm cơ sở bị thanh tra).
+3. `practical_angle` (45-75 từ) — PHẦN ĂN TIỀN NHẤT ĐỂ THỂ HIỆN TRÌNH ĐỘ CHUYÊN GIA:
+   - Viết cụ thể theo từng `doc_type`, luôn trả lời rõ **(a) Lỗi thực tế dễ dính phạt nhất** và **(b) Bộ hồ sơ / chốt kiểm soát ISO-HACCP cần mở ra đối chiếu ngay**:
+     • `vbqppl`: chỉ rõ điểm thay đổi so với thông lệ cũ, mốc hiệu lực và hồ sơ/ma trận nhãn/chỉ tiêu kiểm nghiệm nào doanh nghiệp phải cập nhật trước hạn.
+     • `xu_phat_thu_hoi`: mổ xẻ đúng "tử huyệt" khiến cơ sở trong bài bị phạt/đình chỉ và cách khóa rủi ro tương tự (VD: hóa đơn/COA nguyên liệu đầu vào, lưu mẫu 24h & sổ kiểm thực 3 bước theo QĐ 1246/QĐ-BYT, kiểm soát nhiễm chéo/nhiệt độ bảo quản CCP, khớp thành phần nhãn với bản tự công bố...).
+     • `thanh_tra_cao_diem`: chỉ đúng 3-4 giấy tờ/bằng chứng đoàn hậu kiểm sẽ kiểm tra đầu tiên đối với ngành hàng trong bài.
+     • `canh_bao_an_toan`: nêu rõ mối nguy (vi sinh, độc tố, dư lượng BVTV/kháng sinh, kim loại nặng, phụ gia vượt ngưỡng) và cách kiểm soát đầu vào/COA/tần suất kiểm nghiệm lô.
+     • `tin_chuyen_nganh`: nêu hàm ý thực chiến cho truy xuất nguồn gốc, mã số vùng trồng/cơ sở đóng gói hoặc tiêu chuẩn xuất khẩu.
+   - CẤM TUYỆT ĐỐI các câu tự bóc mẽ kiểu "Do nội dung chỉ dừng ở mức tiêu đề...", "Bài viết chưa cung cấp chi tiết...", "Dựa trên tiêu đề...". Kể cả khi chỉ có tiêu đề, hãy phân tích thẳng bài học tuân thủ pháp lý & kiểm soát hệ thống gắn với đúng nghiệp vụ đó.
+   - CẤM câu văn mẫu lặp lại vô hồn kiểu "doanh nghiệp cần khẩn trương rà soát toàn bộ hồ sơ tự công bố, TCCS, kiểm nghiệm định kỳ" cho mọi bài viết (trừ khi bài thực sự nói về công bố/kiểm nghiệm).
+4. `tags`: Chọn 1-3 tag ngắn gọn đúng ngành hàng/nghiệp vụ trong bài."""
 
     global AUTH_FAILED
     if AUTH_FAILED:
@@ -929,7 +1077,8 @@ def fetch_legal_portals(client, existing_upcoming, seen_titles, seen_urls, today
                 "tags": ai_res["tags"],
                 "has_full_text": ai_res["has_full_text"],
                 "link": cand["link"],
-                "pub_date": f"{cand['source']} • {today_str}",
+                "publisher": cand["source"],
+                "pub_date": today_str,
                 "fetched_date": today_str,
             })
             time.sleep(1.0)
@@ -999,7 +1148,8 @@ def fetch_legal_portals(client, existing_upcoming, seen_titles, seen_urls, today
                 "tags": [t.strip() for t in (doc.get("tags") or ["VBQPPL"]) if t.strip()][:3],
                 "has_full_text": True,
                 "link": link,
-                "pub_date": f"{source} • {today_str}",
+                "publisher": source,
+                "pub_date": today_str,
                 "fetched_date": today_str,
             })
 
@@ -1027,6 +1177,8 @@ def is_clean_existing_article(article):
         return False
     if summary.rstrip().endswith("**Góc nhìn thực chiến:**"):
         return False
+    if "**Góc nhìn thực chiến:**" not in summary:
+        return False
     if "2016" in article.get("pub_date", "") or "Mar 2026" in article.get("pub_date", ""):
         return False
     if len(re.findall(r"\(\d+\)", summary)) >= 4:
@@ -1053,6 +1205,15 @@ def fetch_news(max_total_new=None, skip_portals=False):
         seen_titles.add(t)
         if u:
             seen_urls.add(u)
+        # Chuẩn hóa định dạng ngày cũ ('Mon, 14 Dec 2026' -> '14/12/2026')
+        if a.get("pub_date"):
+            raw_pd = a["pub_date"]
+            if "•" in raw_pd and not a.get("publisher"):
+                parts = [p.strip() for p in raw_pd.split("•", 1)]
+                a["publisher"] = parts[0]
+                a["pub_date"] = format_vn_date(parts[1], a.get("fetched_date", ""))
+            else:
+                a["pub_date"] = format_vn_date(raw_pd, a.get("fetched_date", ""))
         valid_old.append(a)
 
     today_str = datetime.now(VN_TZ).strftime("%d/%m/%Y")
@@ -1071,6 +1232,7 @@ def fetch_news(max_total_new=None, skip_portals=False):
         )
         new_articles.extend(portal_articles)
         used_models.update(portal_models)
+        update_legal_notes_auto(portal_articles, upcoming_docs)
         print(f"[Portals] Thêm {len(portal_articles)} văn bản | Sắp hiệu lực: {len(upcoming_docs)}")
 
     # 2. Quét 8 luồng Google News RSS cân bằng theo Bộ/ngành
@@ -1098,6 +1260,7 @@ def fetch_news(max_total_new=None, skip_portals=False):
                 raw_title = (item.findtext("title") or "").strip()
                 rss_link = (item.findtext("link") or "").strip()
                 pub_date = (item.findtext("pubDate") or "").strip()
+                rss_desc_html = (item.findtext("description") or "").strip()
                 source_el = item.find("source")
                 publisher = (
                     source_el.text.strip()
@@ -1115,6 +1278,11 @@ def fetch_news(max_total_new=None, skip_portals=False):
                     continue
 
                 paragraphs, resolved_url, has_full = extract_clean_paragraphs(rss_link)
+                if not paragraphs and rss_desc_html:
+                    desc_text = BeautifulSoup(rss_desc_html, "html.parser").get_text(" ", strip=True)
+                    desc_text = re.sub(r"\s+", " ", desc_text).strip()
+                    if len(desc_text) >= 40 and desc_text.lower() != clean_title.lower():
+                        paragraphs = [desc_text]
                 norm_url = normalize_url(resolved_url)
                 if norm_url and norm_url in seen_urls and "news.google.com" not in norm_url:
                     continue
@@ -1152,7 +1320,7 @@ def fetch_news(max_total_new=None, skip_portals=False):
                     "has_full_text": ai_res["has_full_text"],
                     "publisher": publisher,
                     "link": resolved_url,
-                    "pub_date": pub_date[:16],
+                    "pub_date": format_vn_date(pub_date, today_str),
                     "fetched_date": today_str,
                 })
                 time.sleep(0.2)
