@@ -1,17 +1,25 @@
 name: Tu dong cap nhat ban tin ATTP
 
 on:
+  # Lưu ý: GitHub Actions schedule cron chỉ là "best-effort" (có thể trễ 30-120 phút).
+  # Để chạy ĐÚNG GIỜ tuyệt đối (VD: 07:30 và 12:30 VN), hãy tạo lịch gọi API workflow_dispatch
+  # miễn phí trên https://cron-job.org (POST .../actions/workflows/update.yml/dispatches).
   schedule:
-    - cron: '43 0 * * *'
-    - cron: '53 5 * * *'
+    - cron: '10 0 * * *'   # ~07:10 giờ VN (đặt sớm để bù trễ GitHub)
+    - cron: '20 5 * * *'   # ~12:20 giờ VN
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: attp-news-update
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -20,11 +28,27 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
-      - name: Install dependencies
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-chromium-v1
+
+      - name: Install Python dependencies
         run: |
-          pip install requests beautifulsoup4 google-genai playwright
-          playwright install chromium
+          pip install --upgrade pip
+          pip install requests beautifulsoup4 google-genai pydantic googlenewsdecoder trafilatura playwright
+
+      - name: Install Playwright Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: playwright install --with-deps chromium
+
+      - name: Ensure Playwright OS libs
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: playwright install-deps chromium
 
       - name: Run scraper
         env:
@@ -36,4 +60,10 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "ATTP News Bot"
           git add data.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Cap nhat ban tin ATTP tu dong" && git push)
+          if git diff --quiet && git diff --staged --quiet; then
+            echo "Khong co thay doi moi trong data.json"
+          else
+            git commit -m "Cap nhat ban tin ATTP tu dong"
+            git pull --rebase origin main
+            git push
+          fi

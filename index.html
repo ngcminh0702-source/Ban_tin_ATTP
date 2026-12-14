@@ -16,7 +16,7 @@
             background-color: var(--bg); color: var(--text);
             line-height: 1.6; margin: 0; padding: 20px 16px;
         }
-        .container { max-width: 760px; margin: 0 auto; }
+        .container { max-width: 780px; margin: 0 auto; }
         header {
             border-bottom: 2px solid var(--text); padding-bottom: 16px; margin-bottom: 20px;
             display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
@@ -40,7 +40,6 @@
             padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px;
         }
 
-        /* Khung cảnh báo văn bản sắp có hiệu lực */
         .upcoming-box {
             display: none; background: #fff5f5; border: 1px solid #feb2b2;
             border-left: 5px solid #e53e3e; border-radius: 10px;
@@ -86,15 +85,33 @@
             border-radius: 10px; padding: 20px; margin-bottom: 16px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.03);
         }
-        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .article-card.high-priority {
+            border-left: 4px solid #dc2626;
+        }
+        .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+        .badges-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .badge {
             font-size: 11px; font-weight: 700; text-transform: uppercase;
             color: var(--accent); background: #edf5ff; padding: 3px 8px; border-radius: 4px;
         }
+        .priority-badge {
+            font-size: 11px; font-weight: 700;
+            color: #991b1b; background: #fee2e2; padding: 3px 8px; border-radius: 4px;
+        }
+        .tag-chip {
+            font-size: 11px; font-weight: 500;
+            color: #374151; background: #f3f4f6; padding: 2px 7px; border-radius: 12px;
+        }
         .fetched-tag { font-size: 12px; color: var(--muted); }
         .article-title { font-size: 18px; font-weight: 700; margin: 0 0 12px 0; color: var(--text); }
-        .summary { font-size: 15px; color: #333; margin-bottom: 16px; white-space: pre-line; }
-        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0f0f0; padding-top: 12px; }
+        .summary { font-size: 15px; color: #2d3748; margin-bottom: 16px; }
+        .summary p { margin: 0 0 10px 0; }
+        .summary p:last-child { margin-bottom: 0; }
+        .summary .angle-box {
+            background: #f0f7ff; border-left: 3px solid var(--accent);
+            padding: 9px 12px; border-radius: 6px; margin-top: 8px;
+        }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid #f0f0f0; padding-top: 12px; }
         .date { font-size: 12px; color: var(--muted); }
         .read-link { font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
         .read-link:hover { text-decoration: underline; }
@@ -119,14 +136,13 @@
 
     <div id="status-banner" class="status-banner"></div>
 
-    <!-- Khung nhắc trước 7 ngày văn bản sắp có hiệu lực -->
     <section id="upcoming-section" class="upcoming-box">
-        <div class="upcoming-header">⏰ CẢNH BÁO VĂN BẢN SẮP CÓ HIỆU LỰC (TRƯỚC 7 NGÀY)</div>
+        <div class="upcoming-header">⏰ CẢNH BÁO VĂN BẢN SẮP CÓ HIỆU LỰC (14 NGÀY TỚI)</div>
         <div id="upcoming-list"></div>
     </section>
 
     <div class="controls">
-        <input type="text" id="search-input" class="search-box" placeholder="🔍 Tìm theo số hiệu, từ khóa (VD: QCVN, phụ gia, nhãn...)" oninput="applyFilters()">
+        <input type="text" id="search-input" class="search-box" placeholder="🔍 Tìm theo số hiệu, ngành hàng, từ khóa (VD: QCVN, sữa, phụ gia, nhãn...)" oninput="applyFilters()">
         <select id="date-filter" class="date-select" onchange="applyFilters()">
             <option value="ALL">📅 Tất cả các ngày</option>
         </select>
@@ -134,10 +150,11 @@
 
     <div class="filters">
         <button class="filter-btn active" onclick="setCategory('Tất cả', this)">Tất cả</button>
+        <button class="filter-btn" onclick="setCategory('HIGH', this)">🔥 Quan trọng</button>
         <button class="filter-btn" onclick="setCategory('Bộ Y tế', this)">Bộ Y tế</button>
         <button class="filter-btn" onclick="setCategory('Bộ Công Thương', this)">Bộ Công Thương</button>
         <button class="filter-btn" onclick="setCategory('Bộ NN & Môi trường', this)">Bộ NN & Môi trường</button>
-        <button class="filter-btn" onclick="setCategory('Văn bản Pháp luật', this)">Thư viện Pháp luật</button>
+        <button class="filter-btn" onclick="setCategory('Văn bản Pháp luật', this)">Văn bản Pháp luật</button>
     </div>
 
     <div id="news-feed"></div>
@@ -152,32 +169,57 @@
     let currentCategory = 'Tất cả';
     let lastUpdatedStr = "";
 
-    function formatMarkdownBold(text) {
-        return (text || "").replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    function escapeHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+        const s = String(url || "").trim();
+        if (/^https?:\/\//i.test(s)) return s;
+        return "#";
+    }
+
+    function formatSummaryHtml(text) {
+        const blocks = String(text || "").split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
+        return blocks.map(block => {
+            const safe = escapeHtml(block)
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
+            if (/<strong>Góc nhìn thực chiến:<\/strong>/i.test(safe)) {
+                return `<p class="angle-box">${safe}</p>`;
+            }
+            return `<p>${safe}</p>`;
+        }).join('');
     }
 
     function renderUpcomingDocs(docs) {
         const box = document.getElementById('upcoming-section');
         const list = document.getElementById('upcoming-list');
-        if (!docs || !docs.length) {
+        const visible = (docs || []).filter(d => typeof d.days_left === 'number' && d.days_left >= 0 && d.days_left <= 14);
+        if (!visible.length) {
             box.style.display = 'none';
             return;
         }
         box.style.display = 'block';
-        list.innerHTML = docs.map(d => {
+        list.innerHTML = visible.map(d => {
             const label = d.days_left === 0
-                ? `🚨 CÓ HIỆU LỰC HÔM NAY (${d.effect_date})`
-                : `⏳ Còn ${d.days_left} ngày • Hiệu lực từ ${d.effect_date}`;
+                ? `🚨 CÓ HIỆU LỰC HÔM NAY (${escapeHtml(d.effect_date)})`
+                : `⏳ Còn ${escapeHtml(d.days_left)} ngày • Hiệu lực từ ${escapeHtml(d.effect_date)}`;
             const badgeClass = d.days_left <= 7 ? 'countdown-badge' : 'countdown-badge soon';
             return `
                 <div class="upcoming-item">
                     <div class="upcoming-top">
                         <span class="${badgeClass}">${label}</span>
-                        <span class="fetched-tag">Nguồn: ${d.source}</span>
+                        <span class="fetched-tag">Nguồn: ${escapeHtml(d.source)}</span>
                     </div>
-                    <div class="upcoming-title">${d.title}</div>
-                    ${d.note ? `<div class="upcoming-note">${d.note}</div>` : ''}
-                    <a href="${d.link}" target="_blank" rel="noopener" class="read-link">Xem chi tiết văn bản ↗</a>
+                    <div class="upcoming-title">${escapeHtml(d.title)}</div>
+                    ${d.note ? `<div class="upcoming-note">${escapeHtml(d.note)}</div>` : ''}
+                    <a href="${safeUrl(d.link)}" target="_blank" rel="noopener" class="read-link">Xem chi tiết văn bản ↗</a>
                 </div>
             `;
         }).join('');
@@ -185,17 +227,17 @@
 
     async function loadBriefing() {
         try {
-            const res = await fetch('data.json?t=' + new Date().getTime());
+            const res = await fetch('data.json?t=' + Date.now());
             const data = await res.json();
             allArticles = data.articles || [];
-            lastUpdatedStr = data.updated_at;
-            document.getElementById('updated-time').textContent = 'Cập nhật: ' + data.updated_at;
+            lastUpdatedStr = data.updated_at || "";
+            document.getElementById('updated-time').textContent = 'Cập nhật: ' + (data.updated_at || 'N/A');
             document.getElementById('total-count').textContent = `Lưu trữ: ${allArticles.length} tin`;
             
             renderUpcomingDocs(data.upcoming_docs || []);
             populateDateDropdown(allArticles);
             applyFilters();
-            return data.updated_at;
+            return data.updated_at || "";
         } catch (e) {
             document.getElementById('news-feed').innerHTML = '<p>Chưa có dữ liệu bản tin.</p>';
             return "";
@@ -211,6 +253,22 @@
         banner.innerHTML = msg;
     }
 
+    async function fetchLatestRun(token) {
+        const res = await fetch(
+            `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=1&event=workflow_dispatch`,
+            {
+                headers: {
+                    'Accept': 'application/vnd.github+json',
+                    'Authorization': `Bearer ${token}`,
+                    'X-GitHub-Api-Version': '2022-11-28'
+                }
+            }
+        );
+        if (!res.ok) return null;
+        const json = await res.json();
+        return (json.workflow_runs && json.workflow_runs[0]) || null;
+    }
+
     async function triggerUpdate() {
         let token = localStorage.getItem('gh_attp_token');
         if (!token) {
@@ -222,9 +280,10 @@
 
         const btn = document.getElementById('sync-btn');
         btn.disabled = true;
-        btn.textContent = "⏳ Đang gọi bot quét tin...";
-        showBanner("🚀 Đã gửi lệnh đánh thức Bot! Hệ thống đang quét tin mới từ các Bộ, Công báo & Thư viện Pháp luật (mất khoảng 50–70 giây)...");
+        btn.textContent = "⏳ Đang gọi bot...";
+        showBanner("🚀 Đang gửi lệnh kích hoạt Bot GitHub Actions...");
 
+        const startTs = Date.now();
         try {
             const response = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
                 method: 'POST',
@@ -237,32 +296,56 @@
             });
 
             if (response.status === 204) {
-                let secondsLeft = 65;
+                showBanner("🚀 Bot đã nhận lệnh! Hệ thống đang theo dõi trạng thái chạy trực tiếp từ GitHub Actions...");
+                let attempts = 0;
+                const maxAttempts = 40; // ~4 phút
                 const timer = setInterval(async () => {
-                    secondsLeft -= 5;
-                    btn.textContent = `⏳ Đang xử lý (${secondsLeft}s)...`;
-                    
-                    if (secondsLeft <= 30) {
-                        const checkRes = await fetch('data.json?t=' + new Date().getTime());
-                        const checkData = await checkRes.json();
-                        if (checkData.updated_at && checkData.updated_at !== lastUpdatedStr) {
-                            clearInterval(timer);
-                            await loadBriefing();
-                            btn.disabled = false;
-                            btn.textContent = "🔄 Quét tin mới ngay";
-                            showBanner(`✅ Hoàn tất! Đã cập nhật dữ liệu mới nhất lúc <b>${checkData.updated_at}</b> (Thêm <b>${checkData.new_today}</b> tin mới).`);
-                            return;
-                        }
-                    }
+                    attempts += 1;
+                    const elapsed = Math.round((Date.now() - startTs) / 1000);
+                    btn.textContent = `⏳ Đang chạy (${elapsed}s)...`;
 
-                    if (secondsLeft <= 0) {
+                    try {
+                        const run = await fetchLatestRun(token);
+                        if (run && new Date(run.created_at).getTime() >= startTs - 15000) {
+                            if (run.status === 'queued') {
+                                showBanner(`⏳ Workflow đang xếp hàng trên GitHub (${elapsed}s)...`);
+                            } else if (run.status === 'in_progress') {
+                                showBanner(`⚙️ Bot đang quét báo, giải mã URL và phân tích AI (${elapsed}s)...`);
+                            } else if (run.status === 'completed') {
+                                clearInterval(timer);
+                                btn.disabled = false;
+                                btn.textContent = "🔄 Quét tin mới ngay";
+                                if (run.conclusion === 'success') {
+                                    await loadBriefing();
+                                    showBanner(`✅ Hoàn tất sau ${elapsed}s! Nếu GitHub Pages chưa kịp xuất bản bản mới, đợi thêm 10–15 giây rồi nhấn F5.`);
+                                } else {
+                                    showBanner(`⚠️ Bot chạy lỗi (${escapeHtml(run.conclusion)}). <a href="${safeUrl(run.html_url)}" target="_blank" rel="noopener">Xem log lỗi ↗</a>`, true);
+                                }
+                                return;
+                            }
+                        } else if (attempts >= 5) {
+                            // Fallback kiểm tra trực tiếp data.json nếu API runs không phản hồi kịp
+                            const checkRes = await fetch('data.json?t=' + Date.now());
+                            const checkData = await checkRes.json();
+                            if (checkData.updated_at && checkData.updated_at !== lastUpdatedStr) {
+                                clearInterval(timer);
+                                await loadBriefing();
+                                btn.disabled = false;
+                                btn.textContent = "🔄 Quét tin mới ngay";
+                                showBanner(`✅ Hoàn tất! Đã cập nhật lúc <b>${escapeHtml(checkData.updated_at)}</b> (Thêm <b>${escapeHtml(checkData.new_today)}</b> tin mới).`);
+                                return;
+                            }
+                        }
+                    } catch (_) { /* bỏ qua lỗi mạng tạm khi poll */ }
+
+                    if (attempts >= maxAttempts) {
                         clearInterval(timer);
                         await loadBriefing();
                         btn.disabled = false;
                         btn.textContent = "🔄 Quét tin mới ngay";
-                        showBanner("✅ Bot đã chạy xong! Nếu chưa thấy tin mới hiện lên, hãy đợi thêm 10 giây rồi nhấn F5 (do GitHub Pages đang xuất bản).");
+                        showBanner("ℹ️ Bot vẫn đang chạy hoặc GitHub Pages đang xuất bản chậm. Hãy nhấn F5 sau ít phút.");
                     }
-                }, 5000);
+                }, 6000);
             } else if (response.status === 401 || response.status === 403) {
                 localStorage.removeItem('gh_attp_token');
                 btn.disabled = false;
@@ -281,6 +364,7 @@
     function populateDateDropdown(articles) {
         const dates = [...new Set(articles.map(a => a.fetched_date).filter(Boolean))];
         const select = document.getElementById('date-filter');
+        const prev = select.value;
         select.innerHTML = '<option value="ALL">📅 Tất cả các ngày</option>';
         dates.forEach(d => {
             const opt = document.createElement('option');
@@ -288,6 +372,7 @@
             opt.textContent = 'Ngày ' + d;
             select.appendChild(opt);
         });
+        if ([...select.options].some(o => o.value === prev)) select.value = prev;
     }
 
     function setCategory(category, btn) {
@@ -302,11 +387,15 @@
         const selectedDate = document.getElementById('date-filter').value;
 
         const filtered = allArticles.filter(item => {
-            const matchCat = (currentCategory === 'Tất cả') || (item.category === currentCategory);
+            const matchCat = (currentCategory === 'Tất cả')
+                || (currentCategory === 'HIGH' && item.priority === 'cao')
+                || (item.category === currentCategory);
             const matchDate = (selectedDate === 'ALL') || (item.fetched_date === selectedDate);
-            const matchKey = !keyword || 
-                             item.title.toLowerCase().includes(keyword) || 
-                             item.summary.toLowerCase().includes(keyword);
+            const tagText = Array.isArray(item.tags) ? item.tags.join(' ').toLowerCase() : '';
+            const matchKey = !keyword
+                || (item.title || '').toLowerCase().includes(keyword)
+                || (item.summary || '').toLowerCase().includes(keyword)
+                || tagText.includes(keyword);
             return matchCat && matchDate && matchKey;
         });
 
@@ -319,20 +408,29 @@
             container.innerHTML = '<p>Không tìm thấy văn bản nào phù hợp với bộ lọc.</p>';
             return;
         }
-        container.innerHTML = list.map(item => `
-            <article class="article-card">
+        container.innerHTML = list.map(item => {
+            const isHigh = item.priority === 'cao';
+            const tagsHtml = Array.isArray(item.tags)
+                ? item.tags.slice(0, 3).map(t => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join('')
+                : '';
+            return `
+            <article class="article-card${isHigh ? ' high-priority' : ''}">
                 <div class="card-top">
-                    <span class="badge">${item.category}</span>
-                    ${item.fetched_date ? `<span class="fetched-tag">Bản tin ngày ${item.fetched_date}</span>` : ''}
+                    <div class="badges-left">
+                        <span class="badge">${escapeHtml(item.category)}</span>
+                        ${isHigh ? '<span class="priority-badge">🔥 Quan trọng</span>' : ''}
+                        ${tagsHtml}
+                    </div>
+                    ${item.fetched_date ? `<span class="fetched-tag">Bản tin ngày ${escapeHtml(item.fetched_date)}</span>` : ''}
                 </div>
-                <h2 class="article-title">${item.title}</h2>
-                <div class="summary">${formatMarkdownBold(item.summary)}</div>
+                <h2 class="article-title">${escapeHtml(item.title)}</h2>
+                <div class="summary">${formatSummaryHtml(item.summary)}</div>
                 <div class="card-footer">
-                    <span class="date">Xuất bản: ${item.pub_date}</span>
-                    <a href="${item.link}" target="_blank" rel="noopener" class="read-link">Đọc văn bản gốc ↗</a>
+                    <span class="date">Xuất bản: ${escapeHtml(item.pub_date)}${item.publisher ? ' • ' + escapeHtml(item.publisher) : ''}</span>
+                    <a href="${safeUrl(item.link)}" target="_blank" rel="noopener" class="read-link">Đọc bài gốc ↗</a>
                 </div>
-            </article>
-        `).join('');
+            </article>`;
+        }).join('');
     }
 
     loadBriefing();
