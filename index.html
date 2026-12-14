@@ -39,7 +39,7 @@
         html, body {
             width: 100%;
             max-width: 100%;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         body {
@@ -51,13 +51,17 @@
             padding: 0 0 40px 0;
         }
 
-        /* Top Hero Bar */
+        /* Top Hero Bar — Cố định luôn khi cuộn trên cả Web & Điện thoại */
         .hero-wrap {
+            position: sticky;
+            top: 0;
+            z-index: 120;
             width: 100%;
             background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #0f4c81 100%);
             color: #ffffff;
-            padding: 24px 18px 22px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 6px 20px rgba(12, 35, 64, 0.16);
         }
 
         .container {
@@ -80,49 +84,50 @@
         }
 
         .header-logo {
-            width: 56px;
-            height: 56px;
+            width: 46px;
+            height: 46px;
             object-fit: contain;
             background: #ffffff;
-            padding: 6px;
-            border-radius: 12px;
+            padding: 5px;
+            border-radius: 10px;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+            flex-shrink: 0;
         }
 
         .eyebrow {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 11.5px;
+            font-size: 10.5px;
             font-weight: 700;
             letter-spacing: 0.6px;
             text-transform: uppercase;
             background: rgba(255, 255, 255, 0.14);
             color: #dbeafe;
-            padding: 3px 10px;
+            padding: 2px 9px;
             border-radius: 999px;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         h1 {
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 800;
-            margin: 0 0 4px 0;
+            margin: 0 0 2px 0;
             letter-spacing: -0.4px;
             color: #ffffff;
         }
 
         .hero-sub {
-            font-size: 13.5px;
+            font-size: 12.5px;
             color: #cbd5e1;
-            margin: 0 0 8px 0;
+            margin: 0 0 4px 0;
         }
 
         .meta {
-            font-size: 12.5px;
+            font-size: 12px;
             color: #93c5fd;
             display: flex;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
             align-items: center;
         }
@@ -195,16 +200,17 @@
         }
 
         @media (max-width: 940px) {
-            body { padding-bottom: 84px; }
-            .hero-wrap { padding: 18px 14px; }
-            .main-wrap { padding: 16px 12px 0; }
-            .brand-left { align-items: flex-start; gap: 12px; }
-            .header-logo { width: 46px; height: 46px; }
-            h1 { font-size: 20px; }
-            .hero-sub { font-size: 12.8px; }
-            .hero-actions { width: 100%; }
+            body { padding-bottom: 116px; }
+            .hero-wrap { padding: 10px 12px; }
+            .main-wrap { padding: 14px 12px 0; }
+            .brand-left { align-items: center; gap: 10px; }
+            .header-logo { width: 38px; height: 38px; }
+            .eyebrow, .hero-sub { display: none; }
+            h1 { font-size: 16.5px; margin: 0; }
+            .meta { font-size: 11px; }
+            .hero-actions { width: 100%; gap: 6px; margin-top: 4px; }
             .hero-actions > a,
-            .hero-actions > button { flex: 1 1 auto; justify-content: center; padding: 9px 12px; font-size: 12.8px; }
+            .hero-actions > button { flex: 1 1 auto; justify-content: center; padding: 7px 9px; font-size: 12px; border-radius: 8px; }
             .layout-grid {
                 grid-template-columns: minmax(0, 1fr);
                 gap: 16px;
@@ -218,7 +224,8 @@
             .article-card { padding: 16px; }
             .search-box { min-width: 0; width: 100%; }
             .date-select { width: 100%; }
-            .floating-cta { display: flex !important; }
+            .filters { flex-wrap: nowrap; overflow-x: auto; }
+            .mobile-dock { display: block !important; }
         }
 
         .status-banner {
@@ -334,9 +341,11 @@
         .filters {
             display: flex;
             gap: 8px;
-            overflow-x: auto;
+            flex-wrap: wrap;
             padding-bottom: 2px;
+            scrollbar-width: none;
         }
+        .filters::-webkit-scrollbar { display: none; }
 
         .filter-btn {
             background: #f1f5f9;
@@ -510,16 +519,17 @@
             text-decoration: underline;
         }
 
-        /* Sidebar Consulting Profile */
+        /* Sidebar Consulting Profile — Cố định khi cuộn trên Desktop */
         .sidebar {
             position: sticky;
-            top: 16px;
-            max-height: calc(100vh - 32px);
+            top: 112px;
+            max-height: calc(100vh - 126px);
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 14px;
             padding-bottom: 6px;
+            scrollbar-width: thin;
         }
 
         .consult-card {
@@ -668,44 +678,120 @@
 
         .checklist-link:hover { text-decoration: underline; }
 
-        /* Floating Contact Widget — chỉ hiện trên mobile để không che Checklist trên desktop */
-        .floating-cta {
-            position: fixed;
-            left: 12px;
-            right: 12px;
-            bottom: 12px;
-            z-index: 90;
+        /* Mobile Fixed Expert Dock — luôn cố định ở đáy màn hình điện thoại */
+        .mobile-dock {
             display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 130;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            box-shadow: 0 -6px 24px rgba(12, 35, 64, 0.14);
+            padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+        }
+
+        .mobile-dock-top {
+            display: flex;
+            justify-content: space-between;
             align-items: center;
+            gap: 8px;
+            margin-bottom: 7px;
+        }
+
+        .mobile-dock-info {
+            font-size: 12px;
+            color: var(--navy);
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mobile-dock-info span {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .mobile-dock-svc-btn {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid #bfdbfe;
+            border-radius: 7px;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 9px;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .mobile-dock-actions {
+            display: flex;
             gap: 8px;
         }
 
-        .float-pill {
+        .dock-btn {
             flex: 1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
-            padding: 11px 14px;
-            border-radius: 12px;
-            font-size: 13.5px;
+            gap: 6px;
+            padding: 9px 10px;
+            border-radius: 10px;
+            font-size: 13px;
             font-weight: 700;
             text-decoration: none;
-            box-shadow: 0 8px 22px rgba(0, 104, 255, 0.28);
-            transition: transform 0.15s ease;
         }
 
-        .float-pill:hover { transform: translateY(-2px); }
+        .dock-call { background: var(--navy); color: #ffffff; }
+        .dock-zalo { background: var(--zalo); color: #ffffff; }
 
-        .float-zalo {
-            background: var(--zalo);
-            color: #ffffff;
+        /* Popup dịch vụ mở từ Mobile Dock */
+        .svc-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(12, 35, 64, 0.55);
+            align-items: flex-end;
+            justify-content: center;
+            padding: 12px;
         }
 
-        .float-call {
-            background: var(--navy);
-            color: #ffffff;
-            box-shadow: 0 8px 22px rgba(12, 35, 64, 0.25);
+        .svc-modal-backdrop.open { display: flex; }
+
+        .svc-modal-sheet {
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .svc-modal-head {
+            background: linear-gradient(135deg, var(--navy) 0%, #17467a 100%);
+            color: #fff;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .svc-modal-close {
+            background: rgba(255,255,255,0.18);
+            color: #fff;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         .site-footer {
@@ -812,20 +898,52 @@
             </div>
 
             <div class="checklist-card">
-                <h3>📋 Checklist tự kiểm tra ATTP (17 mục)</h3>
-                <p>Tự chấm điểm hồ sơ tự công bố, ghi nhãn bắt buộc &amp; kiểm thực 3 bước — có sẵn nút xuất file PDF (A4) miễn phí.</p>
-                <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-                    <a href="checklist_attp.html" class="checklist-link">📄 Mở Checklist &amp; Tải PDF →</a>
-                    <a id="checklist-zalo-link" href="#" target="_blank" rel="noopener" class="checklist-link" style="color:#0068ff;">💬 Hỏi qua Zalo</a>
+                <h3>📋 3 bộ Checklist ATTP (Miễn phí)</h3>
+                <p>Chọn đúng bộ bạn cần — tự chấm điểm &amp; xuất PDF (A4) 1 chạm:</p>
+                <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">
+                    <a href="checklist_attp.html#cong-bo" class="checklist-link">📄 1. Tự công bố &amp; TCCS →</a>
+                    <a href="checklist_attp.html#nhan" class="checklist-link">🏷️ 2. Nhãn thực phẩm (NĐ 37 &amp; TT 30/2026) →</a>
+                    <a href="checklist_attp.html#hau-kiem" class="checklist-link">🛡️ 3. Hậu kiểm F&amp;B &amp; ISO/HACCP →</a>
                 </div>
+                <a id="checklist-zalo-link" href="#" target="_blank" rel="noopener" class="checklist-link" style="color:#0068ff;font-size:12.5px;">💬 Cần tư vấn riêng? Nhắn Zalo ngay</a>
             </div>
         </aside>
     </div>
 </div>
 
-<div class="floating-cta">
-    <a id="float-call-btn" href="#" class="float-pill float-call">📞 Gọi ngay</a>
-    <a id="float-zalo-btn" href="#" target="_blank" rel="noopener" class="float-pill float-zalo">💬 Chat Zalo</a>
+<div class="mobile-dock">
+    <div class="mobile-dock-top">
+        <div class="mobile-dock-info">Nguyễn Công Minh <span>• Pháp lý &amp; ISO/HACCP</span></div>
+        <button type="button" class="mobile-dock-svc-btn" onclick="toggleServiceModal(true)">Xem dịch vụ &amp; Checklist</button>
+    </div>
+    <div class="mobile-dock-actions">
+        <a id="float-call-btn" href="tel:0837022003" class="dock-btn dock-call">📞 083 7022003</a>
+        <a id="float-zalo-btn" href="#" target="_blank" rel="noopener" class="dock-btn dock-zalo">💬 Chat Zalo</a>
+    </div>
+</div>
+
+<div id="svc-modal" class="svc-modal-backdrop" onclick="if(event.target===this) toggleServiceModal(false)">
+    <div class="svc-modal-sheet">
+        <div class="svc-modal-head">
+            <div>
+                <div style="font-weight:800;font-size:15px;">Nguyễn Công Minh</div>
+                <div style="font-size:12px;color:#cbd5e1;">Pháp lý Hồ sơ Công bố &amp; Hệ thống ISO • HACCP</div>
+            </div>
+            <button type="button" class="svc-modal-close" onclick="toggleServiceModal(false)">✕</button>
+        </div>
+        <div class="consult-body">
+            <ul class="service-list">
+                <li><span class="svc-icon">01</span><span><strong>Hồ sơ Tự công bố / Đăng ký công bố</strong> sản phẩm trong nước và nhập khẩu.</span></li>
+                <li><span class="svc-icon">02</span><span><strong>Rà soát nhãn thực phẩm</strong> (cập nhật NĐ 37/2026/NĐ-CP &amp; TT 30/2026/TT-BYT).</span></li>
+                <li><span class="svc-icon">03</span><span><strong>Tư vấn, đánh giá &amp; hoàn thiện hồ sơ</strong> ISO 22000, ISO 9001, ISO 14001, ISO 45001, HACCP.</span></li>
+                <li><span class="svc-icon">04</span><span><strong>Rà soát hồ sơ đón đoàn hậu kiểm</strong> cho cơ sở sản xuất, kinh doanh thực phẩm &amp; F&amp;B.</span></li>
+            </ul>
+            <div class="cta-stack">
+                <a href="checklist_attp.html" class="btn-phone-main" style="background:#eff6ff;color:#0b63f6;border-color:#bfdbfe;">📋 Mở 3 bộ Checklist ATTP (Miễn phí)</a>
+                <a id="modal-zalo-btn" href="#" target="_blank" rel="noopener" class="btn-zalo-main">💬 Nhắn Zalo: 083 7022003</a>
+            </div>
+        </div>
+    </div>
 </div>
 
 <footer class="site-footer">
@@ -870,10 +988,15 @@
         document.getElementById('hero-zalo-btn').href = zaloDefault;
         document.getElementById('sidebar-zalo-btn').href = zaloDefault;
         document.getElementById('float-zalo-btn').href = zaloDefault;
+        document.getElementById('modal-zalo-btn').href = zaloDefault;
         document.getElementById('checklist-zalo-link').href = zaloChecklist;
 
         document.getElementById('sidebar-phone-btn').href = telHref;
         document.getElementById('float-call-btn').href = telHref;
+    }
+
+    function toggleServiceModal(open) {
+        document.getElementById('svc-modal').classList.toggle('open', open);
     }
 
     function escapeHtml(str) {
