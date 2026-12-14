@@ -1,12 +1,79 @@
 {
-  "updated_at": "22:49 ngày 14/12/2026",
+  "updated_at": "23:37 ngày 14/12/2026",
   "models_used": [
-    "gemini-3.1-flash-lite",
     "gemini-3.5-flash-lite"
   ],
-  "new_today": 11,
+  "new_today": 4,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Bộ Y tế thông tin về việc sắp xếp, tổ chức lại mô hình quản lý an toàn thực phẩm trên cả nước",
+      "summary": "Bộ Y tế đang khẩn trương hoàn thiện dự thảo Kế hoạch triển khai Kết luận 114-KL/TW nhằm thiết lập mô hình quản lý an toàn thực phẩm một đầu mối từ Trung ương đến địa phương.\n\n**Điểm cốt lõi:** Mô hình mới tổ chức lại Cục An toàn thực phẩm tiếp nhận nguyên trạng từ ba bộ, lập Chi cục ATTP cấp tỉnh trực thuộc Sở Y tế và giao cơ quan Văn hóa - Xã hội cấp xã quản lý. Trong 10 tháng đầu năm 2026, cả nước ghi nhận 102 vụ ngộ độc với 3.956 người mắc, tăng 45% số vụ chủ yếu tại bếp ăn tập thể và thức ăn đường phố.\n\n**Góc nhìn thực chiến:** Việc quy tụ đầu mối quản lý về ngành Y tế sẽ siết chặt các cuộc thanh kiểm tra liên ngành đối với bếp ăn tập thể và dịch vụ ăn uống. Doanh nghiệp F&B cần ngay lập tức rà soát hồ sơ điều kiện ATTP theo Nghị định 155/2018/NĐ-CP, duy trì nghiêm ngặt sổ kiểm thực 3 bước và quy trình lưu mẫu thức ăn tối thiểu 24 giờ theo Quyết định 1246/QĐ-BYT để phòng ngừa rủi ro pháp lý khi cơ quan chức năng hậu kiểm.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Quản lý ATTP",
+        "Bếp ăn tập thể",
+        "Thanh tra ATTP"
+      ],
+      "has_full_text": true,
+      "publisher": "Báo Điện tử An ninh Thủ đô",
+      "link": "https://anninhthudo.vn/bo-y-te-thong-tin-ve-viec-sap-xep-to-chuc-lai-mo-hinh-quan-ly-an-toan-thuc-pham-tren-ca-nuoc-post678909.antd",
+      "pub_date": "11/12/2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Chuyển mạnh sang hậu kiểm trong quản lý an toàn thực phẩm",
+      "summary": "Dự thảo Luật An toàn thực phẩm sửa đổi chuyển mạnh từ tiền kiểm sang hậu kiểm, giới hạn doanh nghiệp tối đa một lần thanh tra, kiểm tra mỗi năm.\n\n**Điểm cốt lõi:** Dự thảo bổ sung Điều 57 quy định rõ quy trình hậu kiểm, mở rộng mạng lưới lấy mẫu thị trường của tổ chức thử nghiệm và sự tham gia giám sát của cộng đồng, đồng thời cắt giảm chồng chéo bằng cách khống chế tần suất kiểm tra chuyên ngành tối đa một lần/năm trừ trường hợp có dấu hiệu vi phạm.\n\n**Góc nhìn thực chiến:** Chuyển dịch hậu kiểm đòi hỏi doanh nghiệp phải tự chủ nghiêm ngặt từ khâu kiểm soát nguyên liệu đầu vào đến mã hóa hồ sơ truy xuất nguồn gốc theo Nghị định 37/2026/NĐ-CP. Bộ hồ sơ tự công bố sản phẩm (Nghị định 15/2018/NĐ-CP) và kết quả kiểm nghiệm định kỳ phải luôn sẵn sàng tại cơ sở, bởi cơ quan chức năng sẽ tập trung lấy mẫu đánh giá đột xuất trên thị trường thay vì thẩm định hồ sơ tiền kiểm như trước.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "VBQPPL",
+        "Hậu kiểm",
+        "Thanh tra ATTP"
+      ],
+      "has_full_text": true,
+      "publisher": "VTV.vn",
+      "link": "https://vtv.vn/chuyen-manh-sang-hau-kiem-trong-quan-ly-an-toan-thuc-pham-100261207010321756.htm",
+      "pub_date": "08/12/2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Cục trưởng Chu Quốc Thịnh: Thống nhất đầu mối quản lý, chủ động phòng ngừa ngộ độc thực phẩm",
+      "summary": "Bộ Y tế đang chủ trì hoàn thiện Dự thảo Luật An toàn thực phẩm sửa đổi nhằm thiết lập một đầu mối quản lý nhà nước thống nhất từ Trung ương đến địa phương trước tháng 5/2027.\n\n**Điểm cốt lõi:** Thực hiện Kết luận 114-KL/TW, Bộ Y tế xây dựng kế hoạch chuyển giao chức năng quản lý từ các bộ ngành sang ngành Y tế. Trong 10 tháng đầu năm 2026, cả nước ghi nhận 102 vụ ngộ độc với 3.956 người mắc, tập trung chủ yếu ở bếp ăn tập thể và thức ăn đường phố.\n\n**Góc nhìn thực chiến:** Việc quy tụ một đầu mối quản lý sẽ triệt tiêu tình trạng chồng chéo thanh kiểm tra nhưng đồng thời siết chặt tiêu chuẩn đối với các bếp ăn tập thể và chuỗi cung ứng thực phẩm. Doanh nghiệp F&B cần rà soát ngay hệ thống kiểm thực 3 bước và quy trình lưu mẫu thức ăn tối thiểu 24 giờ theo Quyết định 1246/QĐ-BYT, đồng thời chuẩn hóa toàn bộ hồ sơ nguồn gốc nguyên liệu đầu vào, hóa đơn chứng từ và hợp đồng với nhà cung cấp để sẵn sàng đối phó với các đợt thanh tra diện rộng trong giai đoạn chuyển giao bộ máy quản lý mới.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Quản lý ATTP",
+        "Pháp luật ATTP",
+        "Ngộ độc thực phẩm"
+      ],
+      "has_full_text": true,
+      "publisher": "Báo Đời sống và Pháp luật",
+      "link": "https://doisongphapluat.com.vn/cuc-truong-chu-quoc-thinh-thong-nhat-dau-moi-quan-ly-chu-dong-phong-ngua-ngo-doc-thuc-pham-a740601.html",
+      "pub_date": "12/12/2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Siết chặt kiểm tra, giám sát an toàn thực phẩm đối với thực phẩm thực vật nhập khẩu",
+      "summary": "Bộ Nông nghiệp và Môi trường ban hành văn bản số 5091/TTTV-ATTPMT yêu cầu siết chặt kiểm tra nhà nước và giám sát lưu thông đối với rau, quả tươi nhập khẩu.\n\n**Điểm cốt lõi:** Cơ quan chức năng tăng cường lấy mẫu kiểm nghiệm nhóm rau quả tươi sử dụng trực tiếp có lịch sử vi phạm; áp dụng phương thức kiểm tra dựa trên nguy cơ, yêu cầu doanh nghiệp lưu giữ đầy đủ hồ sơ truy xuất nguồn gốc và xử lý nghiêm lô hàng không đạt chuẩn.\n\n**Góc nhìn thực chiến:** Đối tượng chịu tác động trực tiếp là doanh nghiệp nhập khẩu và kinh doanh nông sản tươi sống. Lỗi dễ bị phạt nhất là thiếu hồ sơ truy xuất nguồn gốc, thiếu chứng thư kiểm tra nhà nước về ATTP và COA lô hàng. Doanh nghiệp cần kiểm tra ngay: (1) Bộ hồ sơ tự công bố sản phẩm theo Nghị định 15/2018/NĐ-CP; (2) Hồ sơ lô hàng nhập khẩu gồm hóa đơn, vận đơn, kết quả kiểm tra nhà nước; (3) Sổ sách theo dõi nguồn cung ứng và mã số vùng trồng/cơ sở đóng gói.",
+      "doc_type": "thanh_tra_cao_diem",
+      "priority": "cao",
+      "tags": [
+        "Nông sản",
+        "Nhập khẩu",
+        "Truy xuất nguồn gốc"
+      ],
+      "has_full_text": true,
+      "publisher": "Thuonghieucongluan.com.vn",
+      "link": "https://thuonghieucongluan.com.vn/siet-chat-kiem-tra-giam-sat-an-toan-thuc-pham-doi-voi-thuc-pham-thuc-vat-nhap-khau-a345292.html",
+      "pub_date": "14/12/2026",
+      "fetched_date": "14/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Diễn tập phòng ngừa, ứng phó sự cố ngộ độc thực phẩm trong trường học",
