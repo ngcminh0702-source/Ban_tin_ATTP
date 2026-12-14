@@ -106,11 +106,11 @@
         }
         .tab-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 8px;
         }
         @media (max-width: 720px) {
-            .tab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .tab-grid { grid-template-columns: 1fr; }
         }
         .tab-btn {
             border: 1.5px solid var(--border);
@@ -402,10 +402,6 @@
             <span class="tab-title">🛡️ 3. Hậu kiểm &amp; ISO/HACCP</span>
             <span class="tab-sub">F&amp;B, Bếp ăn, Nhà xưởng (6 mục)</span>
         </button>
-        <button type="button" class="tab-btn" data-tab="all" onclick="selectTab('all')">
-            <span class="tab-title">📚 Xem cả 3 bộ</span>
-            <span class="tab-sub">Đầy đủ 17 mục kiểm tra</span>
-        </button>
     </div>
 </div>
 
@@ -482,10 +478,11 @@
 
         <div class="cta-footer">
             <div>
-                <h3>Cơ sở bạn còn thiếu vài mục trong Checklist trên?</h3>
-                <p>Nhắn trực tiếp cho <strong>Nguyễn Công Minh</strong> (Zalo/SĐT: <strong>083 7022003</strong>) để được hỗ trợ hồ sơ Tự công bố / Đăng ký công bố, rà soát nhãn theo NĐ 37/2026 &amp; TT 30/2026, hệ thống <strong>ISO 22000, ISO 9001, ISO 14001, ISO 45001, HACCP</strong> hoặc đón đoàn hậu kiểm.</p>
+                <h3>Hoàn thành tự kiểm tra? Gửi kết quả để Minh rà soát giúp!</h3>
+                <p>Bấm nút bên cạnh — hệ thống sẽ <strong>tự động tổng hợp điểm &amp; các mục cơ sở bạn còn thiếu</strong> rồi gửi thẳng qua Zalo <strong>083 7022003</strong> (không cần chụp ảnh màn hình).</p>
+                <div id="sendNotice" style="font-size:12px;color:#059669;font-weight:700;margin-top:5px;"></div>
             </div>
-            <a id="ctaZaloBtn" href="https://zalo.me/0837022003" target="_blank" rel="noopener" class="btn-zalo">💬 Nhắn Zalo: 083 7022003</a>
+            <button type="button" id="ctaZaloBtn" onclick="sendResultToZalo()" class="btn-zalo" style="border:none;cursor:pointer;font-family:inherit;">💬 Gửi kết quả qua Zalo (083 7022003)</button>
         </div>
     </div>
 </div>
@@ -493,24 +490,19 @@
 <script>
     const TAB_META = {
         "cong-bo": {
+            shortName: "Tự công bố & TCCS",
             title: "CHECKLIST HỒ SƠ TỰ CÔNG BỐ SẢN PHẨM & TCCS",
-            desc: "Dành cho doanh nghiệp sản xuất, gia công và nhập khẩu thực phẩm (NĐ 15/2018 & NĐ 155/2018)",
-            zaloMsg: "Chào Minh, mình đang xem Checklist Tự công bố & TCCS và muốn nhờ tư vấn hồ sơ."
+            desc: "Dành cho doanh nghiệp sản xuất, gia công và nhập khẩu thực phẩm (NĐ 15/2018 & NĐ 155/2018)"
         },
         "nhan": {
+            shortName: "Nhãn thực phẩm & Dinh dưỡng",
             title: "CHECKLIST RÀ SOÁT NHÃN THỰC PHẨM & NHÃN DINH DƯỠNG",
-            desc: "Cập nhật Nghị định 37/2026/NĐ-CP & Thông tư 30/2026/TT-BYT trước khi in bao bì / đăng sàn TMĐT",
-            zaloMsg: "Chào Minh, mình đang xem Checklist Rà soát nhãn thực phẩm (NĐ 37/2026 & TT 30/2026) và muốn nhờ kiểm tra nhãn."
+            desc: "Cập nhật Nghị định 37/2026/NĐ-CP & Thông tư 30/2026/TT-BYT trước khi in bao bì / đăng sàn TMĐT"
         },
         "hau-kiem": {
+            shortName: "Hậu kiểm F&B & ISO/HACCP",
             title: "CHECKLIST ĐÓN ĐOÀN HẬU KIỂM F&B, BẾP ĂN & ISO/HACCP",
-            desc: "Kiểm thực 3 bước, lưu mẫu 24h (QĐ 1246/QĐ-BYT) và điều kiện vệ sinh nhà xưởng/cơ sở ăn uống",
-            zaloMsg: "Chào Minh, mình đang xem Checklist Hậu kiểm & ISO/HACCP và muốn nhờ tư vấn rà soát cơ sở."
-        },
-        "all": {
-            title: "BỘ CHECKLIST TỔNG HỢP HỒ SƠ ATTP, GHI NHÃN & HẬU KIỂM",
-            desc: "Đầy đủ cả 3 bộ kiểm tra (17 mục) dành cho Doanh nghiệp thực phẩm, F&B & Nhân sự QA/QC",
-            zaloMsg: "Chào Minh, mình đang xem trọn bộ Checklist ATTP và muốn trao đổi thêm về hồ sơ/hệ thống."
+            desc: "Kiểm thực 3 bước, lưu mẫu 24h (QĐ 1246/QĐ-BYT) và điều kiện vệ sinh nhà xưởng/cơ sở ăn uống"
         }
     };
 
@@ -525,19 +517,47 @@
         });
 
         document.querySelectorAll('.section[data-section]').forEach(sec => {
-            const show = (tabKey === 'all') || (sec.dataset.section === tabKey);
-            sec.classList.toggle('hidden', !show);
+            sec.classList.toggle('hidden', sec.dataset.section !== tabKey);
         });
 
         const meta = TAB_META[tabKey];
         document.getElementById('sheetTitle').textContent = meta.title;
         document.getElementById('sheetDesc').textContent = meta.desc;
-        document.getElementById('ctaZaloBtn').href = `https://zalo.me/0837022003?text=${encodeURIComponent(meta.zaloMsg)}`;
+        document.getElementById('sendNotice').textContent = "";
 
         if (history.replaceState) {
             history.replaceState(null, "", "#" + tabKey);
         }
         refreshScore();
+    }
+
+    function sendResultToZalo() {
+        const meta = TAB_META[currentTab];
+        const items = [...document.querySelectorAll('.section:not(.hidden) .check-item')];
+        const total = items.length;
+        const done = [];
+        const missing = [];
+        items.forEach(item => {
+            const cb = item.querySelector('input[type="checkbox"]');
+            const label = (item.querySelector('strong')?.textContent || item.textContent).replace(/:$/, '').trim();
+            if (cb && cb.checked) done.push(label);
+            else missing.push(label);
+        });
+
+        let msg = `Chào Minh, mình vừa tự kiểm tra bộ Checklist [${meta.shortName}] — Kết quả: Đạt ${done.length}/${total} mục.`;
+        if (missing.length) {
+            msg += `\n\nCác mục cơ sở mình CÒN THIẾU / CHƯA CHẮC:\n` + missing.map((m, i) => `${i + 1}. ${m}`).join('\n');
+            msg += `\n\nNhờ Minh tư vấn giúp mình cách hoàn thiện các mục này nhé!`;
+        } else {
+            msg += `\nCơ sở mình đã tick đủ các mục cơ bản, nhờ Minh xem thêm giúp cho chắc chắn nhé!`;
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msg).catch(() => {});
+        }
+        document.getElementById('sendNotice').textContent = "✅ Đã tự động copy tóm tắt kết quả! Nếu Zalo chưa tự điền chữ, bạn chỉ cần bấm Dán (Paste) và gửi cho Minh.";
+        const zaloUrl = `https://zalo.me/0837022003?text=${encodeURIComponent(msg)}`;
+        window.open(zaloUrl, '_blank', 'noopener');
     }
 
     function refreshScore() {
