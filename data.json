@@ -1,11 +1,19 @@
 {
-  "updated_at": "08:49 ngày 14/12/2026",
+  "updated_at": "09:38 ngày 14/12/2026",
   "models_used": [
-    "gemini-3.5-flash-lite"
+    "gemini-4-hydrogen"
   ],
   "new_today": 1,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Quản lý thị trường Bắc Ninh bảo đảm an toàn thực phẩm tại Lễ hội trái cây năm 2026",
+      "summary": "Công tác bảo đảm an toàn thực phẩm tại Lễ hội trái cây năm 2026 đang được Quản lý thị trường Bắc Ninh triển khai quyết liệt theo thông tin từ Bộ Y tế.\n**Điểm cốt lõi:** Hoạt động tập trung kiểm tra, kiểm soát chặt chẽ nguồn gốc, chất lượng nông sản trái cây và điều kiện vệ sinh an toàn thực phẩm tại khu vực diễn ra sự kiện.\n**Góc nhìn thực chiến:**",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQOFhCeS1ERGs2emlFeFBiSl9fVUxOR0NVUlpBUzdlRHdLZU9udV9fOFpQWTR2SHIxOF9rZGVsbXNha1dUeXNhSzZaWHNmUXlGMXZlUDJjSzZLeTM5TFJDVWh4dmNjZE5JTzdxYWNaeDBIV2ZpOWYxUWlOV1dPY21XYXU0WXpJWUtpa0lKQ1dTWWQ3alJ5bnhOVFpzQXpNOEQ5MWI4STh2TmppOGVMemp6Q3JZeVI2NldhdWJFeHE4RzFxem9MNlFNYw?oc=5",
+      "pub_date": "Wed, 09 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Xã Tam Hưng tập huấn an toàn thực phẩm cho các cơ sở kinh doanh",
