@@ -44,7 +44,10 @@ MODEL_PRIORITY = [
     "gemini-3.8-flash",
     "gemini-4-hydrogen",
 ]
-GEMINI_TIMEOUT_MS = 25000
+GEMINI_TIMEOUT_MS = 15000
+# Ghi nhớ model bị lỗi 404/503/504 để không mất công chờ lặp lại ở từng bài
+SKIP_MODELS = set()
+AUTH_FAILED = False
 
 REQUEST_HEADERS = {
     "User-Agent": (
@@ -58,7 +61,7 @@ REQUEST_HEADERS = {
 SOURCES = [
     {
         "category": "Bộ Y tế",
-        "max_items": 6,
+        "max_items": 4,
         "query": (
             '("Cục An toàn thực phẩm" OR "Bộ Y tế" OR "ngộ độc thực phẩm" OR "hậu kiểm" OR "thu hồi") '
             '("an toàn thực phẩm" OR "thực phẩm" OR "thực phẩm bảo vệ sức khỏe" OR "phụ gia thực phẩm") '
@@ -67,7 +70,7 @@ SOURCES = [
     },
     {
         "category": "Bộ Y tế",
-        "max_items": 5,
+        "max_items": 3,
         "query": (
             '("thực phẩm bảo vệ sức khỏe" OR "thực phẩm chức năng" OR "phụ gia thực phẩm" OR "nước uống đóng chai" OR "vi chất dinh dưỡng") '
             '("thu hồi" OR "cảnh báo" OR "xử phạt" OR "giả" OR "quy định" OR "QCVN")'
@@ -75,7 +78,7 @@ SOURCES = [
     },
     {
         "category": "Bộ Công Thương",
-        "max_items": 7,
+        "max_items": 4,
         "query": (
             '("Bộ Công Thương" OR "Quản lý thị trường" OR "sữa chế biến" OR "sữa dạng lỏng" OR "đồ uống" OR "rượu bia" OR "bánh kẹo" OR "dầu thực vật") '
             '("an toàn thực phẩm" OR "ghi nhãn" OR "hàng giả" OR "không rõ nguồn gốc" OR "QCVN" OR "thu hồi" OR "xử phạt")'
@@ -83,7 +86,7 @@ SOURCES = [
     },
     {
         "category": "Bộ Công Thương",
-        "max_items": 5,
+        "max_items": 3,
         "query": (
             '("xuất xứ" OR "nhãn hàng hóa" OR "bao bì" OR "thương mại điện tử") '
             '("thực phẩm" OR "đồ uống" OR "sữa" OR "bánh kẹo" OR "rượu" OR "gia vị") '
@@ -92,7 +95,7 @@ SOURCES = [
     },
     {
         "category": "Bộ NN & Môi trường",
-        "max_items": 7,
+        "max_items": 4,
         "query": (
             '("Bộ Nông nghiệp" OR "nông sản" OR "thủy sản" OR "hải sản" OR "trái cây" OR "thịt" OR "trứng" OR "mật ong") '
             '("an toàn thực phẩm" OR "dư lượng" OR "kháng sinh" OR "thuốc bảo vệ thực vật" OR "kiểm dịch" OR "xuất khẩu" OR "nhập khẩu")'
@@ -100,7 +103,7 @@ SOURCES = [
     },
     {
         "category": "Bộ NN & Môi trường",
-        "max_items": 5,
+        "max_items": 3,
         "query": (
             '("cảnh báo" OR "trả về" OR "vi phạm" OR "truy xuất nguồn gốc" OR "mã số vùng trồng") '
             '("sầu riêng" OR "rau quả" OR "tôm" OR "cá tra" OR "gạo" OR "hồ tiêu" OR "cà phê" OR "nông sản")'
@@ -108,7 +111,7 @@ SOURCES = [
     },
     {
         "category": "Văn bản Pháp luật",
-        "max_items": 7,
+        "max_items": 4,
         "query": (
             '("tự công bố" OR "công bố sản phẩm" OR "tiêu chuẩn cơ sở" OR "QCVN" OR "TCVN" OR "VBHN" OR "Nghị định" OR "Thông tư") '
             '("an toàn thực phẩm" OR "thực phẩm" OR "sữa" OR "dầu thực vật" OR "phụ gia" OR "bao bì thực phẩm") '
@@ -117,7 +120,7 @@ SOURCES = [
     },
     {
         "category": "Văn bản Pháp luật",
-        "max_items": 6,
+        "max_items": 3,
         "query": (
             '(site:thuvienphapluat.vn OR site:luatvietnam.vn OR site:chinhphu.vn OR site:congbao.chinhphu.vn OR site:vanban.chinhphu.vn) '
             '("an toàn thực phẩm" OR "thực phẩm" OR "QCVN" OR "TCVN" OR "sữa dạng lỏng" OR "dầu thực vật" OR "ghi nhãn")'
@@ -448,7 +451,7 @@ def extract_clean_paragraphs(url):
 
     try:
         resp = requests.get(
-            resolved_url, headers=REQUEST_HEADERS, timeout=14, allow_redirects=True
+            resolved_url, headers=REQUEST_HEADERS, timeout=8, allow_redirects=True
         )
         if resp.status_code >= 400:
             return [], resolved_url, False
@@ -589,7 +592,12 @@ QUY TẮC VIẾT (khi `keep = true`):
    - Nếu `has_full_text = False`: giữ trung thực, ghi rõ giới hạn thông tin từ tiêu đề, gợi ý ngắn gọn điểm cần mở bài gốc để xác nhận.
 4. `tags`: Chọn 1-3 tag ngắn gọn đúng ngành hàng/chủ đề trong bài."""
 
-    for model_name in MODEL_PRIORITY:
+    global AUTH_FAILED
+    if AUTH_FAILED:
+        return "FALLBACK", "auth_failed"
+
+    models_to_try = [m for m in MODEL_PRIORITY if m not in SKIP_MODELS] or list(MODEL_PRIORITY)
+    for model_name in models_to_try:
         try:
             response = client.models.generate_content(
                 model=model_name,
@@ -631,8 +639,15 @@ QUY TẮC VIẾT (khi `keep = true`):
             }
             return result, model_name
         except Exception as e:
-            print(f"  [Gemini] Lỗi {model_name}: {str(e)[:160]}")
-            time.sleep(1.2)
+            err_str = str(e)
+            print(f"  [Gemini] Lỗi {model_name}: {err_str[:160]}")
+            if any(code in err_str for code in ("401", "403", "API_KEY_INVALID", "PERMISSION_DENIED")):
+                print("  [Gemini] Lỗi xác thực API Key — dừng gọi AI để khỏi chờ vô ích.")
+                AUTH_FAILED = True
+                return "FALLBACK", "auth_failed"
+            if any(code in err_str for code in ("404", "503", "504", "DEADLINE_EXCEEDED", "UNAVAILABLE")):
+                SKIP_MODELS.add(model_name)
+                print(f"  [Gemini] Tạm bỏ qua {model_name} trong phiên này.")
             continue
 
     return "FALLBACK", "failed"
@@ -669,7 +684,10 @@ Quy tắc:
 - `effect_date`: "DD/MM/YYYY" (ngày bắt đầu có hiệu lực thi hành; nếu không tìm thấy hoặc là VBHN không có ngày hiệu lực riêng thì ghi "UNKNOWN").
 - `note`: 1 câu ngắn gọn dưới 35 từ nêu điểm thay đổi thực tế nhất doanh nghiệp thực phẩm cần chuẩn bị."""
 
-    for model_name in MODEL_PRIORITY:
+    if AUTH_FAILED:
+        return {"is_food": False, "effect_date": "UNKNOWN", "note": ""}
+    models_to_try = [m for m in MODEL_PRIORITY if m not in SKIP_MODELS] or list(MODEL_PRIORITY)
+    for model_name in models_to_try:
         try:
             res = client.models.generate_content(
                 model=model_name,
@@ -715,7 +733,10 @@ CHỈ trả về mảng JSON thuần (không bọc markdown ```json, không gi�
 ]
 Nếu không tìm thấy văn bản mới phù hợp, trả về []."""
 
-    for model_name in MODEL_PRIORITY:
+    if AUTH_FAILED:
+        return [], None
+    models_to_try = [m for m in MODEL_PRIORITY if m not in SKIP_MODELS] or list(MODEL_PRIORITY)
+    for model_name in models_to_try:
         try:
             response = client.models.generate_content(
                 model=model_name,
@@ -816,10 +837,10 @@ def fetch_legal_portals(client, existing_upcoming, seen_titles, seen_urls, today
                 try:
                     page.goto(
                         "https://vanban.chinhphu.vn/?pageid=27160",
-                        timeout=30000,
+                        timeout=15000,
                         wait_until="domcontentloaded",
                     )
-                    page.wait_for_timeout(2500)
+                    page.wait_for_timeout(1500)
                     soup_vb = BeautifulSoup(page.content(), "html.parser")
                     for a in soup_vb.find_all("a", href=True):
                         t = a.get_text(" ", strip=True)
@@ -844,8 +865,8 @@ def fetch_legal_portals(client, existing_upcoming, seen_titles, seen_urls, today
                 ]
                 for tvpl_url in tvpl_urls:
                     try:
-                        page.goto(tvpl_url, timeout=30000, wait_until="domcontentloaded")
-                        page.wait_for_timeout(2500)
+                        page.goto(tvpl_url, timeout=15000, wait_until="domcontentloaded")
+                        page.wait_for_timeout(1500)
                         soup = BeautifulSoup(page.content(), "html.parser")
                         for item in soup.select(".content-0, .content-1")[:15]:
                             title_tag = item.select_one(".nqTitle a")
@@ -876,7 +897,7 @@ def fetch_legal_portals(client, existing_upcoming, seen_titles, seen_urls, today
         print("[Playwright] Chưa cài đặt — bỏ qua lớp 1B.")
     print(f"[Playwright] VBCP: {pw_vb_count} | TVPL: {pw_tvpl_count} ứng viên.")
 
-    for cand in candidates[:18]:
+    for cand in candidates[:8]:
         title = cand["title"]
         norm_link = normalize_url(cand["link"])
         if norm_link in seen_urls or is_duplicate_title(title, seen_titles):
@@ -1134,8 +1155,8 @@ def fetch_news(max_total_new=None, skip_portals=False):
                     "pub_date": pub_date[:16],
                     "fetched_date": today_str,
                 })
+                time.sleep(0.2)
                 added_for_src += 1
-                time.sleep(1.0)
 
             print(f"[RSS] {src['category']}: thêm {added_for_src} bài.")
         except Exception as e:
