@@ -1,11 +1,19 @@
 {
-  "updated_at": "09:38 ngày 14/12/2026",
+  "updated_at": "14:25 ngày 14/12/2026",
   "models_used": [
-    "gemini-4-hydrogen"
+    "gemini-3.5-flash-lite"
   ],
   "new_today": 1,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "An toàn thực phẩm: Đột phá từ kiện toàn bộ máy đến hoàn thiện thể chế",
+      "summary": "Đứng trước yêu cầu siết chặt quản lý chuỗi cung ứng, ngành y tế đang ghi nhận những bước tiến mạnh mẽ trong công tác lập pháp và vận hành bộ máy kiểm soát chất lượng.\n\n**Điểm cốt lõi:** Tập trung hoàn thiện hệ thống văn bản quy phạm pháp luật, chuẩn hóa quy chuẩn kỹ thuật và tinh gọn bộ máy quản lý nhà nước từ trung ương đến địa phương về an toàn thực phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần chủ động cập nhật các tiêu chuẩn cơ sở (TCCS) và quy trình tự công bố, đồng thời rà soát nghiêm ngặt chỉ tiêu kiểm nghiệm để thích ứng kịp thời với cơ chế hậu kiểm và thanh tra mới.",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRkRqSHFuMl9Uc0hITjRPSmp1YWZoRnczUGNycDd4VDRBcERYTXlWam5KUTA4amtjVW1rY1VxcnE5anVmVXN4clZuRzM4RWlvVVNoYkpZdVJEUlFSS3dzNEwtQkZXQUJLcFZ4R09ITXN5LThjQmc4dkNHWGV5Y19jS3BOZm45LV9GckN0SktuLWdfQVNvV29WYzVBalp5el94Q1dpeHkwaUZjUQ?oc=5",
+      "pub_date": "Sun, 13 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Quản lý thị trường Bắc Ninh bảo đảm an toàn thực phẩm tại Lễ hội trái cây năm 2026",
