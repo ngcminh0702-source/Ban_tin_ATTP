@@ -1,11 +1,19 @@
 {
-  "updated_at": "14:38 ngày 13/12/2026",
+  "updated_at": "08:49 ngày 14/12/2026",
   "models_used": [
     "gemini-3.5-flash-lite"
   ],
-  "new_today": 4,
+  "new_today": 1,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Xã Tam Hưng tập huấn an toàn thực phẩm cho các cơ sở kinh doanh",
+      "summary": "Xã Tam Hưng vừa tổ chức hội nghị tập huấn kiến thức pháp luật và các quy định mới nhất về an toàn thực phẩm (ATTP) nhằm siết chặt quản lý các hộ kinh doanh trên địa bàn.\n\n**Điểm cốt lõi:** Chương trình tập huấn phổ biến các điều kiện đảm bảo ATTP, quy định về nguồn gốc nguyên liệu, kiểm soát chất lượng và trách nhiệm pháp lý của cơ sở kinh doanh thực phẩm.\n\n**Góc nhìn thực chiến:** Đây là cơ hội để doanh nghiệp và hộ kinh doanh cập nhật chuẩn xác các yêu cầu hậu kiểm, hoàn thiện hồ sơ tự công bố và kiểm nghiệm sản phẩm, phòng ngừa tối đa rủi ro bị xử phạt khi cơ quan chức năng thanh tra.",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNOWtSR2FSNlJaMlJfb1RNRDFpMFV2TXdtZEtuem9tUVFnSTF0aDhDVndRUGF6cmRpNVpTY1c4bVJ2MzdVVHc5aXZsV0h5MmNWUjRNajQ2Z3N5aWtPOGZpbW5lRXozaWlLeWpGeV95QjZFaTJ5V2RuYnZid1lQZXRBbzFKeG42b3Ewb3dKemhHTnZiZTRRczNjUFlEaTdPd1NaNUtCYVdWTmVJZFoxRXc?oc=5",
+      "pub_date": "Sun, 13 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Tăng cường kiểm tra, kiểm soát an toàn thực phẩm dịp Tết Dương lịch, Tết Nguyên đán",
