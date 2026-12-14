@@ -5,8 +5,8 @@ on:
   # Để chạy ĐÚNG GIỜ tuyệt đối (VD: 07:30 và 12:30 VN), hãy tạo lịch gọi API workflow_dispatch
   # miễn phí trên https://cron-job.org (POST .../actions/workflows/update.yml/dispatches).
   schedule:
-    - cron: '10 0 * * *'   # ~07:10 giờ VN (đặt sớm để bù trễ GitHub)
-    - cron: '20 5 * * *'   # ~12:20 giờ VN
+    - cron: '0 1 * * *'   # 08:00 giờ VN (UTC+7)
+    - cron: '0 6 * * *'   # 13:00 giờ VN (UTC+7)
   workflow_dispatch:
 
 permissions:
