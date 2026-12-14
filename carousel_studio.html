@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Ảnh Lướt Tin Nóng ATTP (TikTok Photo Mode & Facebook Album)</title>
+    <link rel="icon" type="image/png" href="Logo%20IFT.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b1320;
+            --panel: #131f33;
+            --panel-2: #0f1929;
+            --border: #253652;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #3b82f6;
+            --green: #10b981;
+            --amber: #f59e0b;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 18px 16px 40px;
+            font-family: "Be Vietnam Pro", system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+        .topbar {
+            max-width: 1260px;
+            margin: 0 auto 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .topbar h1 { font-size: 19px; margin: 0; }
+        .topbar-links { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-pill {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #cbd5e1;
+            text-decoration: none;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 7px 12px;
+            border-radius: 9px;
+        }
+        .nav-pill:hover { border-color: var(--accent); color: #fff; }
+
+        .workspace {
+            max-width: 1260px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 420px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+        @media (max-width: 980px) {
+            .workspace { grid-template-columns: 1fr; }
+        }
+
+        .preview-col {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            position: sticky;
+            top: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        @media (max-width: 980px) {
+            .preview-col { position: static; }
+        }
+
+        .ratio-row {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+        .ratio-btn {
+            flex: 1;
+            background: var(--panel-2);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 8px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .ratio-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        canvas {
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+            border-radius: 12px;
+            background: #081528;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .slide-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 12px;
+            gap: 8px;
+        }
+        .nav-btn {
+            background: #1e293b;
+            color: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .nav-btn:hover { background: #2b3c57; }
+        .slide-counter { font-size: 13px; font-weight: 700; color: #93c5fd; }
+
+        .export-row {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            margin-top: 12px;
+        }
+        .btn-dl-one {
+            flex: 1;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-dl-all {
+            flex: 1.2;
+            background: var(--green);
+            color: #052e16;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .btn-dl-one:disabled, .btn-dl-all:disabled { opacity: 0.55; cursor: not-allowed; }
+        .status-line {
+            font-size: 12px;
+            color: #93c5fd;
+            margin-top: 9px;
+            text-align: center;
+            min-height: 18px;
+        }
+
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 18px;
+        }
+        .card h2 {
+            font-size: 15px;
+            margin: 0 0 10px 0;
+            color: #93c5fd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .chip-btn {
+            background: var(--panel-2);
+            color: #cbd5e1;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .chip-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .article-picker {
+            max-height: 360px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 4px;
+        }
+        .pick-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--panel-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            cursor: pointer;
+        }
+        .pick-item.selected {
+            border-color: var(--accent);
+            background: rgba(59, 130, 246, 0.14);
+        }
+        .pick-item input {
+            margin-top: 3px;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+            flex-shrink: 0;
+        }
+        .pick-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+        .pick-meta { font-size: 11.5px; color: var(--muted); }
+        .prio-tag {
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.18);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-right: 5px;
+        }
+
+        .cover-inputs {
+            display: grid;
+            grid-template-columns: 1fr 180px;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        @media (max-width: 600px) {
+            .cover-inputs { grid-template-columns: 1fr; }
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            background: var(--panel-2);
+            color: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 9px 11px;
+            font-family: inherit;
+            font-size: 13px;
+        }
+        textarea.caption-box {
+            min-height: 195px;
+            line-height: 1.55;
+        }
+        .copy-btn {
+            margin-top: 8px;
+            background: #334155;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .copy-btn:hover { background: #475569; }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <h1>📸 Studio Ảnh Lướt Tin Nóng ATTP (TikTok Photo Mode &amp; Facebook Album)</h1>
+    <div class="topbar-links">
+        <a href="index.html" class="nav-pill">← Bản Tin ATTP</a>
+        <a href="reel_studio.html" class="nav-pill">🎬 Studio Video 9:16</a>
+        <a href="checklist_attp.html" class="nav-pill">📋 3 Bộ Checklist</a>
+    </div>
+</div>
+
+<div class="workspace">
+    <div class="preview-col">
+        <div class="ratio-row">
+            <button type="button" class="ratio-btn active" id="btn45" onclick="setRatio(1080, 1350, this)">4:5 (TikTok + FB Album)</button>
+            <button type="button" class="ratio-btn" id="btn916" onclick="setRatio(1080, 1920, this)">9:16 (Full TikTok / Story)</button>
+        </div>
+
+        <canvas id="slideCanvas" width="1080" height="1350"></canvas>
+
+        <div class="slide-nav">
+            <button type="button" class="nav-btn" onclick="stepSlide(-1)">◀ Trước</button>
+            <span id="slideCounter" class="slide-counter">Slide 1 / 1</span>
+            <button type="button" class="nav-btn" onclick="stepSlide(1)">Sau ▶</button>
+        </div>
+
+        <div class="export-row">
+            <button type="button" id="dlOneBtn" class="btn-dl-one" onclick="downloadCurrent()">📥 Tải ảnh này</button>
+            <button type="button" id="dlAllBtn" class="btn-dl-all" onclick="downloadAll()">📦 Tải TRỌN BỘ ảnh (PNG)</button>
+        </div>
+        <div id="statusLine" class="status-line">Đang nạp tin mới nhất từ data.json...</div>
+    </div>
+
+    <div class="right-col">
+        <div class="card">
+            <h2>
+                <span>1. Tiêu đề Bìa bản tin sáng nay</span>
+            </h2>
+            <div class="cover-inputs">
+                <input type="text" id="coverTitleInput" value="CẬP NHẬT TIN NÓNG ATTP" oninput="rebuildSlides()">
+                <input type="text" id="coverDateInput" value="" placeholder="DD/MM/YYYY" oninput="rebuildSlides()">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>
+                <span>2. Tick chọn 5–10 tin muốn lên sóng sáng nay</span>
+                <span id="selectedCount" style="font-size:12.5px;color:#10b981;">Đã chọn: 0 tin</span>
+            </h2>
+            <div class="filter-bar">
+                <button type="button" class="chip-btn active" onclick="setDateScope('recent', this)">Mới nhất (Hôm qua &amp; Hôm nay)</button>
+                <button type="button" class="chip-btn" onclick="setDateScope('high', this)">🔥 Tin Quan trọng</button>
+                <button type="button" class="chip-btn" onclick="setDateScope('all', this)">Tất cả tin</button>
+                <button type="button" class="chip-btn" onclick="autoPickTop(6)">✨ Tự chọn 6 tin hot nhất</button>
+                <button type="button" class="chip-btn" onclick="autoPickTop(10)">✨ Tự chọn 10 tin</button>
+            </div>
+            <div id="articlePicker" class="article-picker"></div>
+        </div>
+
+        <div class="card">
+            <h2><span>3. Caption tự động cho Facebook &amp; TikTok</span></h2>
+            <textarea id="captionBox" class="caption-box"></textarea>
+            <button type="button" class="copy-btn" onclick="copyCaption()">📋 Copy Caption</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('slideCanvas');
+    const ctx = canvas.getContext('2d');
+    const logoImg = new Image();
+    logoImg.src = "Logo%20IFT.png";
+
+    let allArticles = [];
+    let visibleArticles = [];
+    let selectedIndices = new Set();
+    let slides = [];
+    let currentSlideIdx = 0;
+    let dateScope = 'recent';
+
+    function formatVnDate(raw, fallback = "") {
+        const s = String(raw || "").trim();
+        if (!s) return fallback;
+        const m = s.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/);
+        if (m) return `${m[1].padStart(2,'0')}/${m[2].padStart(2,'0')}/${m[3]}`;
+        const months = { jan:'01', feb:'02', mar:'03', apr:'04', may:'05', jun:'06', jul:'07', aug:'08', sep:'09', oct:'10', nov:'11', dec:'12' };
+        const e = s.match(/\b(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})\b/);
+        if (e && months[e[2].toLowerCase()]) return `${e[1].padStart(2,'0')}/${months[e[2].toLowerCase()]}/${e[3]}`;
+        return fallback || s;
+    }
+
+    function parseSummaryParts(summary) {
+        const text = String(summary || "");
+        const blocks = text.split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
+        let lead = blocks[0] || "";
+        let core = "";
+        let angle = "";
+        blocks.forEach(b => {
+            if (/^\*\*Điểm cốt lõi:\*\*/i.test(b)) {
+                core = b.replace(/^\*\*Điểm cốt lõi:\*\*\s*/i, "").trim();
+            } else if (/^\*\*Góc nhìn thực chiến:\*\*/i.test(b)) {
+                angle = b.replace(/^\*\*Góc nhìn thực chiến:\*\*\s*/i, "")
+                    .replace(/^(?:Do\s+(?:nội dung|thông tin)[^,.]{0,90}(?:tiêu đề|tóm tắt|ngắn)[^,.]*[,.]\s*)/i, "")
+                    .trim();
+                if (angle && angle[0] === angle[0].toLowerCase()) {
+                    angle = angle[0].toUpperCase() + angle.slice(1);
+                }
+            }
+        });
+        return { lead, core: core || lead, angle };
+    }
+
+    function truncateText(text, maxChars) {
+        const s = String(text || "").replace(/\s+/g, " ").trim();
+        if (s.length <= maxChars) return s;
+        return s.slice(0, maxChars - 1).replace(/\s+\S*$/, "") + "…";
+    }
+
+    function getTodayStr() {
+        const d = new Date();
+        return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+    }
+
+    async function init() {
+        document.getElementById('coverDateInput').value = getTodayStr();
+        try {
+            const res = await fetch('data.json?t=' + Date.now());
+            const data = await res.json();
+            allArticles = (data.articles || []).filter(a => a && a.title && a.summary && a.summary.includes('Góc nhìn thực chiến:'));
+            if (allArticles[0] && allArticles[0].fetched_date) {
+                document.getElementById('coverDateInput').value = allArticles[0].fetched_date;
+            }
+            applyScope();
+            autoPickTop(6);
+            document.getElementById('statusLine').textContent = `✅ Đã nạp ${allArticles.length} bản tin từ data.json.`;
+        } catch (err) {
+            document.getElementById('statusLine').textContent = "⚠️ Không tải được data.json (hãy mở qua GitHub Pages hoặc local server).";
+        }
+    }
+
+    function setDateScope(scope, btn) {
+        dateScope = scope;
+        document.querySelectorAll('.filter-bar .chip-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        applyScope();
+    }
+
+    function applyScope() {
+        const uniqueDates = [...new Set(allArticles.map(a => a.fetched_date).filter(Boolean))];
+        const recentDates = new Set(uniqueDates.slice(0, 2)); // Hôm nay & Hôm qua
+
+        visibleArticles = allArticles
+            .map((a, idx) => ({ ...a, _idx: idx }))
+            .filter(a => {
+                if (dateScope === 'high') return a.priority === 'cao';
+                if (dateScope === 'recent' && recentDates.size) return recentDates.has(a.fetched_date);
+                return true;
+            });
+
+        if (!visibleArticles.length) {
+            visibleArticles = allArticles.slice(0, 20).map((a, idx) => ({ ...a, _idx: idx }));
+        }
+        renderPicker();
+    }
+
+    function autoPickTop(count) {
+        selectedIndices.clear();
+        const sorted = [...visibleArticles].sort((a, b) => {
+            const pa = a.priority === 'cao' ? 0 : 1;
+            const pb = b.priority === 'cao' ? 0 : 1;
+            return pa - pb;
+        });
+        sorted.slice(0, count).forEach(a => selectedIndices.add(a._idx));
+        renderPicker();
+        rebuildSlides();
+    }
+
+    function togglePick(idx) {
+        if (selectedIndices.has(idx)) selectedIndices.delete(idx);
+        else selectedIndices.add(idx);
+        renderPicker();
+        rebuildSlides();
+    }
+
+    function renderPicker() {
+        const host = document.getElementById('articlePicker');
+        host.innerHTML = visibleArticles.slice(0, 40).map(a => {
+            const checked = selectedIndices.has(a._idx);
+            const dt = formatVnDate(a.pub_date, a.fetched_date);
+            return `
+                <div class="pick-item ${checked ? 'selected' : ''}" onclick="togglePick(${a._idx})">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onclick="event.stopPropagation(); togglePick(${a._idx});">
+                    <div>
+                        <div class="pick-title">${a.title}</div>
+                        <div class="pick-meta">
+                            ${a.priority === 'cao' ? '<span class="prio-tag">🔥 QUAN TRỌNG</span>' : ''}
+                            ${a.category} • ${dt} ${a.publisher ? '• ' + a.publisher : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        document.getElementById('selectedCount').textContent = `Đã chọn: ${selectedIndices.size} tin`;
+    }
+
+    function rebuildSlides() {
+        const chosen = allArticles.filter((_, idx) => selectedIndices.has(idx));
+        const coverTitle = document.getElementById('coverTitleInput').value.trim() || "CẬP NHẬT TIN NÓNG ATTP";
+        const coverDate = document.getElementById('coverDateInput').value.trim() || getTodayStr();
+
+        slides = [
+            {
+                type: 'cover',
+                title: coverTitle,
+                date: coverDate,
+                count: chosen.length,
+                highlights: chosen.slice(0, 3).map(a => truncateText(a.title, 78))
+            },
+            ...chosen.map((a, i) => {
+                const parts = parseSummaryParts(a.summary);
+                return {
+                    type: 'news',
+                    num: i + 1,
+                    totalNews: chosen.length,
+                    category: a.category,
+                    priority: a.priority === 'cao',
+                    title: a.title,
+                    core: truncateText(parts.core, 220),
+                    angle: truncateText(parts.angle, 230),
+                    pubDate: formatVnDate(a.pub_date, a.fetched_date),
+                    publisher: a.publisher || ""
+                };
+            }),
+            {
+                type: 'cta',
+                date: coverDate
+            }
+        ];
+
+        if (currentSlideIdx >= slides.length) currentSlideIdx = 0;
+        drawCurrentSlide();
+        buildCaption(chosen, coverDate);
+    }
+
+    function buildCaption(chosen, coverDate) {
+        const bullets = chosen.map((a, i) => `${i + 1}. ${a.title}`).join('\n');
+        const cap = `🚨 BẢN TIN NÓNG AN TOÀN THỰC PHẨM • NGÀY ${coverDate}
+
+Lướt ảnh để xem nhanh ${chosen.length} điểm tin pháp lý & cảnh báo ATTP đáng chú ý nhất hôm nay:
+${bullets}
+
+📌 Xem bản tin cập nhật hằng ngày & tải miễn phí 3 bộ Checklist ATTP (Tự công bố • Nhãn NĐ 37 & TT 30/2026 • Hậu kiểm ISO/HACCP) tại:
+👉 https://ngcminh0702-source.github.io/Ban_tin_ATTP/
+
+Anh/chị chủ cơ sở sản xuất, F&B hoặc QA/QC cần rà soát hồ sơ công bố trong nước/nhập khẩu, nhãn sản phẩm hay hệ thống ISO 22000, 9001, 14001, 45001, HACCP nhắn trực tiếp Zalo: 083 7022003 nhé!
+
+#AnToanThucPham #ATTP #BanTinATTP #PhapCheThucPham #ISO22000 #HACCP #FnB`;
+        document.getElementById('captionBox').value = cap;
+    }
+
+    function setRatio(w, h, btn) {
+        canvas.width = w;
+        canvas.height = h;
+        document.querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        drawCurrentSlide();
+    }
+
+    function stepSlide(delta) {
+        if (!slides.length) return;
+        currentSlideIdx = (currentSlideIdx + delta + slides.length) % slides.length;
+        drawCurrentSlide();
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+    }
+
+    function wrapText(context, text, maxWidth, maxLines = 10) {
+        const words = String(text || "").split(/\s+/).filter(Boolean);
+        const lines = [];
+        let cur = "";
+        for (const w of words) {
+            const test = cur ? cur + " " + w : w;
+            if (context.measureText(test).width > maxWidth && cur) {
+                lines.push(cur);
+                cur = w;
+                if (lines.length >= maxLines) break;
+            } else {
+                cur = test;
+            }
+        }
+        if (cur && lines.length < maxLines) lines.push(cur);
+        return lines;
+    }
+
+    function drawSlide(slide, index) {
+        const W = canvas.width;
+        const H = canvas.height;
+        const isTall = H > 1500;
+        const padX = 76;
+
+        // Background
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#08172b");
+        bg.addColorStop(0.55, "#0f2747");
+        bg.addColorStop(1, "#0a1b33");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle decorative glow
+        const glowColor = slide.type === 'cover' ? "#2563eb44" : (slide.type === 'cta' ? "#10b98138" : (slide.priority ? "#dc262638" : "#0ea5e933"));
+        const rad = ctx.createRadialGradient(W * 0.85, 220, 30, W * 0.85, 220, 520);
+        rad.addColorStop(0, glowColor);
+        rad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Top brand strip
+        if (logoImg.complete && logoImg.naturalWidth > 0) {
+            ctx.fillStyle = "#ffffff";
+            roundRect(ctx, padX, 58, 66, 66, 14);
+            ctx.fill();
+            ctx.drawImage(logoImg, padX + 7, 65, 52, 52);
+        }
+        ctx.fillStyle = "#93c5fd";
+        ctx.font = "800 28px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("BẢN TIN PHÁP LUẬT ATTP", padX + 84, 88);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "500 22px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Nguyễn Công Minh • Pháp lý Công bố & ISO/HACCP", padX + 84, 118);
+
+        // Slide index pill top right
+        const idxLabel = `${index + 1}/${slides.length}`;
+        ctx.font = "800 24px 'Be Vietnam Pro', sans-serif";
+        const idxW = ctx.measureText(idxLabel).width + 38;
+        ctx.fillStyle = "rgba(255,255,255,0.14)";
+        roundRect(ctx, W - padX - idxW, 68, idxW, 48, 24);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(idxLabel, W - padX - idxW + 19, 100);
+
+        if (slide.type === 'cover') {
+            const topY = isTall ? 310 : 210;
+            // Date pill
+            const dateBadge = `📅 NGÀY ${slide.date}  •  ${slide.count} TIN NÓNG`;
+            ctx.font = "800 28px 'Be Vietnam Pro', sans-serif";
+            const dbW = ctx.measureText(dateBadge).width + 54;
+            ctx.fillStyle = "#ef4444";
+            roundRect(ctx, padX, topY, dbW, 60, 30);
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText(dateBadge, padX + 27, topY + 40);
+
+            // Big Headline
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 84px 'Be Vietnam Pro', sans-serif";
+            const headLines = wrapText(ctx, slide.title, W - padX * 2, 3);
+            let y = topY + 158;
+            headLines.forEach(line => {
+                ctx.fillText(line, padX, y);
+                y += 102;
+            });
+
+            // Accent bar
+            ctx.fillStyle = "#38bdf8";
+            roundRect(ctx, padX, y - 34, 180, 10, 5);
+            ctx.fill();
+
+            // Highlights box
+            const boxY = y + 26;
+            const boxH = isTall ? 560 : 410;
+            ctx.fillStyle = "rgba(255,255,255,0.08)";
+            ctx.strokeStyle = "rgba(147,197,253,0.3)";
+            ctx.lineWidth = 2;
+            roundRect(ctx, padX, boxY, W - padX * 2, boxH, 26);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#fbbf24";
+            ctx.font = "800 28px 'Be Vietnam Pro', sans-serif";
+            ctx.fillText("🔥 ĐIỂM NHẤN TRONG BẢN TIN HÔM NAY:", padX + 34, boxY + 58);
+
+            let hy = boxY + 122;
+            ctx.fillStyle = "#f1f5f9";
+            ctx.font = "600 32px 'Be Vietnam Pro', sans-serif";
+            (slide.highlights.length ? slide.highlights : ["Chọn tin ở cột bên phải để hiển thị điểm nhấn"]).forEach((h, idx) => {
+                const lines = wrapText(ctx, `${idx + 1}. ${h}`, W - padX * 2 - 70, 2);
+                lines.forEach(l => {
+                    ctx.fillText(l, padX + 34, hy);
+                    hy += 44;
+                });
+                hy += 22;
+            });
+
+            // Swipe cue
+            ctx.fillStyle = "#38bdf8";
+            ctx.font = "800 30px 'Be Vietnam Pro', sans-serif";
+            ctx.fillText("Lướt sang phải để xem chi tiết từng tin  →", padX, H - 96);
+        } else if (slide.type === 'news') {
+            const cardTop = isTall ? 210 : 170;
+            const cardH = H - cardTop - 130;
+
+            // White main editorial card
+            ctx.fillStyle = "#ffffff";
+            roundRect(ctx, padX - 10, cardTop, W - (padX - 10) * 2, cardH, 30);
+            ctx.fill();
+
+            // Top category + number
+            let y = cardTop + 62;
+            const numBadge = `TIN ${String(slide.num).padStart(2,'0')}/${String(slide.totalNews).padStart(2,'0')}`;
+            ctx.font = "800 25px 'Be Vietnam Pro', sans-serif";
+            const nbW = ctx.measureText(numBadge).width + 36;
+            ctx.fillStyle = "#0c2340";
+            roundRect(ctx, padX + 26, y - 34, nbW, 48, 12);
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText(numBadge, padX + 44, y - 1);
+
+            const catText = slide.category.toUpperCase();
+            const catW = ctx.measureText(catText).width + 36;
+            ctx.fillStyle = "#e0edff";
+            roundRect(ctx, padX + 38 + nbW, y - 34, catW, 48, 12);
+            ctx.fill();
+            ctx.fillStyle = "#0b63f6";
+            ctx.fillText(catText, padX + 56 + nbW, y - 1);
+
+            if (slide.priority) {
+                const pText = "🔥 QUAN TRỌNG";
+                const pW = ctx.measureText(pText).width + 30;
+                ctx.fillStyle = "#fee2e2";
+                roundRect(ctx, W - padX - 26 - pW, y - 34, pW, 48, 12);
+                ctx.fill();
+                ctx.fillStyle = "#b91c1c";
+                ctx.fillText(pText, W - padX - 11 - pW, y - 1);
+            }
+
+            // News Title
+            y += 72;
+            ctx.fillStyle = "#0f172a";
+            ctx.font = `800 ${isTall ? 46 : 40}px 'Be Vietnam Pro', sans-serif`;
+            const tLines = wrapText(ctx, slide.title, W - padX * 2 - 52, 4);
+            tLines.forEach(l => {
+                ctx.fillText(l, padX + 26, y);
+                y += isTall ? 60 : 52;
+            });
+
+            // Core points
+            y += 18;
+            ctx.fillStyle = "#0b63f6";
+            ctx.font = "800 26px 'Be Vietnam Pro', sans-serif";
+            ctx.fillText("📌 ĐIỂM CỐT LÕI", padX + 26, y);
+            y += 42;
+            ctx.fillStyle = "#334155";
+            ctx.font = `500 ${isTall ? 32 : 28}px 'Be Vietnam Pro', sans-serif`;
+            const cLines = wrapText(ctx, slide.core, W - padX * 2 - 52, isTall ? 7 : 5);
+            cLines.forEach(l => {
+                ctx.fillText(l, padX + 26, y);
+                y += isTall ? 44 : 38;
+            });
+
+            // Practical angle box
+            y += 22;
+            const angleLines = wrapText(ctx, slide.angle, W - padX * 2 - 104, isTall ? 7 : 5);
+            const angleBoxH = 74 + angleLines.length * (isTall ? 44 : 37) + 22;
+            const maxBoxH = (cardTop + cardH - 76) - y;
+            const finalBoxH = Math.max(150, Math.min(angleBoxH, maxBoxH));
+
+            ctx.fillStyle = "#eff6ff";
+            roundRect(ctx, padX + 26, y, W - padX * 2 - 52, finalBoxH, 20);
+            ctx.fill();
+            ctx.fillStyle = "#0b63f6";
+            roundRect(ctx, padX + 26, y, 10, finalBoxH, 5);
+            ctx.fill();
+
+            ctx.fillStyle = "#0c2340";
+            ctx.font = "800 26px 'Be Vietnam Pro', sans-serif";
+            ctx.fillText("⚖️ GÓC NHÌN THỰC CHIẾN", padX + 56, y + 46);
+
+            let ay = y + 90;
+            ctx.fillStyle = "#1e293b";
+            ctx.font = `600 ${isTall ? 31 : 27}px 'Be Vietnam Pro', sans-serif`;
+            angleLines.forEach(l => {
+                if (ay < y + finalBoxH - 14) {
+                    ctx.fillText(l, padX + 56, ay);
+                    ay += isTall ? 44 : 37;
+                }
+            });
+
+            // Source footer inside card
+            ctx.fillStyle = "#64748b";
+            ctx.font = "600 24px 'Be Vietnam Pro', sans-serif";
+            const srcLine = `Xuất bản: ${slide.pubDate}${slide.publisher ? ' • ' + slide.publisher : ''}`;
+            ctx.fillText(srcLine, padX + 26, cardTop + cardH - 28);
+        } else if (slide.type === 'cta') {
+            const topY = isTall ? 260 : 190;
+            ctx.fillStyle = "#10b981";
+            ctx.font = "800 28px 'Be Vietnam Pro', sans-serif";
+            ctx.fillText("HỖ TRỢ CHUYÊN MÔN DOANH NGHIỆP & F&B", padX, topY);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 66px 'Be Vietnam Pro', sans-serif";
+            ctx.fillText("NGUYỄN CÔNG MINH", padX, topY + 84);
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "600 30px 'Be Vietnam Pro', sans-serif";
+            ctx.fillText("Pháp lý Hồ sơ Công bố & Hệ thống ISO • HACCP", padX, topY + 134);
+
+            const services = [
+                "01. Hồ sơ Tự công bố / Đăng ký công bố sản phẩm trong nước & nhập khẩu",
+                "02. Rà soát nhãn thực phẩm (cập nhật NĐ 37/2026 & TT 30/2026/TT-BYT)",
+                "03. Tư vấn, đánh giá & hoàn thiện hồ sơ ISO 22000, 9001, 14001, 45001, HACCP",
+                "04. Rà soát hồ sơ đón đoàn hậu kiểm cơ sở sản xuất & F&B"
+            ];
+
+            let sy = topY + 205;
+            services.forEach(sv => {
+                ctx.fillStyle = "rgba(255,255,255,0.09)";
+                roundRect(ctx, padX, sy, W - padX * 2, isTall ? 142 : 112, 20);
+                ctx.fill();
+                ctx.fillStyle = "#f8fafc";
+                ctx.font = `600 ${isTall ? 32 : 28}px 'Be Vietnam Pro', sans-serif`;
+                const sLines = wrapText(ctx, sv, W - padX * 2 - 56, 2);
+                let ly = sy + (isTall ? 56 : 44);
+                sLines.forEach(l => {
+                    ctx.fillText(l, padX + 28, ly);
+                    ly += isTall ? 44 : 38;
+                });
+                sy += isTall ? 162 : 128;
+            });
+
+            // Zalo CTA Box
+            const ctaY = sy + 24;
+            ctx.fillStyle = "#0068ff";
+            roundRect(ctx, padX, ctaY, W - padX * 2, 165, 24);
+            ctx.fill();
+            ctx.fillStyle = "#dbeafe";
+            ctx.font = "700 26px 'Be Vietnam Pro', sans-serif";
+            ctx.fillText("💬 NHẮN ZALO NHẬN 3 BỘ CHECKLIST ATTP MIỄN PHÍ", padX + 34, ctaY + 56);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 54px 'Be Vietnam Pro', sans-serif";
+            ctx.fillText("Zalo / SĐT: 083 7022003", padX + 34, ctaY + 128);
+        }
+
+        // Bottom progress bar
+        ctx.fillStyle = "rgba(255,255,255,0.12)";
+        ctx.fillRect(0, H - 14, W, 14);
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillRect(0, H - 14, W * ((index + 1) / slides.length), 14);
+    }
+
+    function drawCurrentSlide() {
+        if (!slides.length) return;
+        drawSlide(slides[currentSlideIdx], currentSlideIdx);
+        document.getElementById('slideCounter').textContent = `Slide ${currentSlideIdx + 1} / ${slides.length}`;
+    }
+
+    function triggerCanvasDownload(filename) {
+        const a = document.createElement('a');
+        a.download = filename;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+    }
+
+    function downloadCurrent() {
+        if (!slides.length) return;
+        drawCurrentSlide();
+        const num = String(currentSlideIdx + 1).padStart(2, '0');
+        triggerCanvasDownload(`attp_slide_${num}.png`);
+        document.getElementById('statusLine').textContent = `📥 Đã tải slide ${currentSlideIdx + 1}/${slides.length}.`;
+    }
+
+    async function downloadAll() {
+        if (!slides.length) return;
+        const btnAll = document.getElementById('dlAllBtn');
+        const btnOne = document.getElementById('dlOneBtn');
+        btnAll.disabled = true;
+        btnOne.disabled = true;
+        const savedIdx = currentSlideIdx;
+
+        for (let i = 0; i < slides.length; i++) {
+            currentSlideIdx = i;
+            drawCurrentSlide();
+            const num = String(i + 1).padStart(2, '0');
+            const suffix = slides[i].type === 'cover' ? 'bia' : (slides[i].type === 'cta' ? 'lien_he' : `tin_${slides[i].num}`);
+            document.getElementById('statusLine').textContent = `📦 Đang xuất ảnh ${i + 1}/${slides.length}...`;
+            triggerCanvasDownload(`attp_${num}_${suffix}.png`);
+            await new Promise(r => setTimeout(r, 380));
+        }
+
+        currentSlideIdx = savedIdx;
+        drawCurrentSlide();
+        btnAll.disabled = false;
+        btnOne.disabled = false;
+        document.getElementById('statusLine').textContent = `✅ Đã tải trọn bộ ${slides.length} ảnh PNG! Up thẳng lên TikTok Photo Mode & Facebook Album.`;
+    }
+
+    function copyCaption() {
+        const el = document.getElementById('captionBox');
+        el.select();
+        navigator.clipboard.writeText(el.value);
+        document.getElementById('statusLine').textContent = "📋 Đã copy Caption Facebook/TikTok!";
+    }
+
+    logoImg.onload = () => drawCurrentSlide();
+    document.fonts.ready.then(() => init());
+</script>
+</body>
+</html>
