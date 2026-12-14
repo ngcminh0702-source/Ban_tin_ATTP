@@ -295,6 +295,9 @@ BOILERPLATE_PATTERNS = [
     r"do nội dung chỉ dừng ở mức tiêu đề",
     r"thông tư 15/2012/tt-byt",
     r"nghị định 38/2012/nđ-cp",
+    r"nghị định 43/2017/nđ-cp",
+    r"nghị định 111/2021/nđ-cp",
+    r"thông tư 29/2023/tt-byt",
 ]
 
 AI_META_PREFIX_RE = re.compile(
@@ -308,10 +311,11 @@ AI_META_PREFIX_RE = re.compile(
 def load_legal_reference_block() -> str:
     """Đọc ghi chú hiệu lực văn bản pháp luật từ legal_notes.json (cả custom_rules lẫn auto_discovered_rules)."""
     default_rules = [
-        "Bếp ăn tập thể & dịch vụ ăn uống: Kiểm thực 3 bước và lưu mẫu 24 giờ theo Quyết định 1246/QĐ-BYT; điều kiện vệ sinh theo Nghị định 155/2018/NĐ-CP (KHÔNG dẫn Thông tư 15/2012/TT-BYT đã hết hiệu lực).",
+        "Ghi nhãn hàng hóa, truy xuất nguồn gốc & chất lượng thực phẩm: Nghị định 37/2026/NĐ-CP (thay thế NĐ 43/2017 & NĐ 111/2021).",
+        "Ghi nhãn dinh dưỡng thực phẩm bao gói sẵn: Thông tư 30/2026/TT-BYT (thay thế TT 29/2023/TT-BYT).",
+        "Bếp ăn tập thể & dịch vụ ăn uống: Kiểm thực 3 bước và lưu mẫu 24 giờ theo Quyết định 1246/QĐ-BYT; điều kiện vệ sinh theo Nghị định 155/2018/NĐ-CP (KHÔNG dẫn Thông tư 15/2012/TT-BYT).",
         "Tự công bố, đăng ký bản công bố & kiểm tra nhập khẩu: Nghị định 15/2018/NĐ-CP (sửa đổi bởi Nghị định 155/2018/NĐ-CP; KHÔNG dẫn Nghị định 38/2012/NĐ-CP).",
         "Xử phạt vi phạm hành chính ATTP: Nghị định 115/2018/NĐ-CP sửa đổi, bổ sung bởi Nghị định 124/2021/NĐ-CP.",
-        "Ghi nhãn thực phẩm & nhãn dinh dưỡng: Nghị định 43/2017/NĐ-CP sửa đổi bởi Nghị định 111/2021/NĐ-CP; lộ trình ghi nhãn dinh dưỡng theo Thông tư 29/2023/TT-BYT.",
         "Phụ gia thực phẩm: Thông tư 24/2019/TT-BYT sửa đổi, bổ sung bởi Thông tư 17/2023/TT-BYT.",
     ]
     custom_rules = default_rules
@@ -720,7 +724,7 @@ Nội dung:
 
 BẢNG NEO HIỆU LỰC PHÁP LÝ BẮT BUỘC TUÂN THỦ (cập nhật từ Thư viện Pháp luật):
 {legal_ref_block}
-- CẤM TUYỆT ĐỐI viện dẫn văn bản đã hết hiệu lực (như Thông tư 15/2012/TT-BYT, Nghị định 38/2012/NĐ-CP...). Nếu không chắc chắn 100% số hiệu văn bản chuyên ngành hẹp, hãy nêu đúng tên hồ sơ/nghiệp vụ pháp lý thay vì đoán bừa số hiệu cũ.
+- CẤM TUYỆT ĐỐI viện dẫn văn bản đã hết hiệu lực hoặc bị thay thế (như Thông tư 15/2012/TT-BYT, Nghị định 38/2012/NĐ-CP, Nghị định 43/2017/NĐ-CP, Nghị định 111/2021/NĐ-CP, Thông tư 29/2023/TT-BYT). Nếu không chắc chắn 100% số hiệu văn bản chuyên ngành hẹp, hãy nêu đúng tên hồ sơ/nghiệp vụ pháp lý thay vì đoán bừa số hiệu cũ.
 
 QUY TẮC LỌC (trường `keep`):
 - `keep = true`: Liên quan trực tiếp đến thực phẩm, đồ uống, sữa, TPBVSK, nông/thủy sản làm thực phẩm, phụ gia/hương liệu, bao bì tiếp xúc thực phẩm, ghi nhãn, kiểm nghiệm, tự công bố/TCCS, QCVN/TCVN, VBHN, ISO 22000/HACCP, cảnh báo/thu hồi/xử phạt vi phạm ATTP hoặc kiểm tra xuất nhập khẩu thực phẩm.

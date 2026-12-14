@@ -36,20 +36,27 @@
 
         * { box-sizing: border-box; }
 
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.62;
             margin: 0;
-            padding: 0 0 84px 0;
+            padding: 0 0 40px 0;
         }
 
         /* Top Hero Bar */
         .hero-wrap {
+            width: 100%;
             background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #0f4c81 100%);
             color: #ffffff;
-            padding: 26px 18px 24px;
+            padding: 24px 18px 22px;
             border-bottom: 1px solid rgba(255,255,255,0.1);
         }
 
@@ -179,13 +186,39 @@
             align-items: start;
         }
 
+        .layout-grid > main,
+        .layout-grid > aside,
+        .toolbar-card,
+        .article-card {
+            min-width: 0;
+            max-width: 100%;
+        }
+
         @media (max-width: 940px) {
+            body { padding-bottom: 84px; }
+            .hero-wrap { padding: 18px 14px; }
+            .main-wrap { padding: 16px 12px 0; }
+            .brand-left { align-items: flex-start; gap: 12px; }
+            .header-logo { width: 46px; height: 46px; }
+            h1 { font-size: 20px; }
+            .hero-sub { font-size: 12.8px; }
+            .hero-actions { width: 100%; }
+            .hero-actions > a,
+            .hero-actions > button { flex: 1 1 auto; justify-content: center; padding: 9px 12px; font-size: 12.8px; }
             .layout-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
             }
             .sidebar {
                 order: -1;
+                position: static !important;
+                max-height: none !important;
+                overflow: visible !important;
             }
+            .article-card { padding: 16px; }
+            .search-box { min-width: 0; width: 100%; }
+            .date-select { width: 100%; }
+            .floating-cta { display: flex !important; }
         }
 
         .status-banner {
@@ -480,10 +513,13 @@
         /* Sidebar Consulting Profile */
         .sidebar {
             position: sticky;
-            top: 20px;
+            top: 16px;
+            max-height: calc(100vh - 32px);
+            overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
+            padding-bottom: 6px;
         }
 
         .consult-card {
@@ -632,23 +668,26 @@
 
         .checklist-link:hover { text-decoration: underline; }
 
-        /* Floating Contact Widget */
+        /* Floating Contact Widget — chỉ hiện trên mobile để không che Checklist trên desktop */
         .floating-cta {
             position: fixed;
-            right: 18px;
-            bottom: 18px;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
             z-index: 90;
-            display: flex;
+            display: none;
             align-items: center;
             gap: 8px;
         }
 
         .float-pill {
+            flex: 1;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 7px;
-            padding: 11px 16px;
-            border-radius: 999px;
+            padding: 11px 14px;
+            border-radius: 12px;
             font-size: 13.5px;
             font-weight: 700;
             text-decoration: none;
@@ -701,7 +740,8 @@
             </div>
         </div>
         <div class="hero-actions">
-            <a id="hero-zalo-btn" href="#" target="_blank" rel="noopener" class="btn-zalo-hero">💬 Tư vấn Hồ sơ / ISO-HACCP</a>
+            <a href="checklist_attp.html" class="refresh-btn" style="text-decoration:none;">📋 Checklist ATTP</a>
+            <a id="hero-zalo-btn" href="#" target="_blank" rel="noopener" class="btn-zalo-hero">💬 Tư vấn Zalo</a>
             <button id="sync-btn" class="refresh-btn" onclick="triggerUpdate()">🔄 Quét tin mới</button>
         </div>
     </div>
@@ -749,24 +789,24 @@
                     <ul class="service-list">
                         <li>
                             <span class="svc-icon">01</span>
-                            <span><strong>Hồ sơ Tự công bố / Đăng ký công bố</strong> & xây dựng Tiêu chuẩn cơ sở (TCCS), chỉ tiêu kiểm nghiệm đúng quy chuẩn.</span>
+                            <span><strong>Hồ sơ Tự công bố / Đăng ký công bố</strong> sản phẩm trong nước và nhập khẩu.</span>
                         </li>
                         <li>
                             <span class="svc-icon">02</span>
-                            <span><strong>Rà soát nhãn thực phẩm & nhãn dinh dưỡng</strong> (NĐ 111/2021, TT 29/2023) tránh rủi ro phạt & in lại bao bì.</span>
+                            <span><strong>Rà soát nhãn thực phẩm</strong> (cập nhật NĐ 37/2026/NĐ-CP &amp; TT 30/2026/TT-BYT).</span>
                         </li>
                         <li>
                             <span class="svc-icon">03</span>
-                            <span><strong>Tư vấn, đánh giá & hoàn thiện hồ sơ ISO 22000, HACCP</strong> sát thực tế vận hành nhà xưởng.</span>
+                            <span><strong>Tư vấn, đánh giá &amp; hoàn thiện hồ sơ</strong> ISO 22000, ISO 9001, ISO 14001, ISO 45001, HACCP.</span>
                         </li>
                         <li>
                             <span class="svc-icon">04</span>
-                            <span><strong>Rà soát hồ sơ đón đoàn hậu kiểm</strong>, sổ kiểm thực 3 bước & lưu mẫu thức ăn cho cơ sở F&B, bếp ăn.</span>
+                            <span><strong>Rà soát hồ sơ đón đoàn hậu kiểm</strong> cho cơ sở sản xuất, kinh doanh thực phẩm &amp; F&amp;B.</span>
                         </li>
                     </ul>
                     <div class="cta-stack">
                         <a id="sidebar-zalo-btn" href="#" target="_blank" rel="noopener" class="btn-zalo-main">💬 Nhắn Zalo trao đổi nhanh</a>
-                        <a id="sidebar-phone-btn" href="tel:0837022003" class="btn-phone-main">📞 Gọi điện: <span id="phone-display">0837.022.003</span></a>
+                        <a id="sidebar-phone-btn" href="tel:0837022003" class="btn-phone-main">📞 Gọi điện: <span id="phone-display">083 7022003</span></a>
                     </div>
                 </div>
             </div>
@@ -799,9 +839,9 @@
     // =========================================================================
     const CONTACT_CONFIG = {
         name: "Nguyễn Công Minh",
-        role: "Pháp lý Hồ sơ Công bố & Đánh giá Hệ thống ISO 22000 • HACCP",
+        role: "Pháp lý Hồ sơ Công bố & Hệ thống ISO • HACCP",
         phoneRaw: "0837022003",          // Số điện thoại viết liền
-        phoneDisplay: "0837.022.003",    // Số hiển thị trên web
+        phoneDisplay: "083 7022003",     // Số hiển thị trên web
         zaloNumber: "0837022003"         // Số Zalo viết liền
     };
 

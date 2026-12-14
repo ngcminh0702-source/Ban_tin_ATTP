@@ -1,11 +1,12 @@
 {
   "_huong_dan": "custom_rules: Luật nền cốt lõi & ghi chú tay từ Thư viện Pháp luật (bot KHÔNG ghi đè). auto_discovered_rules: Bot tự động bổ sung mỗi khi quét được VBQPPL/QCVN/Thông tư/Nghị định mới.",
   "custom_rules": [
+    "Ghi nhãn hàng hóa, truy xuất nguồn gốc & quản lý chất lượng thực phẩm: Áp dụng Nghị định 37/2026/NĐ-CP (hiệu lực từ 23/01/2026 — ĐÃ THAY THẾ Nghị định 43/2017/NĐ-CP và Nghị định 111/2021/NĐ-CP; KHÔNG viện dẫn NĐ 43/2017 hay NĐ 111/2021).",
+    "Ghi thành phần dinh dưỡng, giá trị dinh dưỡng trên nhãn thực phẩm bao gói sẵn: Áp dụng Thông tư 30/2026/TT-BYT (hiệu lực từ 10/07/2026 — ĐÃ THAY THẾ Thông tư 29/2023/TT-BYT; KHÔNG viện dẫn TT 29/2023/TT-BYT).",
     "Bếp ăn tập thể & cơ sở kinh doanh dịch vụ ăn uống: Kiểm thực 3 bước và lưu mẫu thức ăn tối thiểu 24 giờ thực hiện theo Quyết định 1246/QĐ-BYT; điều kiện ATTP đối chiếu Nghị định 155/2018/NĐ-CP (KHÔNG viện dẫn các điều khoản đã hết hiệu lực của Thông tư 15/2012/TT-BYT).",
-    "Tự công bố & đăng ký bản công bố sản phẩm, kiểm tra nhà nước thực phẩm nhập khẩu: Căn cứ chủ đạo hiện hành là Nghị định 15/2018/NĐ-CP (sửa đổi, bổ sung một số điều bởi Nghị định 155/2018/NĐ-CP; KHÔNG viện dẫn Nghị định 38/2012/NĐ-CP đã hết hiệu lực).",
+    "Tự công bố & đăng ký bản công bố sản phẩm trong nước/nhập khẩu: Căn cứ Nghị định 15/2018/NĐ-CP (sửa đổi bởi Nghị định 155/2018/NĐ-CP; KHÔNG viện dẫn Nghị định 38/2012/NĐ-CP đã hết hiệu lực).",
     "Xử phạt vi phạm hành chính về ATTP: Căn cứ Nghị định 115/2018/NĐ-CP được sửa đổi, bổ sung bởi Nghị định 124/2021/NĐ-CP.",
-    "Ghi nhãn hàng hóa & nhãn dinh dưỡng thực phẩm: Căn cứ Nghị định 43/2017/NĐ-CP được sửa đổi, bổ sung bởi Nghị định 111/2021/NĐ-CP; ghi nhãn dinh dưỡng thực hiện theo lộ trình Thông tư 29/2023/TT-BYT.",
-    "Quản lý và sử dụng phụ gia thực phẩm: Căn cứ Thông tư 24/2019/TT-BYT được sửa đổi, bổ sung bởi Thông tư 17/2023/TT-BYT."
+    "Quản lý và sử dụng phụ gia thực phẩm: Căn cứ Thông tư 24/2019/TT-BYT được sửa đổi, bổ sung bởi Thông tư 17/2023/TT-BYT; riêng cách ghi hương liệu trên nhãn tuân thủ Nghị định 37/2026/NĐ-CP."
   ],
   "auto_discovered_rules": []
 }
