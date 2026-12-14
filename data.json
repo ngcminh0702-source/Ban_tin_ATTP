@@ -1,9 +1,250 @@
 {
-  "updated_at": "20:49 ngày 14/12/2026",
-  "models_used": [],
-  "new_today": 0,
+  "updated_at": "20:59 ngày 14/12/2026",
+  "models_used": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "new_today": 14,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Các biện pháp phòng ngừa ngộ độc thực phẩm tại cơ sở kinh doanh ăn uống",
+      "summary": "Bộ Y tế đưa ra các khuyến cáo về biện pháp phòng ngừa ngộ độc thực phẩm tại các cơ sở kinh doanh dịch vụ ăn uống nhằm đảm bảo an toàn cho người tiêu dùng.\n\n**Điểm cốt lõi:** Bài viết tập trung vào các quy trình kiểm soát ATTP cơ bản tại bếp ăn, bao gồm việc quản lý nguồn gốc nguyên liệu, quy trình chế biến, bảo quản thực phẩm và vệ sinh môi trường tại cơ sở kinh doanh ăn uống.\n\n**Góc nhìn thực chiến:** Do nội dung chỉ dừng ở mức tiêu đề, các chủ cơ sở cần đối chiếu quy trình thực tế với các yêu cầu tại Nghị định 155/2018/NĐ-CP và Thông tư 15/2012/TT-BYT. Cần tập trung kiểm soát chặt chẽ sổ kiểm thực ba bước và lưu mẫu thực phẩm 24 giờ để làm bằng chứng pháp lý khi xảy ra sự cố.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "thap",
+      "tags": [
+        "Ngộ độc",
+        "Cơ sở ăn uống",
+        "ATTP"
+      ],
+      "has_full_text": false,
+      "publisher": "Laodong.vn",
+      "link": "https://laodong.vn/video-xa-hoi/cac-bien-phap-phong-ngua-ngo-doc-thuc-pham-tai-co-so-kinh-doanh-an-uong-1816663.ldo",
+      "pub_date": "Mon, 14 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Cảnh giác nguy cơ ngộ độc thực phẩm trong tiệc cuối năm",
+      "summary": "Bộ Y tế cảnh báo nguy cơ ngộ độc thực phẩm tăng cao trong các bữa tiệc cuối năm do quy trình chế biến, vận chuyển và bảo quản thực phẩm tại các đơn vị cung cấp suất ăn không đảm bảo.\n\n**Điểm cốt lõi:** Nguy cơ tập trung vào thực phẩm giàu đạm (thịt, cá, hải sản) bị nhiễm khuẩn chéo hoặc không được kiểm soát nhiệt độ trong quá trình vận chuyển và bày biện kéo dài. Việc đun nóng lại thức ăn thừa không loại bỏ được độc tố vi sinh vật đã hình thành, tiềm ẩn rủi ro ngộ độc hàng loạt cho các bữa tiệc đông người.\n\n**Góc nhìn thực chiến:** Đối với đơn vị cung cấp suất ăn lưu động, cần thiết lập quy trình kiểm soát nhiệt độ nghiêm ngặt từ khâu vận chuyển đến khi phục vụ; tuyệt đối không để thực phẩm đã chế biến ở nhiệt độ phòng quá 2 giờ. Các doanh nghiệp tổ chức tiệc cần ưu tiên lựa chọn nhà cung cấp có hồ sơ truy xuất nguồn gốc rõ ràng và cam kết về điều kiện vệ sinh tại chỗ.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "thap",
+      "tags": [
+        "Ngộ độc",
+        "Dịch vụ ăn uống",
+        "Bếp ăn tập thể"
+      ],
+      "has_full_text": true,
+      "publisher": "Vietnam.vn",
+      "link": "https://www.vietnam.vn/canh-giac-nguy-co-ngo-doc-thuc-pham-trong-tiec-cuoi-nam",
+      "pub_date": "Mon, 14 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Rào cản từ 62 vụ ngộ độc thực phẩm và bài toán nâng chuẩn xuất khẩu cho ngành hàng 95 tỷ USD",
+      "summary": "Trong 9 tháng đầu năm 2026, cả nước ghi nhận 62 vụ ngộ độc thực phẩm với 3.137 người mắc và 9 ca tử vong, đặt ra yêu cầu cấp bách về kiểm soát chuỗi cung ứng thực phẩm.\n\n**Điểm cốt lõi:** Bộ Y tế định hướng chuyển dịch từ kiểm tra hành chính sang giám sát dựa trên phân tích nguy cơ và hậu kiểm dư lượng hóa chất. Giải pháp trọng tâm là số hóa truy xuất nguồn gốc bằng mã QR/blockchain, siết chặt trách nhiệm lưu trữ hồ sơ nguyên liệu đầu vào và tiêu chuẩn kho lạnh tại các mắt xích phân phối.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần chủ động số hóa dữ liệu từ vùng trồng đến kiểm nghiệm để sẵn sàng cho các đợt hậu kiểm gắt gao. Đối với kênh thương mại điện tử, cần minh bạch hóa danh tính người bán và thông tin sản phẩm ngay từ khâu niêm yết để tránh rủi ro pháp lý khi cơ quan quản lý siết chặt trách nhiệm đơn vị phân phối.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Thủy sản",
+        "Truy xuất nguồn gốc"
+      ],
+      "has_full_text": true,
+      "publisher": "Thuonghieucongluan.com.vn",
+      "link": "https://thuonghieucongluan.com.vn/rao-can-tu-62-vu-ngo-doc-thuc-pham-va-bai-toan-nang-chuan-xuat-khau-cho-nganh-hang-95-ty-usd-a345149.html",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Số người ngộ độc thực phẩm tăng 182% trong 10 tháng đầu năm",
+      "summary": "Trong 10 tháng đầu năm 2026, cả nước ghi nhận 102 vụ ngộ độc thực phẩm với 3.956 người mắc, tăng 182% so với cùng kỳ, tập trung chủ yếu tại các bếp ăn tập thể và thức ăn đường phố.\n\n**Điểm cốt lõi:** Nguyên nhân chính do đứt gãy chuỗi bảo quản khiến vi sinh vật (Salmonella, E. coli) tăng sinh. Bộ Y tế đã xử lý hơn 3.600 cơ sở vi phạm, đình chỉ 29 cơ sở và chuyển 17 hồ sơ sang công an. Sắp tới, 5 đoàn liên ngành sẽ thanh tra đột xuất 10 địa phương trọng điểm về thịt, thủy sản, nước giải khát và phụ gia thực phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cung cấp suất ăn và kinh doanh thực phẩm cần kiểm soát chặt chẽ nhiệt độ bảo quản nguyên liệu đầu vào và quy trình sơ chế. Đoàn thanh tra cao điểm Tết Nguyên đán sẽ tập trung vào hóa đơn chứng từ nguồn gốc thực phẩm, điều kiện vệ sinh bếp ăn và kết quả xét nghiệm nhanh tại chỗ; cần chuẩn bị sẵn hồ sơ truy xuất nguồn gốc cho toàn bộ nguyên liệu thịt và thủy sản.",
+      "doc_type": "thanh_tra_cao_diem",
+      "priority": "cao",
+      "tags": [
+        "Ngộ độc",
+        "Bếp ăn tập thể",
+        "Thanh tra"
+      ],
+      "has_full_text": true,
+      "publisher": "VnExpress",
+      "link": "https://vnexpress.net/so-nguoi-ngo-doc-thuc-pham-tang-182-trong-10-thang-dau-nam-5154526.html",
+      "pub_date": "Thu, 10 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Thanh tra Chính phủ: Traphaco dùng phụ gia thực phẩm không phải nguyên liệu làm thuốc để sản xuất hơn 1.300 lô thuốc",
+      "summary": "Thanh tra Chính phủ vừa công bố kết luận sai phạm tại Traphaco khi sử dụng phụ gia thực phẩm làm tá dược cho 1.347 lô thuốc và dùng nguyên liệu dược sản xuất 28 sản phẩm TPBVSK.\n\n**Điểm cốt lõi:** Traphaco sử dụng bột Talc (nhãn phụ gia thực phẩm) để sản xuất thuốc và dùng 17 nguyên liệu nhập khẩu sai mục đích cho 28 sản phẩm TPBVSK. Mặc dù bị phạt 60 triệu đồng cho hành vi dùng phụ gia làm tá dược, doanh nghiệp không bị thu hồi sản phẩm TPBVSK do nguyên liệu đã sử dụng hết.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất TPBVSK cần kiểm soát chặt chẽ mục đích sử dụng nguyên liệu ngay từ khâu nhập khẩu và hồ sơ hải quan. Việc sử dụng nguyên liệu có mục đích khai báo là 'sản xuất thuốc' cho thực phẩm là rủi ro pháp lý lớn, ngay cả khi chưa có chế tài xử phạt cụ thể, cần tách biệt hoàn toàn chuỗi cung ứng nguyên liệu giữa dược phẩm và thực phẩm để tránh bị truy xuất nguồn gốc sai mục đích.",
+      "doc_type": "xu_phat_thu_hoi",
+      "priority": "cao",
+      "tags": [
+        "TPBVSK",
+        "Phụ gia",
+        "Vi phạm ATTP"
+      ],
+      "has_full_text": true,
+      "publisher": "Báo Tuổi Trẻ",
+      "link": "https://tuoitre.vn/thanh-tra-chinh-phu-traphaco-dung-phu-gia-thuc-pham-khong-phai-nguyen-lieu-lam-thuoc-de-san-xuat-hon-1300-lo-thuoc-100261211191445264.htm",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ Công Thương",
+      "title": "Bánh kẹo, trà sữa, đồ ăn vặt: Cẩn trọng nguy cơ mất an toàn thực phẩm dịp Tết",
+      "summary": "Công an tỉnh Phú Thọ vừa phát đi cảnh báo về nguy cơ mất an toàn thực phẩm đối với các mặt hàng bánh kẹo, trà sữa và đồ ăn vặt dịp cuối năm.\n\n**Điểm cốt lõi:** Công an tỉnh Phú Thọ chỉ ra các mặt hàng trọng điểm gồm bánh mứt kẹo, trà sữa, đồ uống giải khát và đồ ăn nhanh kinh doanh tại chợ, cổng trường hoặc mạng xã hội. Nhiều cơ sở lợi dụng nhu cầu tăng cao để sử dụng nguyên liệu, phụ gia không rõ nguồn gốc, trôi nổi không bảo đảm chất lượng.\n\n**Góc nhìn thực chiến:** Các hộ kinh doanh đồ ăn vặt, trà sữa, cơ sở phân phối bánh kẹo online cần rà soát ngay hóa đơn chứng từ chứng minh nguồn gốc nguyên liệu, hạn sử dụng và điều kiện bảo quản thực tế. Các đoàn kiểm tra địa phương sẽ tập trung quét mạnh vào hóa đơn đầu vào và nguồn gốc phụ gia tại các điểm bán lẻ, quán ăn nhanh và khu vực cổng trường học.",
+      "doc_type": "thanh_tra_cao_diem",
+      "priority": "trung_binh",
+      "tags": [
+        "Đồ uống",
+        "Bánh kẹo",
+        "Ngộ độc"
+      ],
+      "has_full_text": true,
+      "publisher": "Sức Khỏe Cộng Đồng",
+      "link": "https://suckhoecongdongonline.vn/banh-keo-tra-sua-do-an-vat-can-trong-nguy-co-mat-an-toan-thuc-pham-dip-tet",
+      "pub_date": "Wed, 09 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Xây dựng chuỗi nông sản đảm bảo vệ sinh an toàn thực phẩm",
+      "summary": "Bắc Ninh triển khai công tác xây dựng chuỗi nông sản đảm bảo vệ sinh an toàn thực phẩm tại địa phương.\n\n**Điểm cốt lõi:** Do nội dung gốc chỉ ghi nhận tiêu đề ngắn, bài viết mang tính chất tuyên truyền, định hướng chung của cơ quan quản lý nhà nước tại Bắc Ninh về việc phát triển chuỗi cung ứng nông sản an toàn mà không có số liệu cụ thể hay quy định mới.\n\n**Góc nhìn thực chiến:** Thông tin chỉ ở mức tiêu đề định hướng chung, doanh nghiệp và cơ sở sản xuất kinh doanh nông sản tại Bắc Ninh cần chủ động theo dõi các văn bản triển khai chi tiết tiếp theo từ Sở NN&PTNT để nắm bắt các tiêu chuẩn liên kết chuỗi và yêu cầu truy xuất nguồn gốc cụ thể.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "thap",
+      "tags": [
+        "Nông sản",
+        "Chuỗi cung ứng",
+        "An toàn thực phẩm"
+      ],
+      "has_full_text": false,
+      "publisher": "Báo và Phát thanh, Truyền hình Bắc Ninh",
+      "link": "https://bacninhtv.vn/video/xay-dung-chuoi-nong-san-dam-bao-ve-sinh-an-toan-thuc-pham",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Hợp tác liên ngành để quản lý kháng sinh trong nuôi thủy sản",
+      "summary": "Bộ Nông nghiệp và Môi trường phối hợp cùng các đối tác quốc tế thúc đẩy quản lý kháng sinh trong nuôi trồng thủy sản nhằm kiểm soát tình trạng kháng thuốc.\n\n**Điểm cốt lõi:** Hội nghị liên ngành thảo luận về thực trạng sử dụng kháng sinh trong nuôi tôm, cá; chỉ ra khó khăn về thiếu hệ thống thu thập dữ liệu thống nhất, hồ sơ lưu trữ tại cơ sở chưa đầy đủ và giới thiệu các công cụ toàn cầu như ANIMUSE và TRUVET để giám sát dược phẩm thú y.\n\n**Góc nhìn thực chiến:** Các cơ sở nuôi trồng thủy sản, hộ nuôi và nhà phân phối thuốc thú y thủy sản cần chuẩn bị đối mặt với việc siết chặt quản lý dữ liệu sử dụng kháng sinh. Doanh nghiệp và người nuôi cần thiết lập ngay sổ sách ghi chép lịch trình dùng thuốc, liều lượng và thời gian ngừng thuốc chính xác để đáp ứng yêu cầu minh bạch chuỗi cung ứng xuất khẩu.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Thủy sản",
+        "Kháng sinh",
+        "Nuôi trồng"
+      ],
+      "has_full_text": true,
+      "publisher": "https://nnmt.net.vn/",
+      "link": "https://nnmt.net.vn/hop-tac-lien-nganh-de-quan-ly-khang-sinh-trong-nuoi-thuy-san",
+      "pub_date": "Sat, 12 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Tiếp cận Một sức khỏe để quản lý kháng kháng sinh trong nuôi trồng thủy sản",
+      "summary": "Ngày 8/12 tại Hà Nội, Bộ Nông nghiệp và Môi trường phối hợp với WOAH và Đại sứ quán Pháp tổ chức hội nghị quản lý kháng kháng sinh trong nuôi trồng thủy sản theo tiếp cận Một sức khỏe.\n\n**Điểm cốt lõi:** Bộ Nông nghiệp đề ra 4 định hướng gồm hoàn thiện thể chế quản lý liên ngành, xây dựng hệ thống giám sát dựa trên dữ liệu, đẩy mạnh khoa học công nghệ giảm phụ thuộc kháng sinh và thúc đẩy hợp tác quốc tế. Dự án ASEACA đang nghiên cứu điểm nóng kháng thuốc tại Thái Nguyên và Đồng Tháp.\n\n**Góc nhìn thực chiến:** Doanh nghiệp nuôi trồng và xuất khẩu thủy sản cần chuẩn bị sẵn sàng dữ liệu truy xuất nguồn gốc và lịch sử sử dụng hóa chất, kháng sinh tại ao nuôi để đáp ứng các yêu cầu giám sát chuỗi và tiêu chuẩn thị trường quốc tế ngày càng khắt khe.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Thủy sản",
+        "Kháng kháng sinh",
+        "Nuôi trồng"
+      ],
+      "has_full_text": true,
+      "publisher": "dangcongsan.vn",
+      "link": "https://dangcongsan.vn/bonnptnt/tin-tuc-hoat-dong/tiep-can-mot-suc-khoe-de-quan-ly-khang-khang-sinh-trong-nuoi-trong-thuy-san.html",
+      "pub_date": "Tue, 08 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Siết chặt quy định kiểm dịch thủy sản từ sản xuất đến lưu thông",
+      "summary": "Bộ Nông nghiệp và Môi trường vừa ban hành Thông tư số 52/2026/TT-BNNMT quy định chi tiết về kiểm dịch động vật và sản phẩm động vật thủy sản từ sản xuất đến lưu thông.\n\n**Điểm cốt lõi:** Thông tư số 52/2026/TT-BNNMT quy định danh mục đối tượng thuộc diện kiểm dịch, miễn kiểm dịch, phân tích nguy cơ trước khi nhập khẩu. Đồng thời, văn bản siết chặt kiểm soát thủy sản giống vận chuyển liên tỉnh và thủy sản thương phẩm xuất phát từ vùng có dịch với thời hạn cấp giấy chứng nhận kiểm dịch là 3 ngày làm việc.\n\n**Góc nhìn thực chiến:** Các cơ sở sản xuất, ương dưỡng và doanh nghiệp kinh doanh giống thủy sản, thủy sản thương phẩm cần chủ động rà soát điều kiện an toàn dịch bệnh, giấy chứng nhận đủ điều kiện và chuẩn bị hồ sơ, mẫu xét nghiệm âm tính theo đúng quy định mới trước khi vận chuyển liên tỉnh hoặc xuất nhập khẩu.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Thủy sản",
+        "Kiểm dịch",
+        "Nhập khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "Tạp chí Thủy sản Việt Nam",
+      "link": "https://thuysanvietnam.com.vn/siet-chat-quy-dinh-kiem-dich-thuy-san-tu-san-xuat-den-luu-thong/",
+      "pub_date": "Mon, 07 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Ứng dụng truy xuất nguồn gốc, sàn thương mại điện tử cho nông sản và giống",
+      "summary": "Ứng dụng truy xuất nguồn gốc và sàn thương mại điện tử đang được đẩy mạnh nhằm minh bạch chuỗi cung ứng nông sản và giống cây trồng.\n\n**Điểm cốt lõi:** Bài viết dạng tiêu đề vắn tắt, đề cập đến xu hướng chuyển đổi số, áp dụng giải pháp công nghệ truy xuất nguồn gốc và kênh thương mại điện tử để tiêu thụ nông sản, chưa có thêm số liệu hoặc quy định kỹ thuật chi tiết.\n\n**Góc nhìn thực chiến:** Dữ liệu từ tiêu đề quá ngắn, doanh nghiệp kinh doanh nông sản và thực phẩm qua kênh thương mại điện tử cần chủ động chuẩn hóa dữ liệu mã số vùng trồng, nhật ký canh tác và thông tin nhãn hàng để sẵn sàng đáp ứng khi các nền tảng số siết chặt tiêu chuẩn minh bạch nguồn gốc.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "thap",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Thương mại điện tử"
+      ],
+      "has_full_text": false,
+      "publisher": "Báo Nông nghiệp và Môi trường",
+      "link": "https://nongnghiepmoitruong.vn/ung-dung-truy-xuat-nguon-goc-san-thuong-mai-dien-tu-cho-nong-san-va-giong-d845341.html",
+      "pub_date": "Mon, 14 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Truy xuất nguồn gốc 100% sản phẩm OCOP, xuất khẩu và chủ lực",
+      "summary": "Thành phố đặt mục tiêu đến năm 2030 đạt 100% sản phẩm OCOP, xuất khẩu, chủ lực và mã số vùng trồng áp dụng hệ thống truy xuất nguồn gốc gắn mã QR-code.\n\n**Điểm cốt lõi:** Lộ trình chia thành các giai đoạn đến 2030: năm 2026 đạt 100% sản phẩm OCOP, xuất khẩu tham gia; năm 2027 kết nối với Bộ NN&MT; năm 2030 đồng bộ 100% mã số vùng trồng, cơ sở đóng gói và trang trại lớn. Dự kiến nâng cấp hệ thống ứng dụng IoT và AI để cảnh báo rủi ro.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất, hợp tác xã và các vùng trồng nông sản chủ lực cần chuẩn hóa ngay cơ sở dữ liệu lô sản xuất, số hóa nhật ký canh tác và tích hợp sẵn mã QR-code theo chuẩn quốc gia để không bị loại khỏi chuỗi cung ứng và các kênh phân phối hiện đại trong giai đoạn 2026-2030.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "Xuất khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "Vietnam.vn",
+      "link": "https://www.vietnam.vn/truy-xuat-nguon-goc-100-san-pham-ocop-xuat-khau-va-chu-luc",
+      "pub_date": "Mon, 14 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Siết kiểm soát rau quả nhập khẩu sau loạt cảnh báo về thuốc trừ sâu",
+      "summary": "Cục Trồng trọt và Bảo vệ thực vật yêu cầu siết chặt kiểm soát rau quả nhập khẩu sau khi phát hiện gần 8 tấn dâu tây và quýt vi phạm dư lượng thuốc trừ sâu.\n\n**Điểm cốt lõi:** Phát hiện 4 tấn dâu tây từ Trung Quốc chứa Cypermethrin gấp 5,86 lần và Deltamethrin gần gấp đôi ngưỡng cho phép, cùng 4 tấn quýt chứa Abamectin gấp 3 lần. Cục Trồng trọt và Bảo vệ thực vật đề nghị tăng cường lấy mẫu, kiểm nghiệm nông sản nhập khẩu dịp cuối năm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp nhập khẩu rau quả tươi đối mặt rủi ro lớn về dư lượng thuốc bảo vệ thực vật từ nguồn cung nước ngoài. Cần yêu cầu nhà cung cấp cung cấp COA chi tiết cho từng lô, đồng thời chủ động gửi mẫu kiểm nghiệm độc lập trước khi thông quan và phân phối ra thị trường.",
+      "doc_type": "canh_bao_an_toan",
+      "priority": "cao",
+      "tags": [
+        "Nông sản",
+        "Nhập khẩu",
+        "Cảnh báo"
+      ],
+      "has_full_text": true,
+      "publisher": "Người Quan Sát",
+      "link": "https://nguoiquansat.vn/siet-kiem-soat-rau-qua-nhap-khau-sau-loat-canh-bao-ve-thuoc-tru-sau-332963.html",
+      "pub_date": "Fri, 11 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Hoàn thiện bộ máy quản lý an toàn thực phẩm, không để gián đoạn ở cơ sở",
+      "summary": "Thực hiện Kết luận 114-KL/TW, Chính phủ triển khai đề án thống nhất một đầu mối quản lý nhà nước về an toàn thực phẩm từ Trung ương đến cơ sở về Bộ Y tế.\n\n**Điểm cốt lõi:** Bộ Y tế chủ trì tiếp nhận nguyên trạng chức năng, nhiệm vụ và nguồn lực quản lý ATTP từ Bộ Công Thương và Bộ Nông nghiệp và Môi trường. Tại cấp tỉnh giao Chi cục An toàn thực phẩm trực thuộc Sở Y tế, cấp xã giao cơ quan chuyên môn về Văn hóa – Xã hội quản lý.\n\n**Góc nhìn thực chiến:** Doanh nghiệp sản xuất, kinh doanh thực phẩm và các Chi cục quản lý chuyên ngành cần theo dõi sát lộ trình bàn giao chức năng giữa ba Bộ để cập nhật đúng cơ quan tiếp nhận hồ sơ, giải quyết thủ tục hành chính liên quan đến kiểm tra chuyên ngành và tự công bố sản phẩm trong thời gian tới.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Quản lý ATTP",
+        "Bộ Y tế",
+        "Văn bản pháp luật"
+      ],
+      "has_full_text": true,
+      "publisher": "baochinhphu.vn",
+      "link": "https://baochinhphu.vn/hoan-thien-bo-may-quan-ly-an-toan-thuc-pham-khong-de-gian-doan-o-co-so-102261210131433552.htm",
+      "pub_date": "Thu, 10 Dec 2026",
+      "fetched_date": "14/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "An toàn thực phẩm: Đột phá từ kiện toàn bộ máy đến hoàn thiện thể chế",
