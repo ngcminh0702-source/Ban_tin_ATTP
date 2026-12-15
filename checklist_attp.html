@@ -24,6 +24,50 @@
             --warn-bg: #fff7ed;
             --warn-border: #fdba74;
         }
+        [data-theme="dark"] {
+            --bg: #0b1220;
+            --card: #131d31;
+            --text: #f1f5f9;
+            --body: #cbd5e1;
+            --muted: #94a3b8;
+            --border: #23324d;
+            --warn-bg: rgba(234, 88, 12, 0.14);
+            --warn-border: rgba(251, 146, 60, 0.38);
+        }
+        [data-theme="dark"] .back-link,
+        [data-theme="dark"] .selector-wrap { background: #131d31; color: #f1f5f9; border-color: #23324d; }
+        [data-theme="dark"] .tab-btn { background: #0f1829; color: #cbd5e1; border-color: #23324d; }
+        [data-theme="dark"] .tab-btn.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+        [data-theme="dark"] .intro-note { color: #fed7aa; }
+        [data-theme="dark"] .section-title { color: #93c5fd; }
+        [data-theme="dark"] .section-head { border-bottom-color: #2b4166; }
+        [data-theme="dark"] .section-law { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+        [data-theme="dark"] .check-item { background: #0f1829; border-color: #23324d; }
+        [data-theme="dark"] .check-item.checked { background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.45); }
+        [data-theme="dark"] .cta-footer { background: rgba(37, 99, 235, 0.14); border-color: rgba(96, 165, 250, 0.35); }
+        [data-theme="dark"] .cta-footer h3 { color: #f1f5f9; }
+
+        .toast-pill {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%) translateY(24px);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 300;
+            background: #0c2340;
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.16);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            max-width: calc(100vw - 24px);
+        }
+        .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
         * { box-sizing: border-box; }
         html, body {
             width: 100%;
@@ -384,7 +428,10 @@
         <a href="index.html" class="back-link">← Quay lại Bản Tin ATTP</a>
         <span id="scorePill" class="score-pill">Tiến độ: 0 / 5 mục đạt</span>
     </div>
-    <button class="btn-print" onclick="window.print()">🖨️ Lưu / In PDF bộ đang chọn</button>
+    <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="themeBtn" class="back-link" style="cursor:pointer;font-family:inherit;" onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối">🌙</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Lưu / In PDF bộ đang chọn</button>
+    </div>
 </div>
 
 <div class="selector-wrap">
@@ -487,6 +534,8 @@
     </div>
 </div>
 
+<div id="toast" class="toast-pill" role="status" aria-live="polite"></div>
+
 <script>
     const TAB_META = {
         "cong-bo": {
@@ -556,9 +605,36 @@
             navigator.clipboard.writeText(msg).catch(() => {});
         }
         document.getElementById('sendNotice').textContent = "✅ Đã tự động copy tóm tắt kết quả! Nếu Zalo chưa tự điền chữ, bạn chỉ cần bấm Dán (Paste) và gửi cho Minh.";
+        showToast("✅ Đã copy kết quả Checklist — đang mở Zalo!");
         const zaloUrl = `https://zalo.me/0837022003?text=${encodeURIComponent(msg)}`;
         window.open(zaloUrl, '_blank', 'noopener');
     }
+
+    let toastTimer = null;
+    function showToast(message) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const btn = document.getElementById('themeBtn');
+        if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('attp_theme', next);
+        applyTheme(next);
+        showToast(next === 'dark' ? '🌙 Đã bật giao diện Tối' : '☀️ Đã bật giao diện Sáng');
+    }
+
+    applyTheme(localStorage.getItem('attp_theme') || 'light');
 
     function refreshScore() {
         const visibleBoxes = document.querySelectorAll('.section:not(.hidden) input[type="checkbox"]');

@@ -18,6 +18,8 @@
         :root {
             --bg: #f3f6fb;
             --card: #ffffff;
+            --surface-soft: #f8fafc;
+            --surface-pill: #f1f5f9;
             --navy: #0c2340;
             --navy-2: #163a66;
             --text: #0f172a;
@@ -28,11 +30,55 @@
             --zalo: #0068ff;
             --teal: #0d9488;
             --border: #e2e8f0;
+            --angle-bg: linear-gradient(90deg, #f0f7ff 0%, #f8fbff 100%);
+            --angle-border: #dbeafe;
+            --angle-text: #1e293b;
             --danger: #dc2626;
             --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
             --shadow-md: 0 10px 28px rgba(12, 35, 64, 0.07);
             --radius: 14px;
         }
+
+        [data-theme="dark"] {
+            --bg: #0b1220;
+            --card: #131d31;
+            --surface-soft: #0f1829;
+            --surface-pill: #1c2942;
+            --text: #f1f5f9;
+            --body: #cbd5e1;
+            --muted: #94a3b8;
+            --accent: #60a5fa;
+            --accent-soft: rgba(59, 130, 246, 0.16);
+            --border: #23324d;
+            --angle-bg: linear-gradient(90deg, rgba(37, 99, 235, 0.16) 0%, rgba(19, 29, 49, 0.9) 100%);
+            --angle-border: rgba(96, 165, 250, 0.28);
+            --angle-text: #e2e8f0;
+            --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+            --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.42);
+        }
+
+        [data-theme="dark"] .upcoming-box {
+            background: linear-gradient(180deg, rgba(127, 29, 29, 0.28) 0%, #131d31 100%);
+            border-color: rgba(248, 113, 113, 0.35);
+        }
+        [data-theme="dark"] .upcoming-header { color: #fca5a5; }
+        [data-theme="dark"] .upcoming-item { background: #0f1829; border-color: rgba(248, 113, 113, 0.25); }
+        [data-theme="dark"] .search-box,
+        [data-theme="dark"] .date-select { background: #0f1829; color: var(--text); }
+        [data-theme="dark"] .filter-btn { background: #1c2942; color: #cbd5e1; }
+        [data-theme="dark"] .filter-btn.active { background: #2563eb; color: #ffffff; }
+        [data-theme="dark"] .tag-chip { background: #1c2942; color: #cbd5e1; }
+        [data-theme="dark"] .card-footer { border-top-color: #1f2d45; }
+        [data-theme="dark"] .ask-link { background: rgba(59, 130, 246, 0.18); border-color: rgba(96, 165, 250, 0.35); color: #93c5fd; }
+        [data-theme="dark"] .btn-phone-main { background: #1c2942; color: #f1f5f9; border-color: #2c3e5e; }
+        [data-theme="dark"] .checklist-card { background: #131d31; border-color: #3b5998; }
+        [data-theme="dark"] .checklist-card h3 { color: #f1f5f9; }
+        [data-theme="dark"] .mobile-dock { background: #131d31; border-top-color: #23324d; }
+        [data-theme="dark"] .mobile-dock-info { color: #f1f5f9; }
+        [data-theme="dark"] .svc-modal-sheet { background: #131d31; }
+        [data-theme="dark"] .faq-item { background: #131d31; border-color: #23324d; }
+        [data-theme="dark"] .faq-q { color: #f1f5f9; }
+        [data-theme="dark"] .faq-q:hover { background: rgba(59, 130, 246, 0.08); }
 
         * { box-sizing: border-box; }
 
@@ -215,12 +261,14 @@
                 grid-template-columns: minmax(0, 1fr);
                 gap: 16px;
             }
+            /* Trên điện thoại: Dịch vụ & Checklist lên đầu, Tin tức ở giữa, FAQ xuống cuối trang */
             .sidebar {
-                order: -1;
-                position: static !important;
-                max-height: none !important;
-                overflow: visible !important;
+                display: contents !important;
             }
+            .consult-card { order: 1; }
+            .checklist-card { order: 2; }
+            .layout-grid > main { order: 3; }
+            .faq-section { order: 4; margin-top: 4px; }
             .article-card { padding: 16px; }
             .search-box { min-width: 0; width: 100%; }
             .date-select { width: 100%; }
@@ -459,13 +507,13 @@
         .summary strong { color: var(--text); }
 
         .summary .angle-box {
-            background: linear-gradient(90deg, #f0f7ff 0%, #f8fbff 100%);
-            border: 1px solid #dbeafe;
+            background: var(--angle-bg);
+            border: 1px solid var(--angle-border);
             border-left: 4px solid var(--accent);
             padding: 11px 14px;
             border-radius: 8px;
             margin-top: 10px;
-            color: #1e293b;
+            color: var(--angle-text);
         }
 
         .card-footer {
@@ -519,16 +567,16 @@
             text-decoration: underline;
         }
 
-        /* Sidebar Consulting Profile — Cố định khi cuộn trên Desktop */
+        /* Sidebar Consulting Profile — Tự tính khoảng cách đúng bằng chiều cao header để KHÔNG BAO GIỜ che tên */
         .sidebar {
             position: sticky;
-            top: 112px;
-            max-height: calc(100vh - 126px);
+            top: calc(var(--hero-h, 128px) + 14px);
+            max-height: calc(100vh - var(--hero-h, 128px) - 24px);
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 14px;
-            padding-bottom: 6px;
+            padding-bottom: 10px;
             scrollbar-width: thin;
         }
 
@@ -796,6 +844,187 @@
             cursor: pointer;
         }
 
+        .phone-row {
+            display: flex;
+            gap: 7px;
+        }
+        .phone-row .btn-phone-main { flex: 1; }
+        .btn-copy-phone {
+            background: var(--surface-pill);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0 12px;
+            font-size: 13px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+            white-space: nowrap;
+        }
+        .btn-copy-phone:hover { border-color: var(--accent); }
+
+        /* FAQ Accordion (gọn đẹp trong cột phải Desktop & cuối trang Mobile) */
+        .faq-section {
+            flex-shrink: 0;
+            margin-top: 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 15px;
+            box-shadow: var(--shadow-sm);
+        }
+        .faq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .faq-header h2 {
+            font-size: 14.5px;
+            font-weight: 800;
+            margin: 0;
+            color: var(--text);
+        }
+        .faq-header span {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .faq-item {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+        .faq-item.open { border-color: var(--accent); }
+        .faq-q {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 12.8px;
+            font-weight: 700;
+            line-height: 1.45;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .faq-q:hover { background: var(--accent-soft); }
+        .faq-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: transform 0.22s ease;
+        }
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+        .faq-a-wrap {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.24s ease;
+        }
+        .faq-item.open .faq-a-wrap { grid-template-rows: 1fr; }
+        .faq-a-inner { overflow: hidden; }
+        .faq-a {
+            padding: 0 12px 11px;
+            font-size: 12.6px;
+            color: var(--body);
+            line-height: 1.55;
+        }
+
+        /* Loading Spinner khi đổi ngày lọc */
+        .feed-loader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 44px 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--muted);
+            font-size: 13.8px;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+        }
+        .spinner-ring {
+            width: 34px;
+            height: 34px;
+            border: 3.5px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: attpSpin 0.72s linear infinite;
+        }
+        @keyframes attpSpin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes feedFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .feed-animated {
+            animation: feedFadeIn 0.22s ease-out;
+        }
+
+        /* Toast Notification */
+        .toast-pill {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%) translateY(24px);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 300;
+            background: #0c2340;
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.16);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            white-space: nowrap;
+            max-width: calc(100vw - 24px);
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .toast-pill.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        @media (max-width: 940px) {
+            .toast-pill { bottom: 104px; }
+        }
+
         .site-footer {
             max-width: 1140px;
             margin: 28px auto 0;
@@ -831,6 +1060,7 @@
             <a href="checklist_attp.html" class="refresh-btn" style="text-decoration:none;">📋 Checklist ATTP</a>
             <a id="hero-zalo-btn" href="#" target="_blank" rel="noopener" class="btn-zalo-hero">💬 Tư vấn Zalo</a>
             <button id="sync-btn" class="refresh-btn" onclick="triggerUpdate()">🔄 Quét tin mới</button>
+            <button id="theme-btn" class="refresh-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng / Tối">🌙</button>
         </div>
     </div>
 </div>
@@ -848,7 +1078,7 @@
             <div class="toolbar-card">
                 <div class="controls">
                     <input type="text" id="search-input" class="search-box" placeholder="🔍 Tìm theo số hiệu, ngành hàng, nghiệp vụ (VD: QCVN, sữa, ghi nhãn, lưu mẫu, HACCP...)" oninput="applyFilters()">
-                    <select id="date-filter" class="date-select" onchange="applyFilters()">
+                    <select id="date-filter" class="date-select" onchange="onDateChange()">
                         <option value="ALL">📅 Tất cả các ngày</option>
                     </select>
                 </div>
@@ -894,7 +1124,10 @@
                     </ul>
                     <div class="cta-stack">
                         <a id="sidebar-zalo-btn" href="#" target="_blank" rel="noopener" class="btn-zalo-main">💬 Nhắn Zalo trao đổi nhanh</a>
-                        <a id="sidebar-phone-btn" href="tel:0837022003" class="btn-phone-main">📞 Gọi điện: <span id="phone-display">083 7022003</span></a>
+                        <div class="phone-row">
+                            <a id="sidebar-phone-btn" href="tel:0837022003" class="btn-phone-main">📞 <span id="phone-display">083 7022003</span></a>
+                            <button type="button" class="btn-copy-phone" onclick="copyPhoneNumber()" title="Copy số điện thoại">📋 Copy</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -909,6 +1142,50 @@
                 </div>
                 <a id="checklist-zalo-link" href="#" target="_blank" rel="noopener" class="checklist-link" style="color:#0068ff;font-size:12.5px;">💬 Cần tư vấn riêng? Nhắn Zalo ngay</a>
             </div>
+
+            <section class="faq-section" aria-label="Câu hỏi thường gặp về Pháp chế ATTP">
+                <div class="faq-header">
+                    <h2>❓ Câu hỏi thường gặp</h2>
+                    <span>Chuẩn 2026</span>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button type="button" class="faq-q" onclick="toggleFaq(this)">
+                            <span>1. Có ISO 22000 / HACCP có cần xin GCN đủ điều kiện ATTP không?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Theo <strong>NĐ 15/2018/NĐ-CP</strong>, cơ sở có ISO 22000, HACCP, FSSC 22000, GMP, BRC, IFS còn hiệu lực thuộc diện <strong>miễn cấp GCN đủ điều kiện ATTP</strong>, nhưng vẫn phải duy trì đầy đủ điều kiện &amp; hồ sơ thực tế khi hậu kiểm.</div></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-q" onclick="toggleFaq(this)">
+                            <span>2. Đổi thành phần, tên hay bao bì có phải Tự công bố lại?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Đổi <strong>tên sản phẩm, xuất xứ hoặc thành phần cấu tạo</strong> → <strong>bắt buộc tự công bố lại</strong>. Các thay đổi khác chỉ cần gửi văn bản thông báo cho cơ quan quản lý.</div></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-q" onclick="toggleFaq(this)">
+                            <span>3. Năm 2026 ghi nhãn thực phẩm &amp; dinh dưỡng theo luật nào?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Ghi nhãn hàng hóa, nhãn phụ nhập khẩu, hương liệu &amp; truy xuất nguồn gốc theo <strong>NĐ 37/2026/NĐ-CP</strong> (thay NĐ 43/2017 &amp; 111/2021); ghi nhãn dinh dưỡng theo <strong>TT 30/2026/TT-BYT</strong> (thay TT 29/2023).</div></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-q" onclick="toggleFaq(this)">
+                            <span>4. Quán ăn / bếp ăn bị hậu kiểm hay bị soi hồ sơ gì?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Thường kiểm tra đầu tiên: GCN đủ điều kiện ATTP, khám sức khỏe &amp; tập huấn nhân viên, hóa đơn nguồn gốc nguyên liệu, và <strong>sổ kiểm thực 3 bước + lưu mẫu 24h (QĐ 1246/QĐ-BYT)</strong>.</div></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-q" onclick="toggleFaq(this)">
+                            <span>5. Phiếu kiểm nghiệm Tự công bố có thời hạn bao lâu?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Còn hiệu lực trong <strong>12 tháng</strong> tính đến ngày nộp, thực hiện tại phòng kiểm nghiệm chỉ định hoặc công nhận chuẩn <strong>ISO/IEC 17025</strong>.</div></div></div>
+                    </div>
+                </div>
+            </section>
         </aside>
     </div>
 </div>
@@ -947,6 +1224,8 @@
         </div>
     </div>
 </div>
+
+<div id="toast" class="toast-pill" role="status" aria-live="polite"></div>
 
 <footer class="site-footer">
     <span>© Bản Tin Pháp Luật & Hệ Thống ATTP — Biên tập & phân tích thực chiến ngành Thực phẩm.</span>
@@ -999,6 +1278,78 @@
 
     function toggleServiceModal(open) {
         document.getElementById('svc-modal').classList.toggle('open', open);
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function copyPhoneNumber() {
+        const num = CONTACT_CONFIG.phoneDisplay;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(CONTACT_CONFIG.phoneRaw).catch(() => {});
+        }
+        showToast(`✅ Đã copy SĐT / Zalo: ${num}`);
+    }
+
+    function toggleFaq(btn) {
+        const item = btn.closest('.faq-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const btn = document.getElementById('theme-btn');
+        if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('attp_theme', next);
+        applyTheme(next);
+        showToast(next === 'dark' ? '🌙 Đã bật giao diện Tối (dịu mắt ban đêm)' : '☀️ Đã bật giao diện Sáng');
+    }
+
+    applyTheme(localStorage.getItem('attp_theme') || 'light');
+
+    // Tự đo chiều cao Header cố định để cột phải KHÔNG BAO GIỜ bị che mất tên
+    function syncHeroHeight() {
+        const hero = document.querySelector('.hero-wrap');
+        if (hero) {
+            document.documentElement.style.setProperty('--hero-h', hero.offsetHeight + 'px');
+        }
+    }
+    window.addEventListener('resize', syncHeroHeight);
+    window.addEventListener('load', syncHeroHeight);
+    syncHeroHeight();
+
+    let dateFilterTimer = null;
+    function onDateChange() {
+        const val = document.getElementById('date-filter').value;
+        const container = document.getElementById('news-feed');
+        const label = val === 'ALL' ? 'tất cả các ngày' : `ngày ${val}`;
+        clearTimeout(dateFilterTimer);
+        container.innerHTML = `
+            <div class="feed-loader">
+                <div class="spinner-ring"></div>
+                <span>Đang tải bản tin ${escapeHtml(label)}...</span>
+            </div>
+        `;
+        dateFilterTimer = setTimeout(() => {
+            applyFilters();
+            container.classList.remove('feed-animated');
+            void container.offsetWidth;
+            container.classList.add('feed-animated');
+        }, 420);
     }
 
     function escapeHtml(str) {
