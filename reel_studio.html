@@ -123,6 +123,18 @@
         .btn-play { background: var(--accent); color: #fff; }
         .btn-mic { background: var(--red); color: #fff; }
         .btn-bgm { background: var(--green); color: #052e16; }
+        .btn-voice-file {
+            background: #f59e0b;
+            color: #1c1917;
+            text-align: center;
+            display: block;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .btn-voice-file:hover { opacity: 0.92; }
         .btn-stop { background: #334155; color: #fff; }
         .status-note {
             font-size: 12px;
@@ -226,16 +238,18 @@
 
         <div class="audio-bar">
             Nhạc nền cố định: <strong>ATTP News Pulse (108 BPM • Bản quyền sạch)</strong><br>
-            <span style="color:#94a3b8;">Nhạc tự giảm nhẹ khi bạn thuyết minh. Dùng xuyên suốt mọi video để tạo nhận diện riêng.</span>
+            <span id="voiceFileStatus" style="color:#94a3b8;">Giọng thuyết minh: Chưa nạp file .mp3 (có thể nạp file giọng AI hoặc thu trực tiếp bằng Micro).</span>
         </div>
 
         <div class="btn-stack">
+            <label class="btn-voice-file" for="voiceFileInput">Nạp file giọng AI (.mp3 / .wav) vào Video</label>
+            <input type="file" id="voiceFileInput" accept="audio/*" style="display:none" onchange="handleVoiceFile(event)">
             <div class="btn-row">
-                <button id="playBtn" class="btn-play" onclick="startPreview()">Xem thử kèm nhạc</button>
+                <button id="playBtn" class="btn-play" onclick="startPreview()">Xem thử kèm âm thanh</button>
                 <button id="stopBtn" class="btn-stop" onclick="stopAll()">Dừng</button>
             </div>
-            <button id="recMicBtn" class="btn-mic" onclick="exportVideo(true)">Thu âm thuyết minh + Nhạc nền &amp; Xuất Video</button>
-            <button id="recBgmBtn" class="btn-bgm" onclick="exportVideo(false)">Xuất Video kèm Nhạc nền cố định (chưa thu giọng)</button>
+            <button id="recBgmBtn" class="btn-bgm" onclick="exportVideo('auto')">Xuất Video (Giọng AI đã nạp + Nhạc nền cố định)</button>
+            <button id="recMicBtn" class="btn-mic" onclick="exportVideo('mic')">Thu âm Micro trực tiếp + Nhạc nền &amp; Xuất Video</button>
         </div>
         <div id="statusText" class="status-note">Sẵn sàng xuất video 1080×1920 kèm âm thanh.</div>
     </div>
@@ -326,6 +340,36 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
     let activeMicStream = null;
     let activeRecorder = null;
     let bgmTimer = null;
+    let uploadedVoiceArrayBuffer = null;
+    let uploadedVoiceName = "";
+    let uploadedVoiceDuration = 0;
+
+    async function handleVoiceFile(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const arrBuf = await file.arrayBuffer();
+        const tmpCtx = new (window.AudioContext || window.webkitAudioContext)();
+        try {
+            const decoded = await tmpCtx.decodeAudioData(arrBuf.slice(0));
+            uploadedVoiceArrayBuffer = arrBuf;
+            uploadedVoiceName = file.name;
+            uploadedVoiceDuration = decoded.duration;
+            // Tự chia đều thời lượng 5 cảnh khớp với độ dài file giọng AI
+            const totalTarget = Math.max(10, Math.ceil(decoded.duration + 1));
+            const baseSum = SCENES.reduce((a, s) => a + s.duration, 0);
+            SCENES.forEach(s => {
+                s.duration = Math.max(2, Math.round((s.duration / baseSum) * totalTarget * 10) / 10);
+            });
+            renderVoiceList();
+            document.getElementById('voiceFileStatus').innerHTML = `Giọng AI đã nạp: <strong style="color:#10b981;">${file.name} (${decoded.duration.toFixed(1)}s)</strong>`;
+            document.getElementById('statusText').textContent = `Đã nạp ${file.name}. Bấm "Xem thử" hoặc "Xuất Video" để trộn giọng AI + nhạc nền!`;
+        } catch (e) {
+            document.getElementById('statusText').textContent = "Không đọc được file âm thanh này. Hãy chọn file .mp3 hoặc .wav hợp lệ.";
+        } finally {
+            tmpCtx.close().catch(() => {});
+        }
+        event.target.value = "";
+    }
 
     function buildUI() {
         const host = document.getElementById('sceneEditor');
@@ -628,17 +672,33 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
         document.getElementById('recBgmBtn').disabled = dis;
     }
 
-    function startPreview() {
+    async function startPreview() {
         stopAll();
         isRunning = true;
         setButtonsDisabled(true);
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         activeAudioCtx = audioCtx;
-        startSignatureBGM(audioCtx, audioCtx.destination, false);
+        const hasVoiceFile = !!uploadedVoiceArrayBuffer;
+        startSignatureBGM(audioCtx, audioCtx.destination, hasVoiceFile);
+
+        if (hasVoiceFile) {
+            try {
+                const decoded = await audioCtx.decodeAudioData(uploadedVoiceArrayBuffer.slice(0));
+                const vSrc = audioCtx.createBufferSource();
+                vSrc.buffer = decoded;
+                const vGain = audioCtx.createGain();
+                vGain.gain.value = 1.15;
+                vSrc.connect(vGain);
+                vGain.connect(audioCtx.destination);
+                vSrc.start(audioCtx.currentTime);
+            } catch (_) {}
+        }
 
         const total = getTotalDuration();
         const start = performance.now();
-        document.getElementById('statusText').textContent = "Đang phát bản xem thử kèm nhạc nền cố định...";
+        document.getElementById('statusText').textContent = hasVoiceFile
+            ? `Đang phát thử giọng AI (${uploadedVoiceName}) + nhạc nền cố định...`
+            : "Đang phát thử kèm nhạc nền cố định...";
 
         function loop(now) {
             if (!isRunning) return;
@@ -649,7 +709,7 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
             if (elapsed >= total) {
                 drawFrame(total - 0.05);
                 stopAll();
-                document.getElementById('statusText').textContent = "Đã phát xong (38 giây).";
+                document.getElementById('statusText').textContent = `Đã phát xong (${Math.round(total)} giây).`;
                 return;
             }
             drawFrame(elapsed);
@@ -658,8 +718,10 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
         animId = requestAnimationFrame(loop);
     }
 
-    async function exportVideo(withMic) {
+    async function exportVideo(mode) {
         stopAll();
+        const withMic = mode === 'mic';
+        const withVoiceFile = !withMic && !!uploadedVoiceArrayBuffer;
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         activeAudioCtx = audioCtx;
         const audioDest = audioCtx.createMediaStreamDestination();
@@ -680,9 +742,25 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
                 document.getElementById('statusText').textContent = "Không mở được Micro (hãy bấm Cho phép Micro trên trình duyệt).";
                 return;
             }
+        } else if (withVoiceFile) {
+            try {
+                const decoded = await audioCtx.decodeAudioData(uploadedVoiceArrayBuffer.slice(0));
+                const vSrc = audioCtx.createBufferSource();
+                vSrc.buffer = decoded;
+                const vGain = audioCtx.createGain();
+                vGain.gain.value = 1.2;
+                vSrc.connect(vGain);
+                vGain.connect(audioDest);
+                vGain.connect(audioCtx.destination);
+                vSrc.start(audioCtx.currentTime);
+            } catch (err) {
+                stopAll();
+                document.getElementById('statusText').textContent = "Lỗi giải mã file giọng AI.";
+                return;
+            }
         }
 
-        startSignatureBGM(audioCtx, audioDest, withMic);
+        startSignatureBGM(audioCtx, audioDest, withMic || withVoiceFile);
 
         const videoStream = canvas.captureStream(30);
         const combinedStream = new MediaStream([
@@ -709,11 +787,11 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = withMic ? 'attp_video_thuyet_minh_1080p.webm' : 'attp_video_nhac_nen_1080p.webm';
+            a.download = (withMic || withVoiceFile) ? 'attp_video_thuyet_minh_1080p.webm' : 'attp_video_nhac_nen_1080p.webm';
             a.click();
-            document.getElementById('statusText').textContent = withMic
-                ? "Đã xuất xong video kèm giọng thuyết minh + nhạc nền cố định!"
-                : "Đã xuất xong video kèm nhạc nền cố định!";
+            document.getElementById('statusText').textContent = withVoiceFile
+                ? "Đã xuất xong video 1080p trộn giọng AI + nhạc nền cố định!"
+                : (withMic ? "Đã xuất xong video kèm giọng thuyết minh + nhạc nền cố định!" : "Đã xuất xong video kèm nhạc nền cố định!");
         };
 
         recorder.start();
@@ -726,7 +804,7 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
             const { scene, index } = getSceneAt(elapsed);
             document.getElementById('teleprompter').textContent = scene.voice;
             renderVoiceList(index);
-            document.getElementById('statusText').textContent = (withMic ? "Đang thu âm & ghi hình: " : "Đang xuất video + nhạc: ") + `${Math.min(total, Math.round(elapsed))}/${total}s`;
+            document.getElementById('statusText').textContent = (withVoiceFile ? "Đang trộn giọng AI + nhạc nền: " : (withMic ? "Đang thu âm & ghi hình: " : "Đang xuất video + nhạc: ")) + `${Math.min(Math.round(total), Math.round(elapsed))}/${Math.round(total)}s`;
 
             if (elapsed >= total) {
                 drawFrame(total - 0.05);
