@@ -1,11 +1,79 @@
 {
-  "updated_at": "23:37 ngày 14/12/2026",
+  "updated_at": "08:03 ngày 15/12/2026",
   "models_used": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
   ],
   "new_today": 4,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Số người mắc ngộ độc thực phẩm tăng cao",
+      "summary": "Số ca ngộ độc thực phẩm tại Đắk Lắk gia tăng báo động, đặt ra yêu cầu cấp bách về việc siết chặt quy trình kiểm soát an toàn tại các bếp ăn tập thể và cơ sở dịch vụ ăn uống.\n\n**Điểm cốt lõi:** Tình trạng ngộ độc tăng cao phản ánh lỗ hổng trong kiểm soát nguồn gốc nguyên liệu và quy trình chế biến. Các cơ sở cần đặc biệt lưu ý việc tuân thủ nghiêm ngặt Quyết định 1246/QĐ-BYT về kiểm thực 3 bước và lưu mẫu thức ăn tối thiểu 24 giờ để truy xuất nguồn gốc khi có sự cố xảy ra.\n\n**Góc nhìn thực chiến:** Đoàn thanh tra sẽ tập trung vào sổ kiểm thực 3 bước (nhập hàng, chế biến, trước khi ăn) và hồ sơ lưu mẫu. Lỗi phổ biến nhất là không ghi chép đầy đủ thông tin nhà cung cấp hoặc mẫu lưu không đúng khối lượng/thời gian. Cần kiểm tra ngay nhật ký nhiệt độ bảo quản thực phẩm sống/chín và hồ sơ chứng minh nguồn gốc nguyên liệu (hóa đơn, bản tự công bố) để tránh rủi ro bị đình chỉ hoạt động theo Nghị định 115/2018/NĐ-CP.",
+      "doc_type": "thanh_tra_cao_diem",
+      "priority": "trung_binh",
+      "tags": [
+        "Ngộ độc",
+        "Kiểm thực 3 bước",
+        "ATTP"
+      ],
+      "has_full_text": false,
+      "publisher": "Dak Lak 24h",
+      "link": "https://daklak24h.com.vn/suc-khoe/120633/so-nguoi-mac-ngo-doc-thuc-pham-tang-cao.html",
+      "pub_date": "10/12/2026",
+      "fetched_date": "15/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Diễn tập điểm phòng ngừa, ứng phó và xử lý sự cố ngộ độc thực phẩm tại các cơ sở giáo dục",
+      "summary": "Phường Hòa Khánh, Đà Nẵng vừa tổ chức diễn tập phương án ứng phó sự cố ngộ độc thực phẩm tại trường học, tập trung chuẩn hóa quy trình kiểm soát đầu vào và phối hợp xử lý khẩn cấp.\n\n**Điểm cốt lõi:** Hoạt động diễn tập tập trung vào việc kiểm soát chặt chẽ hồ sơ nguồn gốc nguyên liệu, điều kiện bảo quản, nhiệt độ thực phẩm và quy trình truy xuất nguồn gốc. Mục tiêu là thiết lập mô hình chuẩn về kiểm soát an toàn thực phẩm và quy trình phản ứng nhanh khi xảy ra sự cố tại các bếp ăn tập thể trường học.\n\n**Góc nhìn thực chiến:** Đối với bếp ăn tập thể, lỗi dễ bị xử phạt nhất là không thực hiện đúng Kiểm thực 3 bước và không lưu mẫu thức ăn đủ 24 giờ theo Quyết định 1246/QĐ-BYT. Chủ cơ sở cần rà soát ngay sổ ghi chép kiểm thực, hóa đơn chứng từ đầu vào (phải khớp với danh mục nhà cung cấp đã phê duyệt) và hồ sơ theo dõi nhiệt độ tại các điểm kiểm soát tới hạn (CCP) như tủ đông, tủ mát để đảm bảo tính sẵn sàng khi đoàn kiểm tra yêu cầu.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Bếp ăn tập thể",
+        "Kiểm thực 3 bước",
+        "ATTP trường học"
+      ],
+      "has_full_text": true,
+      "publisher": "Báo Công An Đà Nẵng",
+      "link": "https://cadn.com.vn/dien-tap-diem-phong-ngua-ung-pho-va-xu-ly-su-co-ngo-doc-thuc-pham-tai-cac-co-so-giao-duc-post362376.html",
+      "pub_date": "12/12/2026",
+      "fetched_date": "15/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "1.347 lô thuốc của Traphaco dùng phụ gia thực phẩm: Có vi phạm kinh doanh nhưng chưa ghi nhận sự cố về thuốc",
+      "summary": "Thanh tra Chính phủ phát hiện Công ty CP Traphaco sử dụng bột Talc có hồ sơ phụ gia thực phẩm để làm tá dược cho 1.347 lô thuốc trong giai đoạn 2023-2025.\n\n**Điểm cốt lõi:** Doanh nghiệp vi phạm khi sử dụng nguyên liệu không đúng mục đích công bố (phụ gia thực phẩm thay vì nguyên liệu dược phẩm) và thay đổi quy trình sản xuất, nguồn dược liệu mà chưa được Cục Quản lý Dược phê duyệt. Hiện các lô hàng đang được rà soát, chưa ghi nhận sự cố an toàn nhưng đối mặt với rủi ro thu hồi theo Thông tư 30/2025/TT-BYT.\n\n**Góc nhìn thực chiến:** Lỗi cốt tử là sự lệch pha giữa hồ sơ tự công bố/nguồn gốc nguyên liệu đầu vào và mục đích sử dụng thực tế. Doanh nghiệp cần đối chiếu ngay COA (Phiếu kiểm nghiệm) của nhà cung cấp với mục đích sử dụng trong hồ sơ công bố sản phẩm theo Nghị định 15/2018/NĐ-CP. Phải kiểm soát chặt chẽ danh mục nguyên liệu trong ma trận HACCP, đảm bảo tiêu chuẩn kỹ thuật của nguyên liệu (Food grade vs Pharma grade) khớp với hồ sơ đăng ký để tránh bị đình chỉ lưu hành.",
+      "doc_type": "xu_phat_thu_hoi",
+      "priority": "cao",
+      "tags": [
+        "Phụ gia",
+        "Truy xuất nguồn gốc",
+        "Nguyên liệu"
+      ],
+      "has_full_text": true,
+      "publisher": "Báo và Phát thanh, Truyền hình Lạng Sơn",
+      "link": "https://langsontv.vn/news/457/108181/1-347-lo-thuoc-cua-traphaco-dung-phu-gia-thuc-pham-co-vi-pham-kinh-doanh-nhung-chua-ghi-nhan-su-co-ve-thuoc",
+      "pub_date": "13/12/2026",
+      "fetched_date": "15/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Quyết định 3352/QĐ-BCT 2026 đính chính Thông tư 36/2026/TT-BCT Sửa đổi 01:2026 QCVN 03:2012/BCT",
+      "summary": "Bộ Công Thương ban hành Quyết định 3352/QĐ-BCT đính chính Thông tư 36/2026/TT-BCT về Sửa đổi 01:2026 QCVN 03:2012/BCT liên quan đến quy chuẩn kỹ thuật quốc gia về bao bì thực phẩm.\n\n**Điểm cốt lõi:** Quyết định 3352/QĐ-BCT tập trung điều chỉnh các sai sót kỹ thuật trong nội dung Sửa đổi 01:2026 của QCVN 03:2012/BCT. Doanh nghiệp sản xuất, nhập khẩu bao bì tiếp xúc trực tiếp với thực phẩm cần cập nhật ngay các chỉ tiêu giới hạn an toàn và phương pháp thử nghiệm mới nhất để đảm bảo tính pháp lý của hồ sơ tự công bố sản phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát lại toàn bộ ma trận chỉ tiêu kiểm nghiệm bao bì theo QCVN 03:2012/BCT (đã sửa đổi) để tránh lỗi không đồng nhất giữa kết quả kiểm nghiệm và bản tự công bố. Đặc biệt, kiểm tra lại hồ sơ nguyên liệu đầu vào (nhựa, mực in, phụ gia) xem đã cập nhật các ngưỡng giới hạn mới chưa. Nếu nhãn bao bì chưa khớp với quy định sửa đổi, cần dừng lưu thông để điều chỉnh ngay trước khi cơ quan chức năng hậu kiểm.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "QCVN",
+        "Bao bì",
+        "Ghi nhãn"
+      ],
+      "has_full_text": false,
+      "publisher": "Thư Viện Pháp Luật",
+      "link": "https://thuvienphapluat.vn/van-ban/Bo-may-hanh-chinh/Quyet-dinh-3352-QD-BCT-2026-dinh-chinh-Thong-tu-36-2026-TT-BCT-Sua-doi-01-2026-QCVN-03-2012-BCT-738251.aspx",
+      "pub_date": "11/12/2026",
+      "fetched_date": "15/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Bộ Y tế thông tin về việc sắp xếp, tổ chức lại mô hình quản lý an toàn thực phẩm trên cả nước",
