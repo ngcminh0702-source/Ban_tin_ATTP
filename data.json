@@ -1,11 +1,79 @@
 {
-  "updated_at": "13:03 ngày 15/12/2026",
+  "updated_at": "14:39 ngày 15/12/2026",
   "models_used": [
     "gemini-3.1-flash-lite"
   ],
-  "new_today": 1,
+  "new_today": 4,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Sau ngộ độc thực phẩm, người dân đòi bồi thường thế nào?",
+      "summary": "Vụ ngộ độc tại cơ sở bánh mì Bà Được (Quảng Ngãi) dẫn đến mức phạt 85,75 triệu đồng và đình chỉ hoạt động 4 tháng, làm rõ trách nhiệm bồi thường dân sự theo Luật An toàn thực phẩm.\n\n**Điểm cốt lõi:** Cơ sở bị xử phạt theo Nghị định 115/2018/NĐ-CP (sửa đổi bởi Nghị định 124/2021/NĐ-CP). Chủ cơ sở phải chịu toàn bộ chi phí điều trị, thu nhập bị mất của người bị hại và chi phí chăm sóc theo Bộ luật Dân sự, ngay cả khi quỹ BHYT đã chi trả trước đó.\n\n**Góc nhìn thực chiến:** Lỗi tử huyệt thường nằm ở việc thiếu hồ sơ kiểm thực 3 bước và lưu mẫu thức ăn 24h theo Quyết định 1246/QĐ-BYT. Khi xảy ra sự cố, doanh nghiệp cần lập biên bản thỏa thuận bồi thường chi tiết từng khoản (viện phí, thu nhập thực tế, tổn thất tinh thần) để tránh khiếu kiện kéo dài. Cần rà soát ngay sổ kiểm thực, hóa đơn đầu vào và nhật ký nhiệt độ tại các điểm kiểm soát tới hạn (CCP) để chứng minh năng lực kiểm soát ATTP khi cơ quan chức năng hậu kiểm.",
+      "doc_type": "xu_phat_thu_hoi",
+      "priority": "trung_binh",
+      "tags": [
+        "Ngộ độc",
+        "Bếp ăn tập thể",
+        "Trách nhiệm pháp lý"
+      ],
+      "has_full_text": true,
+      "publisher": "Tạp chí Thương trường",
+      "link": "https://thuongtruong.com.vn/news/sau-ngo-doc-thuc-pham-nguoi-dan-doi-boi-thuong-the-nao-173252.html",
+      "pub_date": "15/12/2026",
+      "fetched_date": "15/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Sau những chuyến du lịch miễn phí là thực phẩm chức năng bạc triệu",
+      "summary": "Viện Kiểm sát nhân dân thành phố Bắc Ninh đã khởi tố 10 bị can về tội lừa đảo thông qua hình thức hội thảo tri ân, mạo danh thương hiệu dược phẩm để bán thực phẩm chức năng giá cao.\n\n**Điểm cốt lõi:** Các đối tượng tổ chức hội thảo trá hình, đưa người cao tuổi đi tham quan nhà máy dược phẩm nhưng không cho vào trong, sau đó bán trà đông trùng hạ thảo với giá thổi phồng gấp hàng chục lần so với giá nhập thực tế. Hành vi này vi phạm nghiêm trọng quy định về kinh doanh thực phẩm và lừa đảo chiếm đoạt tài sản.\n\n**Góc nhìn thực chiến:** Doanh nghiệp kinh doanh TPBVSK cần kiểm soát chặt chẽ kênh phân phối để tránh bị mạo danh thương hiệu. Lỗi dễ bị phạt nhất là vi phạm Nghị định 37/2026/NĐ-CP về ghi nhãn và quảng cáo sai sự thật. Cần đối chiếu ngay hồ sơ tự công bố sản phẩm theo Nghị định 15/2018/NĐ-CP, đảm bảo thông tin trên nhãn và tài liệu quảng cáo khớp với bản công bố đã được cơ quan quản lý xác nhận.",
+      "doc_type": "xu_phat_thu_hoi",
+      "priority": "trung_binh",
+      "tags": [
+        "TPBVSK",
+        "Ghi nhãn",
+        "Truy xuất nguồn gốc"
+      ],
+      "has_full_text": true,
+      "publisher": "Tạp chí Thương trường",
+      "link": "https://thuongtruong.com.vn/news/sau-nhung-chuyen-du-lich-mien-phi-la-thuc-pham-chuc-nang-bac-trieu-173249.html",
+      "pub_date": "15/12/2026",
+      "fetched_date": "15/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Dự thảo Tiêu chuẩn Việt Nam TCVN 6971:2026 Chất tẩy rửa tổng hợp dùng cho nhà bếp",
+      "summary": "Ban kỹ thuật Tiêu chuẩn Quốc gia đang lấy ý kiến dự thảo TCVN 6971:2026 về chất tẩy rửa tổng hợp dùng cho nhà bếp với hạn cuối góp ý là ngày 10/02/2027.\n\n**Điểm cốt lõi:** Dự thảo tập trung quy định các chỉ tiêu kỹ thuật về chất hoạt động bề mặt, phương pháp xác định pH bằng điện cực và các yêu cầu về lấy mẫu, thử nghiệm cho hóa chất tẩy rửa chuyên dụng trong khu vực bếp ăn.\n\n**Góc nhìn thực chiến:** Đối với các cơ sở F&B và bếp ăn tập thể, việc sử dụng hóa chất tẩy rửa không đạt chuẩn TCVN có thể gây tồn dư hóa chất trên bề mặt tiếp xúc thực phẩm. Doanh nghiệp cần rà soát lại tiêu chuẩn cơ sở (TCCS) của các loại hóa chất tẩy rửa đang sử dụng, đối chiếu với các chỉ tiêu an toàn trong dự thảo để đảm bảo không phát sinh nguy cơ hóa học (Chemical Hazard) trong ma trận HACCP tại điểm kiểm soát vệ sinh dụng cụ.",
+      "doc_type": "vbqppl",
+      "priority": "trung_binh",
+      "tags": [
+        "Bao bì",
+        "Hóa chất tẩy rửa",
+        "TCVN"
+      ],
+      "has_full_text": true,
+      "publisher": "LuatVietnam",
+      "link": "https://luatvietnam.vn/khoa-hoc/du-thao-tieu-chuan-viet-nam-tcvn-69712026-chat-tay-rua-tong-hop-dung-cho-nha-bep-460637-d10.html",
+      "pub_date": "15/12/2026",
+      "fetched_date": "15/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Kết nối doanh nghiệp ngành lương thực, thực phẩm TPHCM với nhà mua hàng",
+      "summary": "Trung tâm Xúc tiến Thương mại và Đầu tư TPHCM (ITPC) tổ chức Tuần lễ kết nối giao thương ngành lương thực, thực phẩm năm 2026, tập trung vào yêu cầu truy xuất nguồn gốc và tiêu chuẩn chất lượng.\n\n**Điểm cốt lõi:** Sự kiện kết nối doanh nghiệp với nhà mua hàng trong và ngoài nước, nhấn mạnh xu hướng tiêu dùng thực phẩm xanh và yêu cầu khắt khe về truy xuất nguồn gốc. Doanh nghiệp tham gia cần đáp ứng các tiêu chuẩn chất lượng, quy cách bao bì và năng lực cung ứng theo yêu cầu của hệ thống phân phối hiện đại.\n\n**Góc nhìn thực chiến:** Khi tham gia chuỗi cung ứng hiện đại, doanh nghiệp phải đảm bảo nhãn hàng hóa tuân thủ nghiêm ngặt Nghị định 37/2026/NĐ-CP. Điểm kiểm soát (CCP) cần lưu ý là hồ sơ truy xuất nguồn gốc phải khớp với nhật ký sản xuất và COA nguyên liệu đầu vào. Đối với sản phẩm bao gói sẵn, cần rà soát lại thông tin dinh dưỡng theo Thông tư 30/2026/TT-BYT để tránh bị từ chối bởi các nhà mua hàng chuyên nghiệp.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "thap",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Ghi nhãn",
+        "Xuất khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "tphcm.chinhphu.vn",
+      "link": "https://tphcm.chinhphu.vn/ket-noi-doanh-nghiep-nganh-luong-thuc-thuc-pham-tphcm-voi-nha-mua-hang-101261215140832493.htm",
+      "pub_date": "15/12/2026",
+      "fetched_date": "15/12/2026"
+    },
     {
       "category": "Bộ NN & Môi trường",
       "title": "Thu hẹp khoảng cách số giữa các vùng trồng sầu riêng",
