@@ -1,11 +1,28 @@
 {
-  "updated_at": "08:03 ngày 15/12/2026",
+  "updated_at": "09:41 ngày 15/12/2026",
   "models_used": [
     "gemini-3.1-flash-lite"
   ],
-  "new_today": 4,
+  "new_today": 1,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Ngưỡng dư lượng nông sản xuất khẩu vào EU có thể thấp hơn Việt Nam 1.000 lần",
+      "summary": "EU dự kiến thông qua gói luật Omnibus X vào đầu năm 2027, siết chặt giới hạn dư lượng tối đa (MRL) đối với nhiều hoạt chất thuốc bảo vệ thực vật xuống mức 0,01 mg/kg.\n\n**Điểm cốt lõi:** Gói luật Omnibus X tập trung kiểm soát các hoạt chất bị cấm tại EU do nguy cơ gây ung thư hoặc ảnh hưởng nội tiết. Với một số hoạt chất như profenofos, ngưỡng dư lượng cho phép có thể thấp hơn 1.000 lần so với quy định hiện tại của Việt Nam, buộc doanh nghiệp phải kiểm soát chặt chẽ từ vùng nguyên liệu đến tồn dư trong đất.\n\n**Góc nhìn thực chiến:** Doanh nghiệp xuất khẩu cần ngay lập tức rà soát danh mục thuốc BVTV đang sử dụng trong vùng trồng theo tiêu chuẩn EU thay vì chỉ đối chiếu quy định trong nước. Điểm kiểm soát tới hạn (CCP) cần bổ sung là kiểm nghiệm dư lượng đa chỉ tiêu cho từng lô hàng trước khi xuất khẩu. Cần thiết lập hồ sơ truy xuất nguồn gốc chi tiết theo Nghị định 37/2026/NĐ-CP, đặc biệt là nhật ký canh tác và chứng từ kiểm soát hóa chất đầu vào để đáp ứng tần suất kiểm tra cao tại biên giới EU.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Nông sản",
+        "Xuất khẩu",
+        "Dư lượng BVTV"
+      ],
+      "has_full_text": true,
+      "publisher": "Tạp chí Nông Thôn Việt",
+      "link": "https://nongthonviet.vn/nguong-du-luong-nong-san-xuat-khau-vao-eu-co-the-thap-hon-viet-nam-1-000-lan-46954.html",
+      "pub_date": "15/12/2026",
+      "fetched_date": "15/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Số người mắc ngộ độc thực phẩm tăng cao",
