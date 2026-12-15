@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Studio Video Thuyết Minh + Nhạc Nền Cố Định ATTP (9:16)</title>
+    <title>Studio Video Ảnh Thật + Thuyết Minh Gemini TTS &amp; Nhạc Nền Cố Định (9:16)</title>
     <link rel="icon" type="image/png" href="Logo%20IFT.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,7 @@
             --accent: #2563eb;
             --green: #10b981;
             --red: #ef4444;
+            --amber: #f59e0b;
         }
         * { box-sizing: border-box; }
         body {
@@ -30,7 +31,7 @@
             line-height: 1.55;
         }
         .topbar {
-            max-width: 1200px;
+            max-width: 1220px;
             margin: 0 auto 16px;
             display: flex;
             justify-content: space-between;
@@ -53,10 +54,10 @@
         .nav-pill:hover { border-color: #60a5fa; color: #fff; }
 
         .wrap {
-            max-width: 1200px;
+            max-width: 1220px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 390px minmax(0, 1fr);
+            grid-template-columns: 400px minmax(0, 1fr);
             gap: 22px;
             align-items: start;
         }
@@ -78,20 +79,41 @@
             .phone-panel { position: static; }
         }
         canvas {
-            width: 336px;
-            height: 597px;
+            width: 340px;
+            height: 604px;
             border-radius: 13px;
             background: #081426;
             box-shadow: 0 14px 36px rgba(0,0,0,0.45);
         }
+        .scene-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 10px;
+            gap: 8px;
+        }
+        .mini-btn {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 7px 11px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+        }
+        .mini-btn:hover { border-color: #fbbf24; color: #fff; }
         .audio-bar {
             width: 100%;
             background: var(--panel-2);
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 10px 12px;
-            margin-top: 12px;
-            font-size: 12.2px;
+            margin-top: 10px;
+            font-size: 12px;
             color: #cbd5e1;
         }
         .audio-bar strong { color: #fbbf24; }
@@ -102,15 +124,11 @@
             width: 100%;
             margin-top: 10px;
         }
-        .btn-row {
-            display: flex;
-            gap: 8px;
-            width: 100%;
-        }
+        .btn-row { display: flex; gap: 8px; width: 100%; }
         button {
             flex: 1;
             font-family: inherit;
-            font-size: 13px;
+            font-size: 12.8px;
             font-weight: 700;
             padding: 10px 12px;
             border: none;
@@ -121,33 +139,29 @@
         button:hover { opacity: 0.92; }
         button:disabled { opacity: 0.5; cursor: not-allowed; }
         .btn-play { background: var(--accent); color: #fff; }
+        .btn-gemini { background: #7c3aed; color: #fff; }
         .btn-mic { background: var(--red); color: #fff; }
         .btn-bgm { background: var(--green); color: #052e16; }
+        .btn-stop { background: #334155; color: #fff; }
         .btn-voice-file {
-            background: #f59e0b;
+            background: var(--amber);
             color: #1c1917;
             text-align: center;
             display: block;
-            padding: 10px 12px;
+            padding: 9px 12px;
             border-radius: 10px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 800;
             cursor: pointer;
         }
-        .btn-voice-file:hover { opacity: 0.92; }
-        .btn-stop { background: #334155; color: #fff; }
         .status-note {
             font-size: 12px;
             color: #93c5fd;
-            margin-top: 9px;
+            margin-top: 8px;
             text-align: center;
             min-height: 18px;
         }
-        .content-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
+        .content-panel { display: flex; flex-direction: column; gap: 16px; }
         .box {
             background: var(--panel);
             border: 1px solid var(--border);
@@ -155,25 +169,40 @@
             padding: 16px 18px;
         }
         h2 { font-size: 14.5px; margin: 0 0 10px 0; color: #fbbf24; }
-        .sub { font-size: 13px; color: var(--muted); margin: 0; }
+        .tts-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .tts-row select, .tts-row input {
+            background: var(--panel-2);
+            color: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-family: inherit;
+            font-size: 12.5px;
+        }
+        .tts-row input { flex: 1; min-width: 200px; }
         .teleprompter {
             background: var(--panel-2);
             border: 1px solid #3b82f6;
             border-radius: 10px;
-            padding: 12px 14px;
+            padding: 11px 13px;
             margin-bottom: 10px;
-            font-size: 14px;
+            font-size: 13.8px;
             color: #ffffff;
             font-weight: 600;
-            min-height: 62px;
+            min-height: 54px;
         }
         .voice-list {
             margin: 0;
             padding-left: 18px;
-            font-size: 13.2px;
+            font-size: 13px;
             color: #cbd5e1;
         }
-        .voice-list li { margin-bottom: 7px; }
+        .voice-list li { margin-bottom: 6px; }
         .voice-list li.active-cue { color: #fde047; font-weight: 700; }
         .scene-editor { display: grid; gap: 9px; }
         .scene-row {
@@ -202,15 +231,15 @@
         }
         .post-copy {
             width: 100%;
-            min-height: 210px;
+            min-height: 190px;
             background: var(--panel-2);
             color: #e2e8f0;
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 12px;
             font-family: inherit;
-            font-size: 13.2px;
-            line-height: 1.58;
+            font-size: 13px;
+            line-height: 1.56;
         }
         .copy-btn {
             background: #334155;
@@ -224,7 +253,7 @@
 <body>
 
 <div class="topbar">
-    <h1>Bản 1 — Studio Video Thuyết Minh + Nhạc Nền Cố Định (9:16)</h1>
+    <h1>Bản 1 — Studio Video Ảnh Thật + Thuyết Minh AI &amp; Nhạc Nền Cố Định</h1>
     <div class="nav-links">
         <a href="index.html" class="nav-pill">Bản Tin ATTP</a>
         <a href="carousel_studio.html" class="nav-pill">Bản 2: Xuất bộ ảnh TikTok/Threads</a>
@@ -236,38 +265,65 @@
     <div class="phone-panel">
         <canvas id="reelCanvas" width="1080" height="1920"></canvas>
 
+        <div class="scene-nav">
+            <button type="button" class="mini-btn" style="flex:none" onclick="stepEditScene(-1)">◀ Cảnh trước</button>
+            <span id="sceneBadge" style="font-size:12.5px;font-weight:800;color:#fbbf24;">Cảnh 1 / 5</span>
+            <button type="button" class="mini-btn" style="flex:none" onclick="stepEditScene(1)">Cảnh sau ▶</button>
+        </div>
+
+        <div class="btn-row" style="margin-top:8px;">
+            <button type="button" class="mini-btn" onclick="cycleScenePhoto()">Đổi ảnh nền cảnh này</button>
+            <label class="mini-btn" for="scenePhotoUpload" style="flex:1">Tải ảnh bài báo từ máy</label>
+            <input type="file" id="scenePhotoUpload" accept="image/*" style="display:none" onchange="uploadScenePhoto(event)">
+        </div>
+
         <div class="audio-bar">
-            Nhạc nền cố định: <strong>ATTP News Pulse (108 BPM • Bản quyền sạch)</strong><br>
-            <span id="voiceFileStatus" style="color:#94a3b8;">Giọng thuyết minh: Chưa nạp file .mp3 (có thể nạp file giọng AI hoặc thu trực tiếp bằng Micro).</span>
+            Nhạc nền cố định: <strong>ATTP News Pulse (108 BPM • Sạch bản quyền)</strong><br>
+            <span id="voiceFileStatus" style="color:#94a3b8;">Giọng thuyết minh: Chưa tạo (dùng Gemini TTS bên phải hoặc nạp file VBee .mp3).</span>
         </div>
 
         <div class="btn-stack">
-            <label class="btn-voice-file" for="voiceFileInput">Nạp file giọng AI (.mp3 / .wav) vào Video</label>
-            <input type="file" id="voiceFileInput" accept="audio/*" style="display:none" onchange="handleVoiceFile(event)">
             <div class="btn-row">
                 <button id="playBtn" class="btn-play" onclick="startPreview()">Xem thử kèm âm thanh</button>
                 <button id="stopBtn" class="btn-stop" onclick="stopAll()">Dừng</button>
             </div>
-            <button id="recBgmBtn" class="btn-bgm" onclick="exportVideo('auto')">Xuất Video (Giọng AI đã nạp + Nhạc nền cố định)</button>
-            <button id="recMicBtn" class="btn-mic" onclick="exportVideo('mic')">Thu âm Micro trực tiếp + Nhạc nền &amp; Xuất Video</button>
+            <button id="recBgmBtn" class="btn-bgm" onclick="exportVideo('auto')">Xuất Video 1080p (Giọng AI + Nhạc nền cố định)</button>
+            <label class="btn-voice-file" for="voiceFileInput">Hoặc nạp file giọng VBee / ElevenLabs (.mp3 / .wav)</label>
+            <input type="file" id="voiceFileInput" accept="audio/*" style="display:none" onchange="handleVoiceFile(event)">
+            <button id="recMicBtn" class="btn-mic" onclick="exportVideo('mic')">Hoặc thu âm Micro trực tiếp &amp; Xuất Video</button>
         </div>
-        <div id="statusText" class="status-note">Sẵn sàng xuất video 1080×1920 kèm âm thanh.</div>
+        <div id="statusText" class="status-note">Đang tải ảnh nền thực tế cho từng cảnh...</div>
     </div>
 
     <div class="content-panel">
         <div class="box">
-            <h2>Lời nhắc đọc trực tiếp (Teleprompter tự chạy theo cảnh)</h2>
-            <div id="teleprompter" class="teleprompter">Bấm "Thu âm thuyết minh + Nhạc nền &amp; Xuất Video", cho phép micro và đọc tự nhiên theo từng dòng sáng vàng bên dưới.</div>
+            <h2>Tạo giọng thuyết minh trực tiếp bằng Gemini TTS (Không cần cài app)</h2>
+            <div class="tts-row">
+                <input type="password" id="geminiKeyInput" placeholder="Dán GEMINI_API_KEY của bạn (chỉ cần dán 1 lần, tự lưu trên máy)...">
+                <select id="geminiVoiceSelect">
+                    <option value="Orus">Orus (Nam trầm, báo chí)</option>
+                    <option value="Charon">Charon (Nam điềm đạm)</option>
+                    <option value="Fenrir">Fenrir (Nam mạnh mẽ)</option>
+                    <option value="Kore">Kore (Nữ rõ chữ)</option>
+                </select>
+                <button type="button" id="genTtsBtn" class="btn-gemini" style="flex:none;padding:8px 14px;" onclick="generateGeminiTTS()">Tạo giọng Gemini TTS</button>
+            </div>
+            <p style="font-size:12px;color:#94a3b8;margin:0;">Bấm nút tím để Gemini đọc toàn bộ 5 câu kịch bản bên dưới và tự nạp thẳng vào video. Nghe thử bên trái nếu ưng thì bấm Xuất Video luôn, không ưng thì dùng nút vàng nạp file VBee.</p>
+        </div>
+
+        <div class="box">
+            <h2>Lời thoại thuyết minh (Tự chạy sáng vàng theo từng cảnh)</h2>
+            <div id="teleprompter" class="teleprompter">Bấm "Tạo giọng Gemini TTS" ở trên hoặc "Xem thử kèm âm thanh" bên trái.</div>
             <ol id="voiceList" class="voice-list"></ol>
         </div>
 
         <div class="box">
-            <h2>Chỉnh nội dung từng cảnh (Tái sử dụng cho 2 video mỗi tuần)</h2>
+            <h2>Chỉnh nội dung 5 cảnh (Mỗi cảnh có ảnh nền thật riêng)</h2>
             <div id="sceneEditor" class="scene-editor"></div>
         </div>
 
         <div class="box">
-            <h2>Caption đăng Facebook Reels / TikTok (Văn phong tự nhiên, không icon AI)</h2>
+            <h2>Caption đăng Facebook Reels / TikTok (Sạch, không icon AI)</h2>
             <textarea id="fbPost" class="post-copy">Nhiều quán ăn bị xử phạt 80-90 triệu khi xảy ra sự cố an toàn thực phẩm, không chỉ vì khâu chế biến mà vì thiếu đúng 2 hồ sơ chứng minh tuân thủ khi đoàn kiểm tra làm việc.
 
 Theo Quyết định 1246/QĐ-BYT và Nghị định 155/2018/NĐ-CP, cơ sở dịch vụ ăn uống và bếp ăn tập thể cần duy trì đều đặn:
@@ -275,7 +331,7 @@ Theo Quyết định 1246/QĐ-BYT và Nghị định 155/2018/NĐ-CP, cơ sở d
 - Sổ kiểm thực 3 bước ghi chép thực tế hằng ngày.
 - Lưu mẫu thức ăn tối thiểu 24 giờ đúng định lượng và bảo quản lạnh riêng.
 
-Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tra hồ sơ ATTP miễn phí (Tự công bố, Nhãn thực phẩm theo NĐ 37/2026 &amp; TT 30/2026, Hậu kiểm ISO/HACCP), mình để link ngay dưới phần bình luận đầu tiên.
+Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tra hồ sơ ATTP miễn phí (Tự công bố, Nhãn thực phẩm theo NĐ 37/2026 & TT 30/2026, Hậu kiểm ISO/HACCP), mình để link ngay dưới phần bình luận đầu tiên.
 
 #AnToanThucPham #ATTP #FnB #HACCP #ISO22000 #PhapCheThucPham</textarea>
             <button class="copy-btn" onclick="copyPost()">Copy Caption</button>
@@ -292,15 +348,23 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
             headline: "QUÁN ĂN BỊ PHẠT 85 TRIỆU",
             sub: "Thiếu 2 hồ sơ pháp lý quan trọng khi đoàn kiểm tra ATTP bước vào.",
             badge: "Cao điểm kiểm tra cuối năm",
+            photos: [
+                "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1080&q=85",
+                "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1080&q=85"
+            ],
             voice: "Nhiều quán ăn bị phạt tới 85 triệu khi xảy ra sự cố ngộ độc, không chỉ vì đồ ăn mà vì thiếu đúng 2 hồ sơ này khi đoàn kiểm tra bước vào."
         },
         {
             duration: 9,
             tag: "CHỐT CHẶN 01",
-            accent: "#3b82f6",
+            accent: "#2563eb",
             headline: "SỔ KIỂM THỰC 3 BƯỚC",
             sub: "1. Trước khi chế biến (hóa đơn, nguồn gốc)\n2. Trong khi chế biến (vệ sinh, nhiễm chéo)\n3. Trước khi ăn",
             badge: "Quyết định 1246/QĐ-BYT",
+            photos: [
+                "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1080&q=85",
+                "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1080&q=85"
+            ],
             voice: "Thứ nhất là Sổ kiểm thực 3 bước: kiểm trước khi chế biến, trong khi chế biến và trước khi ăn, đi kèm hóa đơn chứng minh nguồn gốc nguyên liệu đầu vào."
         },
         {
@@ -310,6 +374,10 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
             headline: "LƯU MẪU THỨC ĂN 24 GIỜ",
             sub: "Đủ định lượng, dán tem niêm phong ngày giờ và bảo quản lạnh riêng ở 2 đến 8 độ C.",
             badge: "Nghị định 155/2018/NĐ-CP",
+            photos: [
+                "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1080&q=85",
+                "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1080&q=85"
+            ],
             voice: "Thứ hai là lưu mẫu thức ăn tối thiểu 24 giờ theo đúng Quyết định 1246 của Bộ Y tế. Thiếu mẫu lưu, quán gần như mất bằng chứng tự bảo vệ mình khi có sự cố."
         },
         {
@@ -319,6 +387,10 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
             headline: "NẤU SẠCH NHƯNG THIẾU HỒ SƠ",
             sub: "Mua nguyên liệu không hóa đơn hoặc ghi sổ chống đối cuối tháng sẽ bị phạt nặng theo NĐ 115 và NĐ 124.",
             badge: "Hậu kiểm ATTP & ISO/HACCP",
+            photos: [
+                "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1080&q=85",
+                "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1080&q=85"
+            ],
             voice: "Rất nhiều chủ quán nấu sạch nhưng khi đoàn kiểm tra hỏi hóa đơn đầu vào và sổ ghi chép hằng ngày lại không có, dẫn đến mức phạt rất nặng."
         },
         {
@@ -326,14 +398,26 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
             tag: "BẢN TIN PHÁP LUẬT ATTP",
             accent: "#10b981",
             headline: "NHẬN 3 BỘ CHECKLIST MIỄN PHÍ",
-            sub: "Tự công bố • Nhãn NĐ 37/2026 & TT 30/2026 • Hậu kiểm ISO/HACCP\nZalo: 083 7022003",
+            sub: "Tự công bố • Nhãn NĐ 37/2026 & TT 30/2026\nHậu kiểm ISO/HACCP • Zalo: 083 7022003",
             badge: "Nguyễn Công Minh • Pháp chế & QA",
-            voice: "Mình có để sẵn 3 bộ Checklist tự kiểm tra hồ sơ ATTP miễn phí ở link trang cá nhân và bình luận đầu tiên, ai cần cứ mở kiểm tra ngay nhé."
+            photos: [
+                "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1080&q=85",
+                "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1080&q=85"
+            ],
+            voice: "Mình có để sẵn 3 bộ Checklist tự kiểm tra hồ sơ an toàn thực phẩm miễn phí ở link trang cá nhân và bình luận đầu tiên, ai cần cứ mở kiểm tra ngay nhé."
         }
     ];
 
     const canvas = document.getElementById('reelCanvas');
     const ctx = canvas.getContext('2d');
+    const logoImg = new Image();
+    logoImg.src = "Logo%20IFT.png";
+
+    const imageCache = new Map();
+    const customSceneImages = new Map();
+    const scenePhotoOffsets = new Map();
+    let previewSceneIdx = 0;
+
     let animId = null;
     let isRunning = false;
     let activeAudioCtx = null;
@@ -342,43 +426,185 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
     let bgmTimer = null;
     let uploadedVoiceArrayBuffer = null;
     let uploadedVoiceName = "";
-    let uploadedVoiceDuration = 0;
 
-    async function handleVoiceFile(event) {
+    function loadImg(url) {
+        if (imageCache.has(url)) return Promise.resolve(imageCache.get(url));
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => { imageCache.set(url, img); resolve(img); };
+            img.onerror = () => resolve(null);
+            img.src = url;
+        });
+    }
+
+    async function preloadAllPhotos() {
+        await Promise.all(SCENES.flatMap(s => s.photos.map(loadImg)));
+        drawFrame(getSceneStart(previewSceneIdx) + 0.8);
+        document.getElementById('statusText').textContent = "Đã tải xong ảnh nền thật cho cả 5 cảnh.";
+    }
+
+    function getScenePhoto(index) {
+        if (customSceneImages.has(index)) return customSceneImages.get(index);
+        const s = SCENES[index];
+        const off = scenePhotoOffsets.get(index) || 0;
+        const url = s.photos[off % s.photos.length];
+        return imageCache.get(url) || null;
+    }
+
+    function stepEditScene(delta) {
+        if (isRunning) return;
+        previewSceneIdx = (previewSceneIdx + delta + SCENES.length) % SCENES.length;
+        document.getElementById('sceneBadge').textContent = `Cảnh ${previewSceneIdx + 1} / ${SCENES.length}`;
+        drawFrame(getSceneStart(previewSceneIdx) + 0.8);
+    }
+
+    async function cycleScenePhoto() {
+        customSceneImages.delete(previewSceneIdx);
+        const nextOff = (scenePhotoOffsets.get(previewSceneIdx) || 0) + 1;
+        scenePhotoOffsets.set(previewSceneIdx, nextOff);
+        const s = SCENES[previewSceneIdx];
+        await loadImg(s.photos[nextOff % s.photos.length]);
+        drawFrame(getSceneStart(previewSceneIdx) + 0.8);
+    }
+
+    function uploadScenePhoto(event) {
         const file = event.target.files && event.target.files[0];
         if (!file) return;
-        const arrBuf = await file.arrayBuffer();
+        const reader = new FileReader();
+        reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+                customSceneImages.set(previewSceneIdx, img);
+                drawFrame(getSceneStart(previewSceneIdx) + 0.8);
+                document.getElementById('statusText').textContent = `Đã gắn ảnh riêng cho Cảnh ${previewSceneIdx + 1}.`;
+            };
+            img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+        event.target.value = "";
+    }
+
+    // --- PCM -> WAV helper for Gemini TTS ---
+    function pcmBase64ToWavArrayBuffer(b64, sampleRate = 24000) {
+        const bin = atob(b64);
+        const pcmLen = bin.length;
+        const buffer = new ArrayBuffer(44 + pcmLen);
+        const view = new DataView(buffer);
+        const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + pcmLen, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, pcmLen, true);
+        for (let i = 0; i < pcmLen; i++) view.setUint8(44 + i, bin.charCodeAt(i));
+        return buffer;
+    }
+
+    async function generateGeminiTTS() {
+        const keyInput = document.getElementById('geminiKeyInput');
+        const apiKey = keyInput.value.trim();
+        if (!apiKey) {
+            document.getElementById('statusText').textContent = "Hãy dán GEMINI_API_KEY của bạn vào ô bên phải trước.";
+            keyInput.focus();
+            return;
+        }
+        localStorage.setItem('attp_gemini_tts_key', apiKey);
+        const voiceName = document.getElementById('geminiVoiceSelect').value;
+        const fullScript = "Đọc bằng giọng biên tập viên thời sự tiếng Việt, rõ chữ, tự nhiên, tốc độ dứt khoát:\n\n" +
+            SCENES.map(s => s.voice.trim()).join(" ");
+
+        const btn = document.getElementById('genTtsBtn');
+        btn.disabled = true;
+        btn.textContent = "Đang tạo giọng...";
+        document.getElementById('statusText').textContent = `Đang gọi Gemini TTS (${voiceName})...`;
+
+        try {
+            const resp = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(apiKey)}`,
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: fullScript }] }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName }
+                                }
+                            }
+                        }
+                    })
+                }
+            );
+            const json = await resp.json();
+            if (!resp.ok) {
+                throw new Error(json?.error?.message || `HTTP ${resp.status}`);
+            }
+            const audioB64 = json?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+            if (!audioB64) throw new Error("Gemini không trả về dữ liệu âm thanh.");
+
+            const wavBuf = pcmBase64ToWavArrayBuffer(audioB64, 24000);
+            await loadVoiceArrayBuffer(wavBuf, `Gemini TTS (${voiceName})`);
+        } catch (err) {
+            document.getElementById('statusText').textContent = "Lỗi Gemini TTS: " + err.message;
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "Tạo giọng Gemini TTS";
+        }
+    }
+
+    async function loadVoiceArrayBuffer(arrBuf, labelName) {
         const tmpCtx = new (window.AudioContext || window.webkitAudioContext)();
         try {
             const decoded = await tmpCtx.decodeAudioData(arrBuf.slice(0));
             uploadedVoiceArrayBuffer = arrBuf;
-            uploadedVoiceName = file.name;
-            uploadedVoiceDuration = decoded.duration;
-            // Tự chia đều thời lượng 5 cảnh khớp với độ dài file giọng AI
-            const totalTarget = Math.max(10, Math.ceil(decoded.duration + 1));
+            uploadedVoiceName = labelName;
+            const totalTarget = Math.max(12, Math.ceil(decoded.duration + 1));
             const baseSum = SCENES.reduce((a, s) => a + s.duration, 0);
             SCENES.forEach(s => {
                 s.duration = Math.max(2, Math.round((s.duration / baseSum) * totalTarget * 10) / 10);
             });
             renderVoiceList();
-            document.getElementById('voiceFileStatus').innerHTML = `Giọng AI đã nạp: <strong style="color:#10b981;">${file.name} (${decoded.duration.toFixed(1)}s)</strong>`;
-            document.getElementById('statusText').textContent = `Đã nạp ${file.name}. Bấm "Xem thử" hoặc "Xuất Video" để trộn giọng AI + nhạc nền!`;
-        } catch (e) {
-            document.getElementById('statusText').textContent = "Không đọc được file âm thanh này. Hãy chọn file .mp3 hoặc .wav hợp lệ.";
+            document.getElementById('voiceFileStatus').innerHTML = `Giọng AI đã nạp: <strong style="color:#10b981;">${labelName} (${decoded.duration.toFixed(1)}s)</strong>`;
+            document.getElementById('statusText').textContent = `Đã tạo xong ${labelName}! Bấm "Xem thử kèm âm thanh" để nghe ngay.`;
         } finally {
             tmpCtx.close().catch(() => {});
+        }
+    }
+
+    async function handleVoiceFile(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        try {
+            const arrBuf = await file.arrayBuffer();
+            await loadVoiceArrayBuffer(arrBuf, file.name);
+        } catch (e) {
+            document.getElementById('statusText').textContent = "Không đọc được file âm thanh này. Hãy chọn file .mp3 hoặc .wav hợp lệ.";
         }
         event.target.value = "";
     }
 
     function buildUI() {
+        const savedKey = localStorage.getItem('attp_gemini_tts_key');
+        if (savedKey) document.getElementById('geminiKeyInput').value = savedKey;
+
         const host = document.getElementById('sceneEditor');
         host.innerHTML = SCENES.map((s, idx) => `
             <div class="scene-row">
                 <label>Cảnh ${idx + 1} (${s.duration}s) — ${s.tag}</label>
-                <input type="text" value="${s.headline.replace(/"/g, '&quot;')}" oninput="SCENES[${idx}].headline = this.value; drawFrame(getSceneStart(${idx}) + 1);">
-                <textarea rows="2" oninput="SCENES[${idx}].sub = this.value; drawFrame(getSceneStart(${idx}) + 1);">${s.sub}</textarea>
-                <textarea rows="2" placeholder="Lời thoại đọc cảnh này..." oninput="SCENES[${idx}].voice = this.value; renderVoiceList();">${s.voice}</textarea>
+                <input type="text" value="${s.headline.replace(/"/g, '&quot;')}" oninput="SCENES[${idx}].headline = this.value; previewSceneIdx=${idx}; document.getElementById('sceneBadge').textContent='Cảnh ${idx+1} / ${SCENES.length}'; drawFrame(getSceneStart(${idx}) + 0.8);">
+                <textarea rows="2" oninput="SCENES[${idx}].sub = this.value; drawFrame(getSceneStart(${idx}) + 0.8);">${s.sub}</textarea>
+                <textarea rows="2" oninput="SCENES[${idx}].voice = this.value; renderVoiceList();">${s.voice}</textarea>
             </div>
         `).join('');
         renderVoiceList();
@@ -387,8 +613,8 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
     function renderVoiceList(activeIdx = -1) {
         const ol = document.getElementById('voiceList');
         ol.innerHTML = SCENES.map((s, i) => {
-            const start = getSceneStart(i);
-            const end = start + s.duration;
+            const start = Math.round(getSceneStart(i));
+            const end = Math.round(start + s.duration);
             return `<li class="${i === activeIdx ? 'active-cue' : ''}">[${String(start).padStart(2,'0')}s – ${String(end).padStart(2,'0')}s] ${s.voice}</li>`;
         }).join('');
     }
@@ -411,13 +637,11 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
         return { scene: SCENES[0], index: 0, localT: 0 };
     }
 
-    // --- SIGNATURE BGM: "ATTP News Pulse" (108 BPM) — Cố định 1 bản nhạc báo chí hiện đại, ấn tượng, sạch bản quyền ---
     function startSignatureBGM(audioCtx, destNode, duckForVoice = false) {
         const master = audioCtx.createGain();
-        master.gain.value = duckForVoice ? 0.22 : 0.55;
+        master.gain.value = duckForVoice ? 0.20 : 0.52;
         master.connect(destNode);
         if (destNode !== audioCtx.destination) {
-            // Cũng phát nhỏ ra loa để người đọc cảm nhịp khi thu âm
             const monitor = audioCtx.createGain();
             monitor.gain.value = duckForVoice ? 0.14 : 0.4;
             master.connect(monitor);
@@ -425,8 +649,8 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
         }
 
         const bpm = 108;
-        const stepSec = (60 / bpm) / 2; // 8th note
-        const bassProg = [55.0, 55.0, 65.41, 65.41, 73.42, 73.42, 61.74, 61.74]; // A1, C2, D2, B1
+        const stepSec = (60 / bpm) / 2;
+        const bassProg = [55.0, 55.0, 65.41, 65.41, 73.42, 73.42, 61.74, 61.74];
         const arpNotes = [220, 261.63, 329.63, 392.0, 261.63, 329.63, 440, 392.0];
         let step = 0;
 
@@ -435,7 +659,6 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
             const now = audioCtx.currentTime;
             const barIdx = Math.floor(step / 8) % bassProg.length;
 
-            // 1. Deep News Kick on beats 0, 4, 6
             if (step % 8 === 0 || step % 8 === 4 || step % 8 === 6) {
                 const osc = audioCtx.createOscillator();
                 const g = audioCtx.createGain();
@@ -444,13 +667,9 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
                 osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
                 g.gain.setValueAtTime(0.55, now);
                 g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-                osc.connect(g);
-                g.connect(master);
-                osc.start(now);
-                osc.stop(now + 0.2);
+                osc.connect(g); g.connect(master);
+                osc.start(now); osc.stop(now + 0.2);
             }
-
-            // 2. Crisp documentary hi-hat tick
             if (step % 2 === 1) {
                 const bufSize = Math.floor(audioCtx.sampleRate * 0.035);
                 const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
@@ -459,17 +678,11 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
                 const noise = audioCtx.createBufferSource();
                 noise.buffer = buf;
                 const hp = audioCtx.createBiquadFilter();
-                hp.type = 'highpass';
-                hp.frequency.value = 6500;
-                const g = audioCtx.createGain();
-                g.gain.value = 0.09;
-                noise.connect(hp);
-                hp.connect(g);
-                g.connect(master);
+                hp.type = 'highpass'; hp.frequency.value = 6500;
+                const g = audioCtx.createGain(); g.gain.value = 0.09;
+                noise.connect(hp); hp.connect(g); g.connect(master);
                 noise.start(now);
             }
-
-            // 3. Warm pulsing synth bass
             if (step % 2 === 0) {
                 const bass = audioCtx.createOscillator();
                 const filter = audioCtx.createBiquadFilter();
@@ -481,30 +694,46 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
                 filter.frequency.exponentialRampToValueAtTime(140, now + stepSec * 1.4);
                 g.gain.setValueAtTime(0.24, now);
                 g.gain.exponentialRampToValueAtTime(0.001, now + stepSec * 1.6);
-                bass.connect(filter);
-                filter.connect(g);
-                g.connect(master);
-                bass.start(now);
-                bass.stop(now + stepSec * 1.7);
+                bass.connect(filter); filter.connect(g); g.connect(master);
+                bass.start(now); bass.stop(now + stepSec * 1.7);
             }
-
-            // 4. Subtle investigative pluck melody
             const pluck = audioCtx.createOscillator();
             const pg = audioCtx.createGain();
             pluck.type = 'triangle';
             pluck.frequency.setValueAtTime(arpNotes[step % arpNotes.length], now);
             pg.gain.setValueAtTime(0.11, now);
             pg.gain.exponentialRampToValueAtTime(0.001, now + stepSec * 0.9);
-            pluck.connect(pg);
-            pg.connect(master);
-            pluck.start(now);
-            pluck.stop(now + stepSec);
-
+            pluck.connect(pg); pg.connect(master);
+            pluck.start(now); pluck.stop(now + stepSec);
             step++;
         }
-
         scheduleStep();
         bgmTimer = setInterval(scheduleStep, stepSec * 1000);
+    }
+
+    function drawImageCoverZoom(img, W, H, zoom = 1.0) {
+        if (!img || !img.naturalWidth) {
+            const g = ctx.createLinearGradient(0, 0, W, H);
+            g.addColorStop(0, "#111827"); g.addColorStop(1, "#0b1324");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+            return;
+        }
+        const imgRatio = img.naturalWidth / img.naturalHeight;
+        const canRatio = W / H;
+        let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+        if (imgRatio > canRatio) {
+            sw = img.naturalHeight * canRatio;
+            sx = (img.naturalWidth - sw) / 2;
+        } else {
+            sh = img.naturalWidth / canRatio;
+            sy = (img.naturalHeight - sh) / 2;
+        }
+        const zW = sw / zoom;
+        const zH = sh / zoom;
+        sx += (sw - zW) / 2;
+        sy += (sh - zH) / 2;
+        ctx.drawImage(img, sx, sy, zW, zH, 0, 0, W, H);
     }
 
     function wrapLines(context, text, maxWidth) {
@@ -543,108 +772,128 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
         const total = getTotalDuration();
         const { scene, index, localT } = getSceneAt(t);
 
-        const grad = ctx.createLinearGradient(0, 0, W, H);
-        grad.addColorStop(0, "#071324");
-        grad.addColorStop(0.55, "#0d2342");
-        grad.addColorStop(1, "#09192f");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
+        // 1. Full-bleed real photo with subtle cinematic Ken Burns zoom
+        const zoom = 1.0 + Math.min(1, localT / Math.max(1, scene.duration)) * 0.08;
+        drawImageCoverZoom(getScenePhoto(index), W, H, zoom);
 
-        const pulse = Math.sin(t * 3.6) * 35;
-        const radial = ctx.createRadialGradient(W * 0.8, 360, 40, W * 0.8, 360, 520 + pulse);
-        radial.addColorStop(0, scene.accent + "44");
-        radial.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = radial;
-        ctx.fillRect(0, 0, W, H);
+        // 2. Top & bottom dark broadcast gradients so text pops off the photo
+        const topGrad = ctx.createLinearGradient(0, 0, 0, 320);
+        topGrad.addColorStop(0, "rgba(0, 0, 0, 0.82)");
+        topGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(0, 0, W, 320);
 
-        // Top story bars
+        const botGrad = ctx.createLinearGradient(0, 420, 0, H);
+        botGrad.addColorStop(0, "rgba(0, 0, 0, 0.08)");
+        botGrad.addColorStop(0.32, "rgba(6, 12, 24, 0.72)");
+        botGrad.addColorStop(1, "rgba(6, 12, 24, 0.96)");
+        ctx.fillStyle = botGrad;
+        ctx.fillRect(0, 420, W, H - 420);
+
+        // 3. Top story progress bars
         const barGap = 14;
-        const barW = (W - 160 - barGap * (SCENES.length - 1)) / SCENES.length;
+        const barW = (W - 140 - barGap * (SCENES.length - 1)) / SCENES.length;
         for (let i = 0; i < SCENES.length; i++) {
-            const bx = 80 + i * (barW + barGap);
-            ctx.fillStyle = "rgba(255,255,255,0.18)";
-            roundRect(ctx, bx, 88, barW, 10, 5);
+            const bx = 70 + i * (barW + barGap);
+            ctx.fillStyle = "rgba(255,255,255,0.28)";
+            roundRect(ctx, bx, 68, barW, 9, 5);
             ctx.fill();
             let ratio = i < index ? 1 : (i === index ? Math.min(1, localT / scene.duration) : 0);
             if (ratio > 0) {
                 ctx.fillStyle = "#ffffff";
-                roundRect(ctx, bx, 88, barW * ratio, 10, 5);
+                roundRect(ctx, bx, 68, barW * ratio, 9, 5);
                 ctx.fill();
             }
         }
 
-        ctx.fillStyle = "#93c5fd";
+        // Top Brand + Logo
+        if (logoImg.complete && logoImg.naturalWidth > 0) {
+            ctx.fillStyle = "#ffffff";
+            roundRect(ctx, 70, 108, 60, 60, 12);
+            ctx.fill();
+            ctx.drawImage(logoImg, 76, 114, 48, 48);
+        }
+        ctx.fillStyle = "#ffffff";
         ctx.font = "800 30px 'Be Vietnam Pro', sans-serif";
-        ctx.fillText("BẢN TIN PHÁP LUẬT ATTP", 84, 168);
+        ctx.fillText("BẢN TIN PHÁP LUẬT ATTP", 146, 148);
 
-        const ease = Math.min(1, localT / 0.42);
-        const slideY = (1 - Math.pow(ease, 0.5)) * 42;
+        // 4. Glass News Card over lower half of the real photo
+        const ease = Math.min(1, localT / 0.38);
+        const slideY = (1 - Math.pow(ease, 0.5)) * 36;
         ctx.save();
-        ctx.globalAlpha = Math.min(1, localT / 0.28 + 0.15);
+        ctx.globalAlpha = Math.min(1, localT / 0.25 + 0.15);
         ctx.translate(0, slideY);
 
-        ctx.font = "800 29px 'Be Vietnam Pro', sans-serif";
-        const tagW = ctx.measureText(scene.tag).width + 60;
+        ctx.font = "900 28px 'Be Vietnam Pro', sans-serif";
+        const tagW = ctx.measureText(scene.tag).width + 52;
         ctx.fillStyle = scene.accent;
-        roundRect(ctx, 84, 340, tagW, 64, 14);
+        roundRect(ctx, 70, 620, tagW, 58, 12);
         ctx.fill();
         ctx.fillStyle = "#ffffff";
-        ctx.fillText(scene.tag, 114, 383);
+        ctx.fillText(scene.tag, 96, 659);
 
-        ctx.fillStyle = "rgba(15, 29, 53, 0.88)";
-        ctx.strokeStyle = scene.accent;
-        ctx.lineWidth = 4;
-        roundRect(ctx, 76, 444, W - 152, 860, 34);
+        // Bold Headline directly on dark glass
+        ctx.fillStyle = "rgba(8, 16, 30, 0.78)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+        ctx.lineWidth = 2;
+        roundRect(ctx, 64, 704, W - 128, 610, 30);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = "#ffffff";
-        ctx.font = "900 70px 'Be Vietnam Pro', sans-serif";
-        const headLines = wrapLines(ctx, scene.headline, W - 260);
-        let cursorY = 568;
+        ctx.font = "900 66px 'Be Vietnam Pro', sans-serif";
+        const headLines = wrapLines(ctx, scene.headline, W - 220);
+        let cursorY = 812;
         headLines.forEach(line => {
-            ctx.fillText(line, 130, cursorY);
-            cursorY += 88;
+            ctx.fillText(line, 110, cursorY);
+            cursorY += 82;
         });
 
-        ctx.fillStyle = scene.accent;
-        roundRect(ctx, 130, cursorY - 24, 150, 10, 5);
+        ctx.fillStyle = "#facc15";
+        roundRect(ctx, 110, cursorY - 22, 140, 8, 4);
         ctx.fill();
 
         ctx.fillStyle = "#e2e8f0";
-        ctx.font = "600 44px 'Be Vietnam Pro', sans-serif";
-        const subLines = wrapLines(ctx, scene.sub, W - 260);
-        let subY = cursorY + 62;
+        ctx.font = "600 40px 'Be Vietnam Pro', sans-serif";
+        const subLines = wrapLines(ctx, scene.sub, W - 220);
+        let subY = cursorY + 52;
         subLines.forEach(line => {
-            ctx.fillText(line, 130, subY);
-            subY += 64;
+            ctx.fillText(line, 110, subY);
+            subY += 56;
         });
 
-        ctx.fillStyle = "rgba(255,255,255,0.1)";
-        roundRect(ctx, 130, 1175, W - 260, 82, 18);
+        ctx.fillStyle = "rgba(255,255,255,0.12)";
+        roundRect(ctx, 110, 1210, W - 220, 70, 16);
         ctx.fill();
-        ctx.fillStyle = "#fbbf24";
-        ctx.font = "700 34px 'Be Vietnam Pro', sans-serif";
-        ctx.fillText("Căn cứ: " + scene.badge, 160, 1228);
+        ctx.fillStyle = "#fde047";
+        ctx.font = "700 30px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Căn cứ: " + scene.badge, 136, 1256);
 
         ctx.restore();
 
-        // Subtitle bar (hiển thị đúng câu thuyết minh ở dưới)
-        ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
-        roundRect(ctx, 76, 1380, W - 152, 260, 24);
+        // 5. Subtitle bar (Voiceover)
+        ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
+        roundRect(ctx, 64, 1356, W - 128, 250, 22);
         ctx.fill();
         ctx.fillStyle = "#fde047";
-        ctx.font = "700 38px 'Be Vietnam Pro', sans-serif";
-        const vLines = wrapLines(ctx, scene.voice, W - 220).slice(0, 4);
-        let vy = 1445;
+        ctx.font = "700 35px 'Be Vietnam Pro', sans-serif";
+        const vLines = wrapLines(ctx, scene.voice, W - 196).slice(0, 4);
+        let vy = 1418;
         vLines.forEach(vl => {
-            ctx.fillText(vl, 110, vy);
-            vy += 54;
+            ctx.fillText(vl, 98, vy);
+            vy += 50;
         });
 
-        ctx.fillStyle = "rgba(255,255,255,0.78)";
-        ctx.font = "600 30px 'Be Vietnam Pro', sans-serif";
-        ctx.fillText("Nguyễn Công Minh • Pháp lý Công bố & ISO/HACCP • 083 7022003", 84, 1790);
+        // 6. Clean, Centered Author Footer — NEVER clipped on left or right!
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 30px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Nguyễn Công Minh  •  Zalo / SĐT: 083 7022003", W / 2, 1738);
+        ctx.fillStyle = "#93c5fd";
+        ctx.font = "600 26px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Pháp lý Hồ sơ Công bố  •  Rà soát Nhãn  •  ISO & HACCP", W / 2, 1786);
+        ctx.restore();
 
         ctx.fillStyle = scene.accent;
         ctx.fillRect(0, H - 14, W * Math.min(1, t / total), 14);
@@ -655,14 +904,8 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
         if (animId) cancelAnimationFrame(animId);
         if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
         if (activeRecorder && activeRecorder.state === 'recording') activeRecorder.stop();
-        if (activeMicStream) {
-            activeMicStream.getTracks().forEach(tr => tr.stop());
-            activeMicStream = null;
-        }
-        if (activeAudioCtx) {
-            activeAudioCtx.close().catch(() => {});
-            activeAudioCtx = null;
-        }
+        if (activeMicStream) { activeMicStream.getTracks().forEach(tr => tr.stop()); activeMicStream = null; }
+        if (activeAudioCtx) { activeAudioCtx.close().catch(() => {}); activeAudioCtx = null; }
         setButtonsDisabled(false);
     }
 
@@ -687,9 +930,8 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
                 const vSrc = audioCtx.createBufferSource();
                 vSrc.buffer = decoded;
                 const vGain = audioCtx.createGain();
-                vGain.gain.value = 1.15;
-                vSrc.connect(vGain);
-                vGain.connect(audioCtx.destination);
+                vGain.gain.value = 1.2;
+                vSrc.connect(vGain); vGain.connect(audioCtx.destination);
                 vSrc.start(audioCtx.currentTime);
             } catch (_) {}
         }
@@ -697,13 +939,15 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
         const total = getTotalDuration();
         const start = performance.now();
         document.getElementById('statusText').textContent = hasVoiceFile
-            ? `Đang phát thử giọng AI (${uploadedVoiceName}) + nhạc nền cố định...`
+            ? `Đang phát thử giọng ${uploadedVoiceName} + nhạc nền cố định...`
             : "Đang phát thử kèm nhạc nền cố định...";
 
         function loop(now) {
             if (!isRunning) return;
             const elapsed = (now - start) / 1000;
             const { scene, index } = getSceneAt(elapsed);
+            previewSceneIdx = index;
+            document.getElementById('sceneBadge').textContent = `Cảnh ${index + 1} / ${SCENES.length}`;
             document.getElementById('teleprompter').textContent = scene.voice;
             renderVoiceList(index);
             if (elapsed >= total) {
@@ -735,8 +979,7 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
                 const micSource = audioCtx.createMediaStreamSource(micStream);
                 const micGain = audioCtx.createGain();
                 micGain.gain.value = 1.25;
-                micSource.connect(micGain);
-                micGain.connect(audioDest);
+                micSource.connect(micGain); micGain.connect(audioDest);
             } catch (err) {
                 stopAll();
                 document.getElementById('statusText').textContent = "Không mở được Micro (hãy bấm Cho phép Micro trên trình duyệt).";
@@ -748,7 +991,7 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
                 const vSrc = audioCtx.createBufferSource();
                 vSrc.buffer = decoded;
                 const vGain = audioCtx.createGain();
-                vGain.gain.value = 1.2;
+                vGain.gain.value = 1.25;
                 vSrc.connect(vGain);
                 vGain.connect(audioDest);
                 vGain.connect(audioCtx.destination);
@@ -768,11 +1011,7 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
             ...audioDest.stream.getAudioTracks()
         ]);
 
-        const mimeCandidates = [
-            'video/webm;codecs=vp9,opus',
-            'video/webm;codecs=vp8,opus',
-            'video/webm'
-        ];
+        const mimeCandidates = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
         const mimeType = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
         const recorder = new MediaRecorder(combinedStream, mimeType ? { mimeType, videoBitsPerSecond: 6000000 } : {});
         activeRecorder = recorder;
@@ -789,9 +1028,7 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
             a.href = url;
             a.download = (withMic || withVoiceFile) ? 'attp_video_thuyet_minh_1080p.webm' : 'attp_video_nhac_nen_1080p.webm';
             a.click();
-            document.getElementById('statusText').textContent = withVoiceFile
-                ? "Đã xuất xong video 1080p trộn giọng AI + nhạc nền cố định!"
-                : (withMic ? "Đã xuất xong video kèm giọng thuyết minh + nhạc nền cố định!" : "Đã xuất xong video kèm nhạc nền cố định!");
+            document.getElementById('statusText').textContent = "Đã xuất xong file video 1080p!";
         };
 
         recorder.start();
@@ -802,10 +1039,11 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
             if (!isRunning) return;
             const elapsed = (now - start) / 1000;
             const { scene, index } = getSceneAt(elapsed);
+            previewSceneIdx = index;
+            document.getElementById('sceneBadge').textContent = `Cảnh ${index + 1} / ${SCENES.length}`;
             document.getElementById('teleprompter').textContent = scene.voice;
             renderVoiceList(index);
-            document.getElementById('statusText').textContent = (withVoiceFile ? "Đang trộn giọng AI + nhạc nền: " : (withMic ? "Đang thu âm & ghi hình: " : "Đang xuất video + nhạc: ")) + `${Math.min(Math.round(total), Math.round(elapsed))}/${Math.round(total)}s`;
-
+            document.getElementById('statusText').textContent = `Đang xuất video 1080p: ${Math.min(Math.round(total), Math.round(elapsed))}/${Math.round(total)}s`;
             if (elapsed >= total) {
                 drawFrame(total - 0.05);
                 stopAll();
@@ -824,8 +1062,9 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
         document.getElementById('statusText').textContent = "Đã copy Caption vào clipboard.";
     }
 
+    logoImg.onload = () => drawFrame(getSceneStart(previewSceneIdx) + 0.8);
     buildUI();
-    document.fonts.ready.then(() => drawFrame(0.6));
+    document.fonts.ready.then(() => preloadAllPhotos());
 </script>
 </body>
 </html>
