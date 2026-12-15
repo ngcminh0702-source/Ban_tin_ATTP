@@ -230,6 +230,55 @@
         }
         .voice-list li { margin-bottom: 6px; }
         .voice-list li.active-cue { color: #fde047; font-weight: 700; }
+        .scene-head-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+        .dur-ctrl {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            color: #cbd5e1;
+        }
+        .dur-input {
+            width: 64px !important;
+            margin-bottom: 0 !important;
+            padding: 4px 6px !important;
+            text-align: center;
+            font-weight: 700;
+            color: #fbbf24 !important;
+        }
+        .suggest-chip {
+            background: rgba(59, 130, 246, 0.18);
+            color: #93c5fd;
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            flex: none;
+        }
+        .suggest-chip:hover { background: rgba(59, 130, 246, 0.32); color: #fff; }
+        .timing-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: var(--panel-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 12px;
+            margin-bottom: 10px;
+            font-size: 12.2px;
+            color: #cbd5e1;
+        }
         .scene-editor { display: grid; gap: 9px; }
         .scene-row {
             background: var(--panel-2);
@@ -350,7 +399,14 @@
         </div>
 
         <div class="box">
-            <h2>Chỉnh nội dung 5 cảnh (Mỗi cảnh có ảnh nền thật riêng)</h2>
+            <h2>Chỉnh nội dung &amp; Thời lượng từng cảnh (Tự đề xuất theo độ dài lời thoại)</h2>
+            <div class="timing-toolbar">
+                <span id="totalTimingInfo">Tổng thời lượng: <strong>38.0s</strong></span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="suggest-chip" onclick="applyAllSuggestedDurations()">Áp dụng thời gian đề xuất (theo lời)</button>
+                    <button type="button" class="suggest-chip" onclick="fitDurationsToActiveAudio()">Khớp theo file giọng đang chọn</button>
+                </div>
+            </div>
             <div id="sceneEditor" class="scene-editor"></div>
         </div>
 
@@ -493,13 +549,96 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
         }
     }
 
-    function syncSceneDurations(audioSec) {
-        const totalTarget = Math.max(12, Math.ceil(audioSec + 1));
-        const baseSum = SCENES.reduce((a, s) => a + s.duration, 0);
-        SCENES.forEach(s => {
-            s.duration = Math.max(2, Math.round((s.duration / baseSum) * totalTarget * 10) / 10);
+    function countWords(text) {
+        return String(text || "").trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    // Đề xuất thời lượng nói tiếng Việt chuẩn (~2.85 từ/giây + 0.8s chuyển cảnh)
+    function suggestDurationForVoice(voiceText) {
+        const words = countWords(voiceText);
+        if (!words) return 3.0;
+        const sec = Math.max(3.0, Math.round(((words / 2.85) + 0.8) * 2) / 2);
+        return sec;
+    }
+
+    function updateTimingSummary() {
+        const total = Math.round(getTotalDuration() * 10) / 10;
+        const slot = getActiveVoiceSlot();
+        let html = `Tổng thời lượng 5 cảnh: <strong style="color:#fbbf24;">${total.toFixed(1)}s</strong>`;
+        if (slot && slot.duration) {
+            const diff = Math.round((total - slot.duration) * 10) / 10;
+            const color = Math.abs(diff) <= 1.5 ? '#34d399' : '#fca5a5';
+            html += ` &nbsp;|&nbsp; File giọng đang chọn: <strong style="color:${color};">${slot.duration.toFixed(1)}s</strong>`;
+        }
+        const el = document.getElementById('totalTimingInfo');
+        if (el) el.innerHTML = html;
+    }
+
+    function onManualDurationChange(idx, rawVal) {
+        const val = parseFloat(rawVal);
+        if (!isNaN(val) && val >= 1 && val <= 90) {
+            SCENES[idx].duration = Math.round(val * 10) / 10;
+            renderVoiceList();
+            updateTimingSummary();
+        }
+    }
+
+    function onVoiceTextChange(idx, newVoice) {
+        SCENES[idx].voice = newVoice;
+        const sug = suggestDurationForVoice(newVoice);
+        const sugBtn = document.getElementById(`sugBtn_${idx}`);
+        if (sugBtn) {
+            sugBtn.textContent = `Đề xuất: ${sug.toFixed(1)}s (Áp dụng)`;
+        }
+        renderVoiceList();
+        drawFrame(getSceneStart(idx) + 0.8);
+    }
+
+    function applySuggestedDuration(idx) {
+        const sug = suggestDurationForVoice(SCENES[idx].voice);
+        SCENES[idx].duration = sug;
+        const inp = document.getElementById(`durInp_${idx}`);
+        if (inp) inp.value = sug.toFixed(1);
+        renderVoiceList();
+        updateTimingSummary();
+        document.getElementById('statusText').textContent = `Đã cập nhật Cảnh ${idx + 1} thành ${sug.toFixed(1)}s theo độ dài lời thoại.`;
+    }
+
+    function applyAllSuggestedDurations() {
+        SCENES.forEach((s, idx) => {
+            const sug = suggestDurationForVoice(s.voice);
+            s.duration = sug;
+            const inp = document.getElementById(`durInp_${idx}`);
+            if (inp) inp.value = sug.toFixed(1);
         });
         renderVoiceList();
+        updateTimingSummary();
+        document.getElementById('statusText').textContent = `Đã tự động căn thời lượng cả 5 cảnh theo số từ lời thoại (${getTotalDuration().toFixed(1)}s).`;
+    }
+
+    function fitDurationsToActiveAudio() {
+        const slot = getActiveVoiceSlot();
+        if (!slot || !slot.duration) {
+            document.getElementById('statusText').textContent = "Chưa có file giọng đang chọn để khớp thời lượng.";
+            return;
+        }
+        syncSceneDurations(slot.duration);
+        document.getElementById('statusText').textContent = `Đã chia tỷ lệ thời lượng 5 cảnh khớp với file giọng (${slot.duration.toFixed(1)}s).`;
+    }
+
+    function syncSceneDurations(audioSec) {
+        const totalTarget = Math.max(12, Math.round((audioSec + 0.8) * 10) / 10);
+        // Chia theo tỷ lệ số từ thực tế của từng cảnh để cảnh nói dài có nhiều thời gian hơn
+        const weights = SCENES.map(s => Math.max(5, countWords(s.voice)));
+        const weightSum = weights.reduce((a, b) => a + b, 0);
+        SCENES.forEach((s, idx) => {
+            const sec = Math.max(2.0, Math.round(((weights[idx] / weightSum) * totalTarget) * 2) / 2);
+            s.duration = sec;
+            const inp = document.getElementById(`durInp_${idx}`);
+            if (inp) inp.value = sec.toFixed(1);
+        });
+        renderVoiceList();
+        updateTimingSummary();
     }
 
     function loadImg(url) {
@@ -671,15 +810,27 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
         if (savedKey) document.getElementById('geminiKeyInput').value = savedKey;
 
         const host = document.getElementById('sceneEditor');
-        host.innerHTML = SCENES.map((s, idx) => `
+        host.innerHTML = SCENES.map((s, idx) => {
+            const sug = suggestDurationForVoice(s.voice);
+            return `
             <div class="scene-row">
-                <label>Cảnh ${idx + 1} (${s.duration}s) — ${s.tag}</label>
+                <div class="scene-head-row">
+                    <label style="margin:0;">Cảnh ${idx + 1} — ${s.tag}</label>
+                    <div class="dur-ctrl">
+                        <span>Thời lượng:</span>
+                        <input id="durInp_${idx}" class="dur-input" type="number" step="0.5" min="1" max="90" value="${s.duration.toFixed(1)}" oninput="onManualDurationChange(${idx}, this.value)">
+                        <span>giây</span>
+                        <button type="button" id="sugBtn_${idx}" class="suggest-chip" onclick="applySuggestedDuration(${idx})">Đề xuất: ${sug.toFixed(1)}s (Áp dụng)</button>
+                    </div>
+                </div>
                 <input type="text" value="${s.headline.replace(/"/g, '&quot;')}" oninput="SCENES[${idx}].headline = this.value; previewSceneIdx=${idx}; document.getElementById('sceneBadge').textContent='Cảnh ${idx+1} / ${SCENES.length}'; drawFrame(getSceneStart(${idx}) + 0.8);">
                 <textarea rows="2" oninput="SCENES[${idx}].sub = this.value; drawFrame(getSceneStart(${idx}) + 0.8);">${s.sub}</textarea>
-                <textarea rows="2" oninput="SCENES[${idx}].voice = this.value; renderVoiceList();">${s.voice}</textarea>
+                <textarea rows="2" placeholder="Sửa lời thoại sẽ tự tính lại thời gian đề xuất..." oninput="onVoiceTextChange(${idx}, this.value)">${s.voice}</textarea>
             </div>
-        `).join('');
+        `;
+        }).join('');
         renderVoiceList();
+        updateTimingSummary();
     }
 
     function renderVoiceList(activeIdx = -1) {
