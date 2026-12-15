@@ -39,8 +39,13 @@ Always cross-check against `legal_notes.json`:
 - **Xử phạt hành chính ATTP:** `Nghị định 115/2018/NĐ-CP` sửa đổi bởi `Nghị định 124/2021/NĐ-CP`.
 - **Phụ gia thực phẩm:** `Thông tư 24/2019/TT-BYT` & `Thông tư 17/2023/TT-BYT`.
 
-### 3. Author Voice & Services Signature
+### 3. Author Voice, Anti-AI-Emoji Rule & Services Signature
 - Persona: Practical, clear, objective Food Regulatory & ISO/HACCP consultant (no clickbait fear-mongering, no AI boilerplate).
+- **STRICT NO-EMOJI-SPAM RULE:** Do NOT use decorative AI emojis (`🚨`, `📌`, `👉`, `🔥`, `1️⃣`, `💬`, etc.) in Facebook, TikTok, or Threads copy. Write clean, natural Vietnamese like a real human specialist (use plain hyphens `-` or numbers `1.` instead of emoji bullets).
+- Platform-specific rules:
+  - **Facebook Album:** Put full value in the caption + photo album; remind user to drop the website/Checklist link in the **first comment** (avoid external link reach suppression).
+  - **TikTok Photo Mode:** Ultra-short 2–3 line caption, invite Save, point to Bio link, NEVER put phone/Zalo directly in TikTok caption (leave contact on the final slide or Bio).
+  - **Threads:** Short conversational 2–3 sentence take + 0 hashtag spam; put the website/Checklist link in a **self-reply** right underneath.
 - Contact signature (use consistently):
   - **Nguyễn Công Minh**
   - **4 dịch vụ:**

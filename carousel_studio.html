@@ -379,9 +379,16 @@
         </div>
 
         <div class="card">
-            <h2><span>3. Caption đăng Facebook &amp; TikTok (Tự động tạo theo tin đã chọn)</span></h2>
+            <h2>
+                <span>3. Caption sạch (Không spam icon AI) — Chọn đúng nền tảng</span>
+            </h2>
+            <div class="filter-bar" style="margin-bottom:9px;">
+                <button type="button" class="chip-btn active" onclick="setCaptionPlatform('fb', this)">Facebook Album</button>
+                <button type="button" class="chip-btn" onclick="setCaptionPlatform('tiktok', this)">TikTok Photo Mode</button>
+                <button type="button" class="chip-btn" onclick="setCaptionPlatform('threads', this)">Threads</button>
+            </div>
             <textarea id="captionBox" class="caption-box"></textarea>
-            <button type="button" class="copy-btn" onclick="copyCaption()">📋 Copy Caption</button>
+            <button type="button" class="copy-btn" onclick="copyCaption()">Copy Caption</button>
         </div>
     </div>
 </div>
@@ -449,6 +456,9 @@
     let slides = [];
     let currentSlideIdx = 0;
     let dateScope = 'recent';
+    let captionPlatform = 'fb';
+    let lastChosenArticles = [];
+    let lastCoverDate = "";
 
     function formatVnDate(raw, fallback = "") {
         const s = String(raw || "").trim();
@@ -617,19 +627,28 @@
         buildCaption(chosen, coverDate);
     }
 
+    function setCaptionPlatform(platform, btn) {
+        captionPlatform = platform;
+        btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        buildCaption(lastChosenArticles, lastCoverDate);
+    }
+
     function buildCaption(chosen, coverDate) {
+        lastChosenArticles = chosen;
+        lastCoverDate = coverDate;
         const bullets = chosen.map((a, i) => `${i + 1}. ${a.title}`).join('\n');
-        document.getElementById('captionBox').value = `🚨 CẬP NHẬT TIN NÓNG ATTP • NGÀY ${coverDate}
+        let text = "";
 
-Lướt ảnh xem nhanh ${chosen.length} tiêu điểm An toàn thực phẩm hôm nay:
-${bullets}
-
-📌 Xem phân tích chi tiết từng vụ việc & nhận miễn phí 3 bộ Checklist ATTP tại:
-👉 https://ngcminh0702-source.github.io/Ban_tin_ATTP/
-
-Cần hỗ trợ hồ sơ Tự công bố / Đăng ký công bố trong nước & nhập khẩu, Rà soát nhãn thực phẩm, ISO 22000, 9001, 14001, 45001, HACCP hay Hậu kiểm — nhắn Zalo: 083 7022003 nhé!
-
-#AnToanThucPham #ATTP #BanTinATTP #TinNongATTP #ISO22000 #HACCP #FnB`;
+        if (captionPlatform === 'fb') {
+            text = `Điểm tin An toàn thực phẩm ngày ${coverDate}\n\n${bullets}\n\nMình tóm gọn thành bộ ảnh trên để anh chị làm F&B, sản xuất thực phẩm và QA/QC lướt nhanh trong 30 giây. Chi tiết phân tích pháp lý từng tin và 3 bộ Checklist tự kiểm tra hồ sơ (Tự công bố, Nhãn thực phẩm theo NĐ 37/2026 & TT 30/2026, Hậu kiểm ISO/HACCP) mình để ở bình luận đầu tiên để bài đỡ bị bóp tương tác.\n\nAnh chị cần rà soát hồ sơ công bố trong nước/nhập khẩu, nhãn sản phẩm hay hệ thống ISO 22000, 9001, 14001, 45001, HACCP có thể nhắn trực tiếp qua Zalo 083 7022003.\n\n#AnToanThucPham #ATTP #FnB #ISO22000 #HACCP`;
+        } else if (captionPlatform === 'tiktok') {
+            text = `Cập nhật ${chosen.length} tin nóng An toàn thực phẩm ngày ${coverDate}. Lưu lại để đối chiếu nếu bạn đang làm F&B, thực phẩm hoặc QA/QC.\n\nBản tin chi tiết và 3 bộ Checklist tự kiểm tra miễn phí mình để ở link trang cá nhân.\n\n#antoanthucpham #attp #bantinattp #fnb #kiemsoatchatluong`;
+        } else {
+            const topOne = chosen[0] ? chosen[0].title : "tình hình an toàn thực phẩm hôm nay";
+            text = `Điểm tin ATTP sáng ${coverDate}: đáng chú ý nhất hôm nay là "${topOne}". Mình gom nhanh ${chosen.length} tin quan trọng trong bộ ảnh bên dưới cho anh em ngành thực phẩm và chủ quán F&B tiện theo dõi.\n\n(Mình để link đọc chi tiết và 3 bộ Checklist tự kiểm tra ở phần trả lời ngay bên dưới cho gọn bài.)`;
+        }
+        document.getElementById('captionBox').value = text;
     }
 
     function setRatio(w, h, btn) {
