@@ -106,6 +106,32 @@
             text-align: center;
         }
         .mini-btn:hover { border-color: #fbbf24; color: #fff; }
+        .voice-switch-row {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .vswitch-btn {
+            flex: 1;
+            background: var(--panel-2);
+            color: #94a3b8;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            padding: 8px 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .vswitch-btn.active {
+            background: #1e3a8a;
+            border-color: #60a5fa;
+            color: #ffffff;
+        }
+        .vswitch-btn.ready::after {
+            content: " ✓";
+            color: #34d399;
+        }
         .audio-bar {
             width: 100%;
             background: var(--panel-2);
@@ -277,9 +303,15 @@
             <input type="file" id="scenePhotoUpload" accept="image/*" style="display:none" onchange="uploadScenePhoto(event)">
         </div>
 
+        <div class="voice-switch-row">
+            <button type="button" id="useVbeeBtn" class="vswitch-btn active" onclick="selectVoiceSource('vbee')">1. Giọng VBee</button>
+            <button type="button" id="useGeminiBtn" class="vswitch-btn" onclick="selectVoiceSource('gemini')">2. Giọng Gemini</button>
+            <button type="button" id="useNoneBtn" class="vswitch-btn" onclick="selectVoiceSource('none')">Chỉ nhạc</button>
+        </div>
+
         <div class="audio-bar">
             Nhạc nền cố định: <strong>ATTP News Pulse (108 BPM • Sạch bản quyền)</strong><br>
-            <span id="voiceFileStatus" style="color:#94a3b8;">Giọng thuyết minh: Chưa tạo (dùng Gemini TTS bên phải hoặc nạp file VBee .mp3).</span>
+            <span id="voiceFileStatus" style="color:#94a3b8;">Đang chọn: <strong>Giọng VBee</strong> (bấm nút vàng bên dưới để nạp file .mp3 vừa tải).</span>
         </div>
 
         <div class="btn-stack">
@@ -287,8 +319,8 @@
                 <button id="playBtn" class="btn-play" onclick="startPreview()">Xem thử kèm âm thanh</button>
                 <button id="stopBtn" class="btn-stop" onclick="stopAll()">Dừng</button>
             </div>
-            <button id="recBgmBtn" class="btn-bgm" onclick="exportVideo('auto')">Xuất Video 1080p (Giọng AI + Nhạc nền cố định)</button>
-            <label class="btn-voice-file" for="voiceFileInput">Hoặc nạp file giọng VBee / ElevenLabs (.mp3 / .wav)</label>
+            <button id="recBgmBtn" class="btn-bgm" onclick="exportVideo('auto')">Xuất Video 1080p (Theo giọng đang chọn)</button>
+            <label class="btn-voice-file" for="voiceFileInput">Nạp file giọng VBee (.mp3 / .wav)</label>
             <input type="file" id="voiceFileInput" accept="audio/*" style="display:none" onchange="handleVoiceFile(event)">
             <button id="recMicBtn" class="btn-mic" onclick="exportVideo('mic')">Hoặc thu âm Micro trực tiếp &amp; Xuất Video</button>
         </div>
@@ -424,8 +456,51 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
     let activeMicStream = null;
     let activeRecorder = null;
     let bgmTimer = null;
-    let uploadedVoiceArrayBuffer = null;
-    let uploadedVoiceName = "";
+
+    // Lưu tách biệt 2 nguồn giọng để bấm chuyển so sánh trực tiếp
+    const voiceSlots = {
+        vbee: { buffer: null, name: "", duration: 0 },
+        gemini: { buffer: null, name: "", duration: 0 }
+    };
+    let selectedVoiceSource = 'vbee'; // 'vbee' | 'gemini' | 'none'
+
+    function getActiveVoiceSlot() {
+        if (selectedVoiceSource === 'none') return null;
+        const slot = voiceSlots[selectedVoiceSource];
+        return (slot && slot.buffer) ? slot : null;
+    }
+
+    function selectVoiceSource(source) {
+        selectedVoiceSource = source;
+        document.getElementById('useVbeeBtn').classList.toggle('active', source === 'vbee');
+        document.getElementById('useGeminiBtn').classList.toggle('active', source === 'gemini');
+        document.getElementById('useNoneBtn').classList.toggle('active', source === 'none');
+        document.getElementById('useVbeeBtn').classList.toggle('ready', !!voiceSlots.vbee.buffer);
+        document.getElementById('useGeminiBtn').classList.toggle('ready', !!voiceSlots.gemini.buffer);
+
+        const statusEl = document.getElementById('voiceFileStatus');
+        if (source === 'none') {
+            statusEl.innerHTML = `Đang chọn: <strong style="color:#93c5fd;">Chỉ nhạc nền cố định (không giọng đọc)</strong>.`;
+        } else {
+            const slot = voiceSlots[source];
+            const label = source === 'vbee' ? 'Giọng VBee' : 'Giọng Gemini TTS';
+            if (slot.buffer) {
+                syncSceneDurations(slot.duration);
+                statusEl.innerHTML = `Đang chọn: <strong style="color:#10b981;">${label} — ${slot.name} (${slot.duration.toFixed(1)}s)</strong>`;
+            } else {
+                statusEl.innerHTML = `Đang chọn: <strong>${label}</strong> <span style="color:#fca5a5;">(chưa nạp — ${source === 'vbee' ? 'bấm nút vàng nạp file .mp3' : 'bấm nút tím tạo giọng bên phải'})</span>`;
+            }
+        }
+    }
+
+    function syncSceneDurations(audioSec) {
+        const totalTarget = Math.max(12, Math.ceil(audioSec + 1));
+        const baseSum = SCENES.reduce((a, s) => a + s.duration, 0);
+        SCENES.forEach(s => {
+            s.duration = Math.max(2, Math.round((s.duration / baseSum) * totalTarget * 10) / 10);
+        });
+        renderVoiceList();
+    }
 
     function loadImg(url) {
         if (imageCache.has(url)) return Promise.resolve(imageCache.get(url));
@@ -554,7 +629,7 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
             if (!audioB64) throw new Error("Gemini không trả về dữ liệu âm thanh.");
 
             const wavBuf = pcmBase64ToWavArrayBuffer(audioB64, 24000);
-            await loadVoiceArrayBuffer(wavBuf, `Gemini TTS (${voiceName})`);
+            await loadVoiceArrayBuffer(wavBuf, `Gemini (${voiceName})`, 'gemini');
         } catch (err) {
             document.getElementById('statusText').textContent = "Lỗi Gemini TTS: " + err.message;
         } finally {
@@ -563,20 +638,17 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
         }
     }
 
-    async function loadVoiceArrayBuffer(arrBuf, labelName) {
+    async function loadVoiceArrayBuffer(arrBuf, labelName, slotKey) {
         const tmpCtx = new (window.AudioContext || window.webkitAudioContext)();
         try {
             const decoded = await tmpCtx.decodeAudioData(arrBuf.slice(0));
-            uploadedVoiceArrayBuffer = arrBuf;
-            uploadedVoiceName = labelName;
-            const totalTarget = Math.max(12, Math.ceil(decoded.duration + 1));
-            const baseSum = SCENES.reduce((a, s) => a + s.duration, 0);
-            SCENES.forEach(s => {
-                s.duration = Math.max(2, Math.round((s.duration / baseSum) * totalTarget * 10) / 10);
-            });
-            renderVoiceList();
-            document.getElementById('voiceFileStatus').innerHTML = `Giọng AI đã nạp: <strong style="color:#10b981;">${labelName} (${decoded.duration.toFixed(1)}s)</strong>`;
-            document.getElementById('statusText').textContent = `Đã tạo xong ${labelName}! Bấm "Xem thử kèm âm thanh" để nghe ngay.`;
+            voiceSlots[slotKey] = {
+                buffer: arrBuf,
+                name: labelName,
+                duration: decoded.duration
+            };
+            selectVoiceSource(slotKey);
+            document.getElementById('statusText').textContent = `Đã nạp ${labelName} (${decoded.duration.toFixed(1)}s). Bấm "Xem thử kèm âm thanh" để nghe!`;
         } finally {
             tmpCtx.close().catch(() => {});
         }
@@ -587,7 +659,7 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
         if (!file) return;
         try {
             const arrBuf = await file.arrayBuffer();
-            await loadVoiceArrayBuffer(arrBuf, file.name);
+            await loadVoiceArrayBuffer(arrBuf, file.name, 'vbee');
         } catch (e) {
             document.getElementById('statusText').textContent = "Không đọc được file âm thanh này. Hãy chọn file .mp3 hoặc .wav hợp lệ.";
         }
@@ -639,7 +711,7 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
 
     function startSignatureBGM(audioCtx, destNode, duckForVoice = false) {
         const master = audioCtx.createGain();
-        master.gain.value = duckForVoice ? 0.20 : 0.52;
+        master.gain.value = duckForVoice ? 0.14 : 0.48;
         master.connect(destNode);
         if (destNode !== audioCtx.destination) {
             const monitor = audioCtx.createGain();
@@ -921,16 +993,17 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
         setButtonsDisabled(true);
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         activeAudioCtx = audioCtx;
-        const hasVoiceFile = !!uploadedVoiceArrayBuffer;
+        const activeSlot = getActiveVoiceSlot();
+        const hasVoiceFile = !!activeSlot;
         startSignatureBGM(audioCtx, audioCtx.destination, hasVoiceFile);
 
         if (hasVoiceFile) {
             try {
-                const decoded = await audioCtx.decodeAudioData(uploadedVoiceArrayBuffer.slice(0));
+                const decoded = await audioCtx.decodeAudioData(activeSlot.buffer.slice(0));
                 const vSrc = audioCtx.createBufferSource();
                 vSrc.buffer = decoded;
                 const vGain = audioCtx.createGain();
-                vGain.gain.value = 1.2;
+                vGain.gain.value = 1.25;
                 vSrc.connect(vGain); vGain.connect(audioCtx.destination);
                 vSrc.start(audioCtx.currentTime);
             } catch (_) {}
@@ -939,8 +1012,8 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
         const total = getTotalDuration();
         const start = performance.now();
         document.getElementById('statusText').textContent = hasVoiceFile
-            ? `Đang phát thử giọng ${uploadedVoiceName} + nhạc nền cố định...`
-            : "Đang phát thử kèm nhạc nền cố định...";
+            ? `Đang phát thử ${activeSlot.name} + nhạc nền cố định...`
+            : "Đang phát thử chỉ nhạc nền cố định...";
 
         function loop(now) {
             if (!isRunning) return;
@@ -965,7 +1038,8 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
     async function exportVideo(mode) {
         stopAll();
         const withMic = mode === 'mic';
-        const withVoiceFile = !withMic && !!uploadedVoiceArrayBuffer;
+        const activeSlot = withMic ? null : getActiveVoiceSlot();
+        const withVoiceFile = !withMic && !!activeSlot;
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         activeAudioCtx = audioCtx;
         const audioDest = audioCtx.createMediaStreamDestination();
@@ -987,7 +1061,7 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
             }
         } else if (withVoiceFile) {
             try {
-                const decoded = await audioCtx.decodeAudioData(uploadedVoiceArrayBuffer.slice(0));
+                const decoded = await audioCtx.decodeAudioData(activeSlot.buffer.slice(0));
                 const vSrc = audioCtx.createBufferSource();
                 vSrc.buffer = decoded;
                 const vGain = audioCtx.createGain();
