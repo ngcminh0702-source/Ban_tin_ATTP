@@ -1,11 +1,28 @@
 {
-  "updated_at": "09:41 ngày 15/12/2026",
+  "updated_at": "13:03 ngày 15/12/2026",
   "models_used": [
     "gemini-3.1-flash-lite"
   ],
   "new_today": 1,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Thu hẹp khoảng cách số giữa các vùng trồng sầu riêng",
+      "summary": "Việc đẩy mạnh chuyển đổi số tại các vùng trồng sầu riêng tập trung đang tạo áp lực buộc doanh nghiệp phải hoàn thiện hệ thống dữ liệu số hóa để đáp ứng yêu cầu truy xuất nguồn gốc nông sản.\n\n**Điểm cốt lõi:** Chuyển đổi số trong vùng trồng sầu riêng không chỉ dừng ở quản lý sản lượng mà là yêu cầu bắt buộc để đồng bộ mã số vùng trồng, nhật ký canh tác điện tử và dữ liệu kiểm soát dư lượng thuốc bảo vệ thực vật, phục vụ xuất khẩu chính ngạch.\n\n**Góc nhìn thực chiến:** Doanh nghiệp thu mua và xuất khẩu cần ngay lập tức số hóa hồ sơ nhật ký canh tác và mã số vùng trồng để khớp nối với dữ liệu kiểm soát chất lượng đầu vào. Rủi ro lớn nhất là sự sai lệch giữa dữ liệu số hóa và thực tế kiểm nghiệm dư lượng tại cửa khẩu. Cần kiểm tra lại ma trận truy xuất nguồn gốc (Traceability Matrix) trong hệ thống ISO 22000 để đảm bảo tính liên thông dữ liệu từ vườn trồng đến cơ sở đóng gói, tránh tình trạng bị từ chối thông quan do hồ sơ điện tử không đồng bộ.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "thap",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Sầu riêng"
+      ],
+      "has_full_text": false,
+      "publisher": "Thông tấn xã Việt Nam (TTXVN)",
+      "link": "https://happyvietnam.vnanet.vn/vi/nghi-quyet-so-57-nqtw-thu-hep-khoang-cach-so-giua-cac-vung-trong-sau-rieng",
+      "pub_date": "13/12/2026",
+      "fetched_date": "15/12/2026"
+    },
     {
       "category": "Bộ NN & Môi trường",
       "title": "Ngưỡng dư lượng nông sản xuất khẩu vào EU có thể thấp hơn Việt Nam 1.000 lần",
