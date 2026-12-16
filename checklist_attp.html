@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +8,12 @@
     <link rel="icon" type="image/png" href="Logo%20IFT.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
     <style>
         :root {
-            --font-serif: "Lora", Georgia, serif;
+            --font-serif: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             --font-mono: "JetBrains Mono", ui-monospace, monospace;
             --navy: #0b1f3a;
@@ -28,6 +31,7 @@
             --warn-border: #fdba74;
             --spring: cubic-bezier(.34, 1.45, .64, 1);
         }
+
         [data-theme="dark"] {
             --bg: #0b1220;
             --card: #131d31;
@@ -38,18 +42,61 @@
             --warn-bg: rgba(234, 88, 12, 0.14);
             --warn-border: rgba(251, 146, 60, 0.38);
         }
+
         [data-theme="dark"] .back-link,
-        [data-theme="dark"] .selector-wrap { background: #131d31; color: #f1f5f9; border-color: #23324d; }
-        [data-theme="dark"] .tab-btn { background: #0f1829; color: #cbd5e1; border-color: #23324d; }
-        [data-theme="dark"] .tab-btn.active { background: #2563eb; border-color: #2563eb; color: #fff; }
-        [data-theme="dark"] .intro-note { color: #fed7aa; }
-        [data-theme="dark"] .section-title { color: #93c5fd; }
-        [data-theme="dark"] .section-head { border-bottom-color: #2b4166; }
-        [data-theme="dark"] .section-law { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
-        [data-theme="dark"] .check-item { background: #0f1829; border-color: #23324d; }
-        [data-theme="dark"] .check-item.checked { background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.45); }
-        [data-theme="dark"] .cta-footer { background: rgba(37, 99, 235, 0.14); border-color: rgba(96, 165, 250, 0.35); }
-        [data-theme="dark"] .cta-footer h3 { color: #f1f5f9; }
+        [data-theme="dark"] .selector-wrap {
+            background: #131d31;
+            color: #f1f5f9;
+            border-color: #23324d;
+        }
+
+        [data-theme="dark"] .tab-btn {
+            background: #0f1829;
+            color: #cbd5e1;
+            border-color: #23324d;
+        }
+
+        [data-theme="dark"] .tab-btn.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+        }
+
+        [data-theme="dark"] .intro-note {
+            color: #fed7aa;
+        }
+
+        [data-theme="dark"] .section-title {
+            color: #93c5fd;
+        }
+
+        [data-theme="dark"] .section-head {
+            border-bottom-color: #2b4166;
+        }
+
+        [data-theme="dark"] .section-law {
+            background: rgba(59, 130, 246, 0.18);
+            color: #93c5fd;
+        }
+
+        [data-theme="dark"] .check-item {
+            background: #0f1829;
+            border-color: #23324d;
+        }
+
+        [data-theme="dark"] .check-item.checked {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(52, 211, 153, 0.45);
+        }
+
+        [data-theme="dark"] .cta-footer {
+            background: rgba(37, 99, 235, 0.14);
+            border-color: rgba(96, 165, 250, 0.35);
+        }
+
+        [data-theme="dark"] .cta-footer h3 {
+            color: #f1f5f9;
+        }
 
         .toast-pill {
             position: fixed;
@@ -61,23 +108,32 @@
             z-index: 300;
             background: #0c2340;
             color: #ffffff;
-            border: 1px solid rgba(255,255,255,0.16);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             padding: 10px 18px;
             border-radius: 999px;
             font-size: 13.5px;
             font-weight: 600;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
             transition: opacity 0.22s ease, transform 0.22s ease;
             max-width: calc(100vw - 24px);
         }
-        .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        * { box-sizing: border-box; }
-        html, body {
+        .toast-pill.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
             width: 100%;
             max-width: 100%;
             overflow-x: clip;
         }
+
         body {
             margin: 0;
             padding: 18px 14px 48px;
@@ -97,12 +153,14 @@
             gap: 10px;
             flex-wrap: wrap;
         }
+
         .topbar-left {
             display: flex;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
         }
+
         .back-link {
             font-size: 13px;
             font-weight: 600;
@@ -113,6 +171,7 @@
             padding: 8px 13px;
             border-radius: 9px;
         }
+
         .score-pill {
             font-family: var(--font-mono);
             font-size: 12.5px;
@@ -123,6 +182,7 @@
             padding: 7px 13px;
             border-radius: 999px;
         }
+
         .btn-print {
             background: linear-gradient(145deg, var(--navy), var(--navy-2));
             color: #fff;
@@ -133,11 +193,17 @@
             font-weight: 600;
             font-family: inherit;
             cursor: pointer;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 8px 18px -10px rgba(11,31,58,0.5);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 18px -10px rgba(11, 31, 58, 0.5);
             transition: transform .4s var(--spring), opacity .2s;
         }
-        .btn-print:hover { opacity: 0.94; }
-        .btn-print:active { transform: scale(1.03, .92); }
+
+        .btn-print:hover {
+            opacity: 0.94;
+        }
+
+        .btn-print:active {
+            transform: scale(1.03, .92);
+        }
 
         /* 3-Checklist Selector Bar */
         .selector-wrap {
@@ -149,6 +215,7 @@
             padding: 12px 14px;
             box-shadow: 0 2px 8px rgba(12, 35, 64, 0.04);
         }
+
         .selector-label {
             font-size: 12px;
             font-weight: 700;
@@ -157,14 +224,19 @@
             letter-spacing: 0.4px;
             margin: 0 0 9px 0;
         }
+
         .tab-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 8px;
         }
+
         @media (max-width: 720px) {
-            .tab-grid { grid-template-columns: 1fr; }
+            .tab-grid {
+                grid-template-columns: 1fr;
+            }
         }
+
         .tab-btn {
             border: 1.5px solid var(--border);
             background: #f8fafc;
@@ -176,22 +248,26 @@
             cursor: pointer;
             transition: all 0.15s ease;
         }
+
         .tab-btn:hover {
             border-color: #93c5fd;
             background: #f0f7ff;
         }
+
         .tab-btn.active {
             background: var(--navy);
             border-color: var(--navy);
             color: #ffffff;
             box-shadow: 0 4px 12px rgba(12, 35, 64, 0.2);
         }
+
         .tab-title {
             display: block;
             font-size: 13px;
             font-weight: 800;
             margin-bottom: 2px;
         }
+
         .tab-sub {
             display: block;
             font-size: 11px;
@@ -208,16 +284,19 @@
             overflow: hidden;
             box-shadow: 0 12px 32px rgba(12, 35, 64, 0.08);
         }
+
         .doc-header {
             background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
             color: #fff;
             padding: 22px 26px 18px;
         }
+
         .doc-brand {
             display: flex;
             align-items: center;
             gap: 15px;
         }
+
         .doc-logo {
             width: 54px;
             height: 54px;
@@ -227,18 +306,20 @@
             padding: 5px;
             flex-shrink: 0;
         }
+
         .doc-tag {
             display: inline-block;
             font-size: 10.5px;
             font-weight: 700;
             letter-spacing: 0.6px;
             text-transform: uppercase;
-            background: rgba(255,255,255,0.16);
+            background: rgba(255, 255, 255, 0.16);
             color: #bae6fd;
             padding: 2px 9px;
             border-radius: 999px;
             margin-bottom: 6px;
         }
+
         .doc-header h1 {
             font-family: var(--font-serif);
             font-size: 21px;
@@ -246,11 +327,13 @@
             margin: 0 0 4px 0;
             line-height: 1.32;
         }
+
         .doc-header .doc-desc {
             font-size: 12.8px;
             color: #cbd5e1;
             margin: 0;
         }
+
         .author-strip {
             margin-top: 16px;
             padding-top: 12px;
@@ -261,15 +344,18 @@
             gap: 12px;
             flex-wrap: wrap;
         }
+
         .author-left {
             font-size: 12.5px;
             color: #dbeafe;
             line-height: 1.45;
         }
+
         .author-left strong {
             color: #ffffff;
             font-size: 13.8px;
         }
+
         .author-right {
             display: inline-flex;
             align-items: center;
@@ -287,6 +373,7 @@
         .doc-body {
             padding: 20px 26px 24px;
         }
+
         .intro-note {
             background: var(--warn-bg);
             border: 1px solid var(--warn-border);
@@ -302,7 +389,11 @@
             margin-bottom: 20px;
             break-inside: avoid;
         }
-        .section.hidden { display: none; }
+
+        .section.hidden {
+            display: none;
+        }
+
         .section-head {
             display: flex;
             justify-content: space-between;
@@ -313,6 +404,7 @@
             padding-bottom: 7px;
             margin-bottom: 12px;
         }
+
         .section-title {
             font-family: var(--font-serif);
             font-size: 16px;
@@ -320,6 +412,7 @@
             color: var(--navy);
             margin: 0;
         }
+
         .section-law {
             font-family: var(--font-mono);
             font-size: 11px;
@@ -329,6 +422,7 @@
             padding: 3px 9px;
             border-radius: 6px;
         }
+
         .check-list {
             list-style: none;
             padding: 0;
@@ -337,6 +431,7 @@
             flex-direction: column;
             gap: 8px;
         }
+
         .check-item {
             display: flex;
             align-items: flex-start;
@@ -348,14 +443,17 @@
             cursor: pointer;
             transition: background 0.15s, border-color 0.15s;
         }
+
         .check-item:hover {
             border-color: #93c5fd;
             background: #f0f7ff;
         }
+
         .check-item.checked {
             background: #f0fdf4;
             border-color: #86efac;
         }
+
         .check-item input[type="checkbox"] {
             margin-top: 3px;
             width: 17px;
@@ -364,11 +462,15 @@
             flex-shrink: 0;
             cursor: pointer;
         }
+
         .check-text {
             font-size: 13.3px;
             color: var(--body);
         }
-        .check-text strong { color: var(--text); }
+
+        .check-text strong {
+            color: var(--text);
+        }
 
         .cta-footer {
             margin-top: 20px;
@@ -383,18 +485,21 @@
             flex-wrap: wrap;
             break-inside: avoid;
         }
+
         .cta-footer h3 {
             font-size: 14.5px;
             font-weight: 800;
             color: var(--navy);
             margin: 0 0 4px 0;
         }
+
         .cta-footer p {
             font-size: 12.8px;
             color: var(--body);
             margin: 0;
             max-width: 520px;
         }
+
         .btn-zalo {
             background: var(--zalo);
             color: #fff;
@@ -407,23 +512,57 @@
         }
 
         @media (max-width: 600px) {
-            .doc-header { padding: 16px 16px 14px; }
-            .doc-header h1 { font-size: 16.5px; }
-            .doc-body { padding: 16px; }
-            .author-right { width: 100%; justify-content: center; }
+            .doc-header {
+                padding: 16px 16px 14px;
+            }
+
+            .doc-header h1 {
+                font-size: 16.5px;
+            }
+
+            .doc-body {
+                padding: 16px;
+            }
+
+            .author-right {
+                width: 100%;
+                justify-content: center;
+            }
         }
 
         @media print {
-            body { background: #fff; padding: 0; }
-            .topbar, .selector-wrap { display: none !important; }
-            .sheet { border: none; border-radius: 0; box-shadow: none; max-width: 100%; }
+            body {
+                background: #fff;
+                padding: 0;
+            }
+
+            .topbar,
+            .selector-wrap {
+                display: none !important;
+            }
+
+            .sheet {
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+                max-width: 100%;
+            }
+
             .doc-header {
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
                 padding: 16px 22px;
             }
-            .doc-body { padding: 16px 22px; }
-            .check-item { padding: 7px 10px; break-inside: avoid; }
+
+            .doc-body {
+                padding: 16px 22px;
+            }
+
+            .check-item {
+                padding: 7px 10px;
+                break-inside: avoid;
+            }
+
             .btn-zalo {
                 background: none;
                 color: var(--navy);
@@ -433,279 +572,329 @@
         }
     </style>
 </head>
+
 <body>
 
-<div class="topbar">
-    <div class="topbar-left">
-        <a href="index.html" class="back-link">← Quay lại Bản Tin ATTP</a>
-        <span id="scorePill" class="score-pill">Tiến độ: 0 / 5 mục đạt</span>
-    </div>
-    <div style="display:flex;gap:8px;align-items:center;">
-        <button type="button" id="themeBtn" class="back-link" style="cursor:pointer;font-family:inherit;" onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối">🌙</button>
-        <button class="btn-print" onclick="window.print()">🖨️ Lưu / In PDF bộ đang chọn</button>
-    </div>
-</div>
-
-<div class="selector-wrap">
-    <p class="selector-label">Chọn bộ Checklist đúng nhu cầu của bạn (chỉ in / chấm điểm bộ đã chọn):</p>
-    <div class="tab-grid">
-        <button type="button" class="tab-btn active" data-tab="cong-bo" onclick="selectTab('cong-bo')">
-            <span class="tab-title">📄 1. Tự công bố &amp; TCCS</span>
-            <span class="tab-sub">Trong nước &amp; Nhập khẩu (5 mục)</span>
-        </button>
-        <button type="button" class="tab-btn" data-tab="nhan" onclick="selectTab('nhan')">
-            <span class="tab-title">🏷️ 2. Nhãn thực phẩm</span>
-            <span class="tab-sub">NĐ 37/2026 &amp; TT 30/2026 (6 mục)</span>
-        </button>
-        <button type="button" class="tab-btn" data-tab="hau-kiem" onclick="selectTab('hau-kiem')">
-            <span class="tab-title">🛡️ 3. Hậu kiểm &amp; ISO/HACCP</span>
-            <span class="tab-sub">F&amp;B, Bếp ăn, Nhà xưởng (6 mục)</span>
-        </button>
-    </div>
-</div>
-
-<div class="sheet">
-    <header class="doc-header">
-        <div class="doc-brand">
-            <img src="Logo%20IFT.png" alt="Logo" class="doc-logo" onerror="this.style.display='none'">
-            <div>
-                <span class="doc-tag">Tài liệu thực chiến • Cập nhật 2026</span>
-                <h1 id="sheetTitle">CHECKLIST HỒ SƠ TỰ CÔNG BỐ SẢN PHẨM &amp; TCCS</h1>
-                <p id="sheetDesc" class="doc-desc">Dành cho doanh nghiệp sản xuất, gia công và nhập khẩu thực phẩm</p>
-            </div>
+    <div class="topbar">
+        <div class="topbar-left">
+            <a href="index.html" class="back-link">← Quay lại Bản Tin ATTP</a>
+            <span id="scorePill" class="score-pill">Tiến độ: 0 / 5 mục đạt</span>
         </div>
-        <div class="author-strip">
-            <div class="author-left">
-                <strong id="clAuthorName">Nguyễn Công Minh</strong><br>
-                <span id="clAuthorRole">Pháp lý Công bố &amp; Hệ thống ISO 22000 • ISO 9001 • ISO 14001 • ISO 45001 • HACCP</span>
-            </div>
-            <a id="clAuthorPhone" href="tel:0837022003" class="author-right">Zalo / SĐT: 083 7022003</a>
-        </div>
-    </header>
-
-    <div class="doc-body">
-        <div class="intro-note">
-            <strong>Cách sử dụng:</strong> Tích chọn từng mục cơ sở bạn đã có đủ hồ sơ chứng minh thực tế. Mục nào <strong>chưa tích được</strong> chính là điểm rủi ro dễ bị xử phạt nhất theo <strong>Nghị định 115/2018/NĐ-CP</strong> (sửa đổi bởi <strong>Nghị định 124/2021/NĐ-CP</strong>) khi đoàn hậu kiểm làm việc.
-        </div>
-
-        <!-- BỘ 1: CÔNG BỐ -->
-        <section class="section" data-section="cong-bo">
-            <div class="section-head">
-                <h2 class="section-title">BỘ 1. HỒ SƠ TỰ CÔNG BỐ SẢN PHẨM &amp; TIÊU CHUẨN CƠ SỞ (TCCS)</h2>
-                <span class="section-law">NĐ 15/2018/NĐ-CP &amp; NĐ 155/2018/NĐ-CP</span>
-            </div>
-            <ul class="check-list">
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Bản Tự công bố sản phẩm đúng mẫu:</strong> Lập theo Mẫu số 01 Phụ lục I Nghị định 15/2018/NĐ-CP (áp dụng cho cả sản phẩm sản xuất trong nước &amp; nhập khẩu thuộc diện tự công bố), có đủ chữ ký, đóng dấu hợp lệ.</div></li>
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Phiếu kiểm nghiệm còn hiệu lực trong 12 tháng:</strong> Tính đến ngày nộp hồ sơ, thực hiện tại phòng kiểm nghiệm được chỉ định hoặc công nhận phù hợp <strong>ISO/IEC 17025</strong>, đủ chỉ tiêu an toàn theo QCVN/quy định hiện hành.</div></li>
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Nhãn sản phẩm khớp 100% với hồ sơ công bố:</strong> Tên sản phẩm, bảng thành phần, định lượng, hướng dẫn bảo quản và xuất xứ trên bao bì lưu thông trùng khớp bản tự công bố.</div></li>
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Công khai &amp; nộp lưu hồ sơ đúng nơi quy định:</strong> Đã công bố công khai trên website/niêm yết tại trụ sở và nộp 01 bản đến cơ quan quản lý nhà nước có thẩm quyền do UBND cấp tỉnh chỉ định.</div></li>
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Kiểm soát thay đổi công thức/nhãn:</strong> Khi thay đổi <em>tên sản phẩm, xuất xứ hoặc thành phần cấu tạo</em> đã thực hiện tự công bố lại (các thay đổi khác có văn bản thông báo gửi cơ quan quản lý).</div></li>
-            </ul>
-        </section>
-
-        <!-- BỘ 2: NHÃN THỰC PHẨM -->
-        <section class="section hidden" data-section="nhan">
-            <div class="section-head">
-                <h2 class="section-title">BỘ 2. RÀ SOÁT NHÃN THỰC PHẨM &amp; NHÃN DINH DƯỠNG TRƯỚC KHI IN</h2>
-                <span class="section-law">NĐ 37/2026/NĐ-CP &amp; TT 30/2026/TT-BYT</span>
-            </div>
-            <ul class="check-list">
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Đủ nội dung bắt buộc (NĐ 37/2026/NĐ-CP):</strong> Tên hàng hóa; Định lượng; NSX &amp; HSD (hoặc "Sử dụng tốt nhất trước ngày..."); Thành phần; Cảnh báo an toàn; Hướng dẫn sử dụng/bảo quản; Tên, địa chỉ đơn vị chịu trách nhiệm &amp; Xuất xứ.</div></li>
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Tách bạch nhãn gốc &amp; nhãn phụ (Hàng nhập khẩu):</strong> Nhãn gốc vật lý có mặt đầy đủ khi thông quan tại cửa khẩu; nhãn phụ tiếng Việt dán hoàn thiện, chính xác trước khi lưu thông trên thị trường theo NĐ 37/2026/NĐ-CP.</div></li>
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Ghi thành phần phụ gia &amp; hương liệu đúng quy định:</strong> Thành phần theo thứ tự giảm dần khối lượng; riêng phụ gia là hương liệu phải ghi rõ chữ <em>"hương liệu"</em> kèm bản chất (<em>tự nhiên / giống tự nhiên / tổng hợp / nhân tạo</em>) theo NĐ 37/2026/NĐ-CP và danh mục TT 24/2019 – TT 17/2023/TT-BYT.</div></li>
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Nhãn dinh dưỡng theo Thông tư 30/2026/TT-BYT (thay thế TT 29/2023):</strong> Đã rà soát đối tượng áp dụng/miễn trừ (thực phẩm 1 thành phần, nước đóng chai, muối, đồ uống có cồn, TPBVSK...), đảm bảo cách ghi thành phần &amp; giá trị dinh dưỡng chính xác, không gây hiểu lầm.</div></li>
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Hiển thị nhãn trên sàn TMĐT &amp; Truy xuất nguồn gốc:</strong> Thông tin thành phần, nhãn hàng và cảnh báo đăng bán online khớp nhãn vật lý; hệ thống truy xuất nguồn gốc sẵn sàng kết nối Cổng thông tin quốc gia theo NĐ 37/2026/NĐ-CP.</div></li>
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Không ghi công dụng gây hiểu nhầm:</strong> Tránh dùng từ ngữ khiến thực phẩm thường bị hiểu như thuốc chữa bệnh; riêng TPBVSK phải có đầy đủ dòng chữ <em>"Thực phẩm bảo vệ sức khỏe"</em>, đối tượng dùng và khuyến cáo nguy cơ.</div></li>
-            </ul>
-        </section>
-
-        <!-- BỘ 3: HẬU KIỂM & ISO/HACCP -->
-        <section class="section hidden" data-section="hau-kiem">
-            <div class="section-head">
-                <h2 class="section-title">BỘ 3. HỒ SƠ ĐÓN ĐOÀN HẬU KIỂM — F&amp;B, BẾP ĂN &amp; ISO/HACCP</h2>
-                <span class="section-law">QĐ 1246/QĐ-BYT &amp; NĐ 155/2018/NĐ-CP</span>
-            </div>
-            <ul class="check-list">
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Giấy chứng nhận cơ sở đủ điều kiện ATTP còn hạn:</strong> Hoặc có giấy chứng nhận hệ thống <strong>ISO 22000 / HACCP / FSSC 22000 / GMP</strong> còn hiệu lực (thuộc diện miễn cấp GCN đủ điều kiện ATTP theo NĐ 15/2018).</div></li>
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Hồ sơ nhân sự trực tiếp chế biến:</strong> Có giấy khám sức khỏe định kỳ còn hạn và danh sách xác nhận tập huấn kiến thức ATTP do chủ cơ sở xác nhận theo đúng quy định.</div></li>
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Hóa đơn, chứng từ &amp; COA nguồn gốc nguyên liệu:</strong> Truy xuất được nhà cung cấp đầu vào (đặc biệt thịt, thủy sản, pate/chả, gia vị, phụ gia, nước đá/nước chế biến đạt QCVN).</div></li>
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Sổ kiểm thực 3 bước (QĐ 1246/QĐ-BYT):</strong> Ghi chép thực tế hằng ngày đủ 3 bước (trước khi chế biến – quá trình chế biến – trước khi ăn), không ghi dồn chống đối.</div></li>
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Lưu mẫu thức ăn tối thiểu 24 giờ (QĐ 1246/QĐ-BYT):</strong> Đúng định lượng mẫu, dụng cụ lưu mẫu có nắp đậy sạch, tem niêm phong ghi rõ ngày/giờ/người lưu, bảo quản riêng ở 2°C – 8°C.</div></li>
-                <li class="check-item"><input type="checkbox" onchange="updateScore(this)"><div class="check-text"><strong>Kiểm soát nhà xưởng / bếp 1 chiều &amp; thiết bị:</strong> Tách biệt khu sống – chín chống nhiễm chéo, có biện pháp kiểm soát côn trùng/động vật gây hại và nhiệt kế tủ đông/tủ mát hoạt động chính xác.</div></li>
-            </ul>
-        </section>
-
-        <div class="cta-footer">
-            <div>
-                <h3>Hoàn thành tự kiểm tra? Gửi kết quả để Minh rà soát giúp!</h3>
-                <p>Bấm nút bên cạnh — hệ thống sẽ <strong>tự động tổng hợp điểm &amp; các mục cơ sở bạn còn thiếu</strong> rồi gửi thẳng qua Zalo <strong>083 7022003</strong> (không cần chụp ảnh màn hình).</p>
-                <div id="sendNotice" style="font-size:12px;color:#059669;font-weight:700;margin-top:5px;"></div>
-            </div>
-            <button type="button" id="ctaZaloBtn" onclick="sendResultToZalo()" class="btn-zalo" style="border:none;cursor:pointer;font-family:inherit;">💬 Gửi kết quả qua Zalo (083 7022003)</button>
+        <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" id="themeBtn" class="back-link" style="cursor:pointer;font-family:inherit;"
+                onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối">🌙</button>
+            <button class="btn-print" onclick="window.print()">🖨️ Lưu / In PDF bộ đang chọn</button>
         </div>
     </div>
-</div>
 
-<div id="toast" class="toast-pill" role="status" aria-live="polite"></div>
+    <div class="selector-wrap">
+        <p class="selector-label">Chọn bộ Checklist đúng nhu cầu của bạn (chỉ in / chấm điểm bộ đã chọn):</p>
+        <div class="tab-grid">
+            <button type="button" class="tab-btn active" data-tab="cong-bo" onclick="selectTab('cong-bo')">
+                <span class="tab-title">📄 1. Tự công bố &amp; TCCS</span>
+                <span class="tab-sub">Trong nước &amp; Nhập khẩu (5 mục)</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="nhan" onclick="selectTab('nhan')">
+                <span class="tab-title">🏷️ 2. Nhãn thực phẩm</span>
+                <span class="tab-sub">NĐ 37/2026 &amp; TT 30/2026 (6 mục)</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="hau-kiem" onclick="selectTab('hau-kiem')">
+                <span class="tab-title">🛡️ 3. Hậu kiểm &amp; ISO/HACCP</span>
+                <span class="tab-sub">F&amp;B, Bếp ăn, Nhà xưởng (6 mục)</span>
+            </button>
+        </div>
+    </div>
 
-<script>
-    const TAB_META = {
-        "cong-bo": {
-            shortName: "Tự công bố & TCCS",
-            title: "CHECKLIST HỒ SƠ TỰ CÔNG BỐ SẢN PHẨM & TCCS",
-            desc: "Dành cho doanh nghiệp sản xuất, gia công và nhập khẩu thực phẩm (NĐ 15/2018 & NĐ 155/2018)"
-        },
-        "nhan": {
-            shortName: "Nhãn thực phẩm & Dinh dưỡng",
-            title: "CHECKLIST RÀ SOÁT NHÃN THỰC PHẨM & NHÃN DINH DƯỠNG",
-            desc: "Cập nhật Nghị định 37/2026/NĐ-CP & Thông tư 30/2026/TT-BYT trước khi in bao bì / đăng sàn TMĐT"
-        },
-        "hau-kiem": {
-            shortName: "Hậu kiểm F&B & ISO/HACCP",
-            title: "CHECKLIST ĐÓN ĐOÀN HẬU KIỂM F&B, BẾP ĂN & ISO/HACCP",
-            desc: "Kiểm thực 3 bước, lưu mẫu 24h (QĐ 1246/QĐ-BYT) và điều kiện vệ sinh nhà xưởng/cơ sở ăn uống"
-        }
-    };
+    <div class="sheet">
+        <header class="doc-header">
+            <div class="doc-brand">
+                <img src="Logo%20IFT.png" alt="Logo" class="doc-logo" onerror="this.style.display='none'">
+                <div>
+                    <span class="doc-tag">Tài liệu thực chiến • Cập nhật 2026</span>
+                    <h1 id="sheetTitle">CHECKLIST HỒ SƠ TỰ CÔNG BỐ SẢN PHẨM &amp; TCCS</h1>
+                    <p id="sheetDesc" class="doc-desc">Dành cho doanh nghiệp sản xuất, gia công và nhập khẩu thực phẩm
+                    </p>
+                </div>
+            </div>
+            <div class="author-strip">
+                <div class="author-left">
+                    <strong>Nguyễn Công Minh</strong><br>
+                    Pháp lý Công bố &amp; Hệ thống ISO 22000 • ISO 9001 • ISO 14001 • ISO 45001 • HACCP
+                </div>
+                <a href="tel:0837022003" class="author-right">📞 Zalo / SĐT: 083 7022003</a>
+            </div>
+        </header>
 
-    let currentTab = "cong-bo";
+        <div class="doc-body">
+            <div class="intro-note">
+                <strong>Cách sử dụng:</strong> Tích chọn từng mục cơ sở bạn đã có đủ hồ sơ chứng minh thực tế. Mục nào
+                <strong>chưa tích được</strong> chính là điểm rủi ro dễ bị xử phạt nhất theo <strong>Nghị định
+                    115/2018/NĐ-CP</strong> (sửa đổi bởi <strong>Nghị định 124/2021/NĐ-CP</strong>) khi đoàn hậu kiểm
+                làm việc.
+            </div>
 
-    function selectTab(tabKey) {
-        if (!TAB_META[tabKey]) tabKey = "cong-bo";
-        currentTab = tabKey;
+            <!-- BỘ 1: CÔNG BỐ -->
+            <section class="section" data-section="cong-bo">
+                <div class="section-head">
+                    <h2 class="section-title">BỘ 1. HỒ SƠ TỰ CÔNG BỐ SẢN PHẨM &amp; TIÊU CHUẨN CƠ SỞ (TCCS)</h2>
+                    <span class="section-law">NĐ 15/2018/NĐ-CP &amp; NĐ 155/2018/NĐ-CP</span>
+                </div>
+                <ul class="check-list">
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Bản Tự công bố sản phẩm đúng mẫu:</strong> Lập theo Mẫu số 01
+                            Phụ lục I Nghị định 15/2018/NĐ-CP (áp dụng cho cả sản phẩm sản xuất trong nước &amp; nhập
+                            khẩu thuộc diện tự công bố), có đủ chữ ký, đóng dấu hợp lệ.</div>
+                    </li>
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Phiếu kiểm nghiệm còn hiệu lực trong 12 tháng:</strong> Tính đến
+                            ngày nộp hồ sơ, thực hiện tại phòng kiểm nghiệm được chỉ định hoặc công nhận phù hợp
+                            <strong>ISO/IEC 17025</strong>, đủ chỉ tiêu an toàn theo QCVN/quy định hiện hành.
+                        </div>
+                    </li>
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Nhãn sản phẩm khớp 100% với hồ sơ công bố:</strong> Tên sản
+                            phẩm, bảng thành phần, định lượng, hướng dẫn bảo quản và xuất xứ trên bao bì lưu thông trùng
+                            khớp bản tự công bố.</div>
+                    </li>
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Công khai &amp; nộp lưu hồ sơ đúng nơi quy định:</strong> Đã
+                            công bố công khai trên website/niêm yết tại trụ sở và nộp 01 bản đến cơ quan quản lý nhà
+                            nước có thẩm quyền do UBND cấp tỉnh chỉ định.</div>
+                    </li>
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Kiểm soát thay đổi công thức/nhãn:</strong> Khi thay đổi <em>tên
+                                sản phẩm, xuất xứ hoặc thành phần cấu tạo</em> đã thực hiện tự công bố lại (các thay đổi
+                            khác có văn bản thông báo gửi cơ quan quản lý).</div>
+                    </li>
+                </ul>
+            </section>
 
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.tab === tabKey);
-        });
+            <!-- BỘ 2: NHÃN THỰC PHẨM -->
+            <section class="section hidden" data-section="nhan">
+                <div class="section-head">
+                    <h2 class="section-title">BỘ 2. RÀ SOÁT NHÃN THỰC PHẨM &amp; NHÃN DINH DƯỠNG TRƯỚC KHI IN</h2>
+                    <span class="section-law">NĐ 37/2026/NĐ-CP &amp; TT 30/2026/TT-BYT</span>
+                </div>
+                <ul class="check-list">
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Đủ nội dung bắt buộc (NĐ 37/2026/NĐ-CP):</strong> Tên hàng hóa;
+                            Định lượng; NSX &amp; HSD (hoặc "Sử dụng tốt nhất trước ngày..."); Thành phần; Cảnh báo an
+                            toàn; Hướng dẫn sử dụng/bảo quản; Tên, địa chỉ đơn vị chịu trách nhiệm &amp; Xuất xứ.</div>
+                    </li>
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Tách bạch nhãn gốc &amp; nhãn phụ (Hàng nhập khẩu):</strong>
+                            Nhãn gốc vật lý có mặt đầy đủ khi thông quan tại cửa khẩu; nhãn phụ tiếng Việt dán hoàn
+                            thiện, chính xác trước khi lưu thông trên thị trường theo NĐ 37/2026/NĐ-CP.</div>
+                    </li>
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Ghi thành phần phụ gia &amp; hương liệu đúng quy định:</strong>
+                            Thành phần theo thứ tự giảm dần khối lượng; riêng phụ gia là hương liệu phải ghi rõ chữ
+                            <em>"hương liệu"</em> kèm bản chất (<em>tự nhiên / giống tự nhiên / tổng hợp / nhân
+                                tạo</em>) theo NĐ 37/2026/NĐ-CP và danh mục TT 24/2019 – TT 17/2023/TT-BYT.
+                        </div>
+                    </li>
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Nhãn dinh dưỡng theo Thông tư 30/2026/TT-BYT (thay thế TT
+                                29/2023):</strong> Đã rà soát đối tượng áp dụng/miễn trừ (thực phẩm 1 thành phần, nước
+                            đóng chai, muối, đồ uống có cồn, TPBVSK...), đảm bảo cách ghi thành phần &amp; giá trị dinh
+                            dưỡng chính xác, không gây hiểu lầm.</div>
+                    </li>
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Hiển thị nhãn trên sàn TMĐT &amp; Truy xuất nguồn gốc:</strong>
+                            Thông tin thành phần, nhãn hàng và cảnh báo đăng bán online khớp nhãn vật lý; hệ thống truy
+                            xuất nguồn gốc sẵn sàng kết nối Cổng thông tin quốc gia theo NĐ 37/2026/NĐ-CP.</div>
+                    </li>
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Không ghi công dụng gây hiểu nhầm:</strong> Tránh dùng từ ngữ
+                            khiến thực phẩm thường bị hiểu như thuốc chữa bệnh; riêng TPBVSK phải có đầy đủ dòng chữ
+                            <em>"Thực phẩm bảo vệ sức khỏe"</em>, đối tượng dùng và khuyến cáo nguy cơ.
+                        </div>
+                    </li>
+                </ul>
+            </section>
 
-        document.querySelectorAll('.section[data-section]').forEach(sec => {
-            sec.classList.toggle('hidden', sec.dataset.section !== tabKey);
-        });
+            <!-- BỘ 3: HẬU KIỂM & ISO/HACCP -->
+            <section class="section hidden" data-section="hau-kiem">
+                <div class="section-head">
+                    <h2 class="section-title">BỘ 3. HỒ SƠ ĐÓN ĐOÀN HẬU KIỂM — F&amp;B, BẾP ĂN &amp; ISO/HACCP</h2>
+                    <span class="section-law">QĐ 1246/QĐ-BYT &amp; NĐ 155/2018/NĐ-CP</span>
+                </div>
+                <ul class="check-list">
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Giấy chứng nhận cơ sở đủ điều kiện ATTP còn hạn:</strong> Hoặc
+                            có giấy chứng nhận hệ thống <strong>ISO 22000 / HACCP / FSSC 22000 / GMP</strong> còn hiệu
+                            lực (thuộc diện miễn cấp GCN đủ điều kiện ATTP theo NĐ 15/2018).</div>
+                    </li>
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Hồ sơ nhân sự trực tiếp chế biến:</strong> Có giấy khám sức khỏe
+                            định kỳ còn hạn và danh sách xác nhận tập huấn kiến thức ATTP do chủ cơ sở xác nhận theo
+                            đúng quy định.</div>
+                    </li>
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Hóa đơn, chứng từ &amp; COA nguồn gốc nguyên liệu:</strong> Truy
+                            xuất được nhà cung cấp đầu vào (đặc biệt thịt, thủy sản, pate/chả, gia vị, phụ gia, nước
+                            đá/nước chế biến đạt QCVN).</div>
+                    </li>
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Sổ kiểm thực 3 bước (QĐ 1246/QĐ-BYT):</strong> Ghi chép thực tế
+                            hằng ngày đủ 3 bước (trước khi chế biến – quá trình chế biến – trước khi ăn), không ghi dồn
+                            chống đối.</div>
+                    </li>
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Lưu mẫu thức ăn tối thiểu 24 giờ (QĐ 1246/QĐ-BYT):</strong> Đúng
+                            định lượng mẫu, dụng cụ lưu mẫu có nắp đậy sạch, tem niêm phong ghi rõ ngày/giờ/người lưu,
+                            bảo quản riêng ở 2°C – 8°C.</div>
+                    </li>
+                    <li class="check-item"><input type="checkbox" onchange="updateScore(this)">
+                        <div class="check-text"><strong>Kiểm soát nhà xưởng / bếp 1 chiều &amp; thiết bị:</strong> Tách
+                            biệt khu sống – chín chống nhiễm chéo, có biện pháp kiểm soát côn trùng/động vật gây hại và
+                            nhiệt kế tủ đông/tủ mát hoạt động chính xác.</div>
+                    </li>
+                </ul>
+            </section>
 
-        const meta = TAB_META[tabKey];
-        document.getElementById('sheetTitle').textContent = meta.title;
-        document.getElementById('sheetDesc').textContent = meta.desc;
-        document.getElementById('sendNotice').textContent = "";
+            <div class="cta-footer">
+                <div>
+                    <h3>Hoàn thành tự kiểm tra? Gửi kết quả để Minh rà soát giúp!</h3>
+                    <p>Bấm nút bên cạnh — hệ thống sẽ <strong>tự động tổng hợp điểm &amp; các mục cơ sở bạn còn
+                            thiếu</strong> rồi gửi thẳng qua Zalo <strong>083 7022003</strong> (không cần chụp ảnh màn
+                        hình).</p>
+                    <div id="sendNotice" style="font-size:12px;color:#059669;font-weight:700;margin-top:5px;"></div>
+                </div>
+                <button type="button" id="ctaZaloBtn" onclick="sendResultToZalo()" class="btn-zalo"
+                    style="border:none;cursor:pointer;font-family:inherit;">💬 Gửi kết quả qua Zalo (083
+                    7022003)</button>
+            </div>
+        </div>
+    </div>
 
-        if (history.replaceState) {
-            history.replaceState(null, "", "#" + tabKey);
-        }
-        refreshScore();
-    }
+    <div id="toast" class="toast-pill" role="status" aria-live="polite"></div>
 
-    let primaryContact = {
-        name: "Nguyễn Công Minh",
-        role: "Pháp lý Công bố & Hệ thống ISO 22000 • ISO 9001 • ISO 14001 • ISO 45001 • HACCP",
-        phoneDisplay: "083 7022003",
-        phoneRaw: "0837022003",
-        zaloNumber: "0837022003"
-    };
-
-    async function loadChecklistContact() {
-        try {
-            const res = await fetch('site_config.json?t=' + Date.now());
-            if (!res.ok) return;
-            const cfg = await res.json();
-            const contacts = Array.isArray(cfg.contacts) ? cfg.contacts : [];
-            if (!contacts.length) return;
-            const p = contacts.find(c => c.isPrimary) || contacts[0];
-            primaryContact = {
-                name: p.name || primaryContact.name,
-                role: p.role || primaryContact.role,
-                phoneDisplay: p.phoneDisplay || primaryContact.phoneDisplay,
-                phoneRaw: p.phoneRaw || (p.phoneDisplay || '').replace(/\D/g, '') || primaryContact.phoneRaw,
-                zaloNumber: p.zaloNumber || p.phoneRaw || primaryContact.zaloNumber
-            };
-            document.getElementById('clAuthorName').textContent = primaryContact.name;
-            document.getElementById('clAuthorRole').textContent = primaryContact.role;
-            const ph = document.getElementById('clAuthorPhone');
-            ph.href = 'tel:' + primaryContact.phoneRaw;
-            ph.textContent = 'Zalo / SĐT: ' + primaryContact.phoneDisplay;
-            document.getElementById('ctaZaloBtn').textContent = `Gửi kết quả qua Zalo (${primaryContact.phoneDisplay})`;
-        } catch (_) {}
-    }
-
-    function sendResultToZalo() {
-        const meta = TAB_META[currentTab];
-        const items = [...document.querySelectorAll('.section:not(.hidden) .check-item')];
-        const total = items.length;
-        const done = [];
-        const missing = [];
-        items.forEach(item => {
-            const cb = item.querySelector('input[type="checkbox"]');
-            const label = (item.querySelector('strong')?.textContent || item.textContent).replace(/:$/, '').trim();
-            if (cb && cb.checked) done.push(label);
-            else missing.push(label);
-        });
-
-        let msg = `Chào ${primaryContact.name}, mình vừa tự kiểm tra bộ Checklist [${meta.shortName}] — Kết quả: Đạt ${done.length}/${total} mục.`;
-        if (missing.length) {
-            msg += `\n\nCác mục cơ sở mình CÒN THIẾU / CHƯA CHẮC:\n` + missing.map((m, i) => `${i + 1}. ${m}`).join('\n');
-            msg += `\n\nNhờ bạn tư vấn giúp mình cách hoàn thiện các mục này nhé!`;
-        } else {
-            msg += `\nCơ sở mình đã tick đủ các mục cơ bản, nhờ bạn xem thêm giúp cho chắc chắn nhé!`;
-        }
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(msg).catch(() => {});
-        }
-        document.getElementById('sendNotice').textContent = "Đã tự động copy tóm tắt kết quả! Nếu Zalo chưa tự điền chữ, bạn chỉ cần bấm Dán (Paste) và gửi.";
-        showToast("Đã copy kết quả Checklist — đang mở Zalo!");
-        const zaloUrl = `https://zalo.me/${encodeURIComponent(primaryContact.zaloNumber)}?text=${encodeURIComponent(msg)}`;
-        window.open(zaloUrl, '_blank', 'noopener');
-    }
-
-    loadChecklistContact();
-
-    let toastTimer = null;
-    function showToast(message) {
-        const el = document.getElementById('toast');
-        if (!el) return;
-        el.textContent = message;
-        el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-    }
-
-    function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        const btn = document.getElementById('themeBtn');
-        if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-    }
-
-    function toggleTheme() {
-        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-        const next = cur === 'dark' ? 'light' : 'dark';
-        localStorage.setItem('attp_theme', next);
-        applyTheme(next);
-        showToast(next === 'dark' ? '🌙 Đã bật giao diện Tối' : '☀️ Đã bật giao diện Sáng');
-    }
-
-    applyTheme(localStorage.getItem('attp_theme') || 'light');
-
-    function refreshScore() {
-        const visibleBoxes = document.querySelectorAll('.section:not(.hidden) input[type="checkbox"]');
-        const checkedBoxes = document.querySelectorAll('.section:not(.hidden) input[type="checkbox"]:checked');
-        document.getElementById('scorePill').textContent = `Tiến độ: ${checkedBoxes.length} / ${visibleBoxes.length} mục đạt`;
-    }
-
-    function updateScore(cb) {
-        cb.closest('.check-item').classList.toggle('checked', cb.checked);
-        refreshScore();
-    }
-
-    document.querySelectorAll('.check-item').forEach(item => {
-        item.addEventListener('click', (e) => {
-            if (e.target.tagName.toLowerCase() !== 'input') {
-                const cb = item.querySelector('input[type="checkbox"]');
-                cb.checked = !cb.checked;
-                updateScore(cb);
+    <script>
+        const TAB_META = {
+            "cong-bo": {
+                shortName: "Tự công bố & TCCS",
+                title: "CHECKLIST HỒ SƠ TỰ CÔNG BỐ SẢN PHẨM & TCCS",
+                desc: "Dành cho doanh nghiệp sản xuất, gia công và nhập khẩu thực phẩm (NĐ 15/2018 & NĐ 155/2018)"
+            },
+            "nhan": {
+                shortName: "Nhãn thực phẩm & Dinh dưỡng",
+                title: "CHECKLIST RÀ SOÁT NHÃN THỰC PHẨM & NHÃN DINH DƯỠNG",
+                desc: "Cập nhật Nghị định 37/2026/NĐ-CP & Thông tư 30/2026/TT-BYT trước khi in bao bì / đăng sàn TMĐT"
+            },
+            "hau-kiem": {
+                shortName: "Hậu kiểm F&B & ISO/HACCP",
+                title: "CHECKLIST ĐÓN ĐOÀN HẬU KIỂM F&B, BẾP ĂN & ISO/HACCP",
+                desc: "Kiểm thực 3 bước, lưu mẫu 24h (QĐ 1246/QĐ-BYT) và điều kiện vệ sinh nhà xưởng/cơ sở ăn uống"
             }
-        });
-    });
+        };
 
-    // Hỗ trợ mở thẳng từng bộ bằng link (#cong-bo, #nhan, #hau-kiem, #all)
-    const initialHash = (window.location.hash || "").replace("#", "").trim();
-    selectTab(TAB_META[initialHash] ? initialHash : "cong-bo");
-</script>
+        let currentTab = "cong-bo";
+
+        function selectTab(tabKey) {
+            if (!TAB_META[tabKey]) tabKey = "cong-bo";
+            currentTab = tabKey;
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabKey);
+            });
+
+            document.querySelectorAll('.section[data-section]').forEach(sec => {
+                sec.classList.toggle('hidden', sec.dataset.section !== tabKey);
+            });
+
+            const meta = TAB_META[tabKey];
+            document.getElementById('sheetTitle').textContent = meta.title;
+            document.getElementById('sheetDesc').textContent = meta.desc;
+            document.getElementById('sendNotice').textContent = "";
+
+            if (history.replaceState) {
+                history.replaceState(null, "", "#" + tabKey);
+            }
+            refreshScore();
+        }
+
+        function sendResultToZalo() {
+            const meta = TAB_META[currentTab];
+            const items = [...document.querySelectorAll('.section:not(.hidden) .check-item')];
+            const total = items.length;
+            const done = [];
+            const missing = [];
+            items.forEach(item => {
+                const cb = item.querySelector('input[type="checkbox"]');
+                const label = (item.querySelector('strong')?.textContent || item.textContent).replace(/:$/, '').trim();
+                if (cb && cb.checked) done.push(label);
+                else missing.push(label);
+            });
+
+            let msg = `Chào Minh, mình vừa tự kiểm tra bộ Checklist [${meta.shortName}] — Kết quả: Đạt ${done.length}/${total} mục.`;
+            if (missing.length) {
+                msg += `\n\nCác mục cơ sở mình CÒN THIẾU / CHƯA CHẮC:\n` + missing.map((m, i) => `${i + 1}. ${m}`).join('\n');
+                msg += `\n\nNhờ Minh tư vấn giúp mình cách hoàn thiện các mục này nhé!`;
+            } else {
+                msg += `\nCơ sở mình đã tick đủ các mục cơ bản, nhờ Minh xem thêm giúp cho chắc chắn nhé!`;
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(msg).catch(() => { });
+            }
+            document.getElementById('sendNotice').textContent = "✅ Đã tự động copy tóm tắt kết quả! Nếu Zalo chưa tự điền chữ, bạn chỉ cần bấm Dán (Paste) và gửi cho Minh.";
+            showToast("✅ Đã copy kết quả Checklist — đang mở Zalo!");
+            const zaloUrl = `https://zalo.me/0837022003?text=${encodeURIComponent(msg)}`;
+            window.open(zaloUrl, '_blank', 'noopener');
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = message;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            const btn = document.getElementById('themeBtn');
+            if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        function toggleTheme() {
+            const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('attp_theme', next);
+            applyTheme(next);
+            showToast(next === 'dark' ? '🌙 Đã bật giao diện Tối' : '☀️ Đã bật giao diện Sáng');
+        }
+
+        applyTheme(localStorage.getItem('attp_theme') || 'light');
+
+        function refreshScore() {
+            const visibleBoxes = document.querySelectorAll('.section:not(.hidden) input[type="checkbox"]');
+            const checkedBoxes = document.querySelectorAll('.section:not(.hidden) input[type="checkbox"]:checked');
+            document.getElementById('scorePill').textContent = `Tiến độ: ${checkedBoxes.length} / ${visibleBoxes.length} mục đạt`;
+        }
+
+        function updateScore(cb) {
+            cb.closest('.check-item').classList.toggle('checked', cb.checked);
+            refreshScore();
+        }
+
+        document.querySelectorAll('.check-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                if (e.target.tagName.toLowerCase() !== 'input') {
+                    const cb = item.querySelector('input[type="checkbox"]');
+                    cb.checked = !cb.checked;
+                    updateScore(cb);
+                }
+            });
+        });
+
+        // Hỗ trợ mở thẳng từng bộ bằng link (#cong-bo, #nhan, #hau-kiem, #all)
+        const initialHash = (window.location.hash || "").replace("#", "").trim();
+        selectTab(TAB_META[initialHash] ? initialHash : "cong-bo");
+    </script>
 </body>
+
 </html>
