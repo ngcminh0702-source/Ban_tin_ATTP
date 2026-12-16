@@ -1058,6 +1058,7 @@
         </div>
         <div class="hero-actions">
             <a href="checklist_attp.html" class="refresh-btn" style="text-decoration:none;">📋 Checklist ATTP</a>
+            <button type="button" class="refresh-btn" onclick="scrollToFaq()">❓ FAQ</button>
             <a id="hero-zalo-btn" href="#" target="_blank" rel="noopener" class="btn-zalo-hero">💬 Tư vấn Zalo</a>
             <button id="sync-btn" class="refresh-btn" onclick="triggerUpdate()">🔄 Quét tin mới</button>
             <button id="theme-btn" class="refresh-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng / Tối">🌙</button>
@@ -1143,7 +1144,7 @@
                 <a id="checklist-zalo-link" href="#" target="_blank" rel="noopener" class="checklist-link" style="color:#0068ff;font-size:12.5px;">💬 Cần tư vấn riêng? Nhắn Zalo ngay</a>
             </div>
 
-            <section class="faq-section" aria-label="Câu hỏi thường gặp về Pháp chế ATTP">
+            <section id="faq-section" class="faq-section" aria-label="Câu hỏi thường gặp về Pháp chế ATTP">
                 <div class="faq-header">
                     <h2>❓ Câu hỏi thường gặp</h2>
                     <span>Chuẩn 2026</span>
@@ -1303,6 +1304,25 @@
         const wasOpen = item.classList.contains('open');
         document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
         if (!wasOpen) item.classList.add('open');
+    }
+
+    function scrollToFaq() {
+        const faq = document.getElementById('faq-section');
+        if (!faq) return;
+        const sidebar = document.querySelector('.sidebar');
+        if (window.innerWidth > 940 && sidebar) {
+            sidebar.scrollTo({ top: faq.offsetTop - 10, behavior: 'smooth' });
+        } else {
+            const hero = document.querySelector('.hero-wrap');
+            const offset = (hero ? hero.offsetHeight : 90) + 12;
+            const y = faq.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+        const anyOpen = faq.querySelector('.faq-item.open');
+        if (!anyOpen) {
+            const firstItem = faq.querySelector('.faq-item');
+            if (firstItem) firstItem.classList.add('open');
+        }
     }
 
     function applyTheme(theme) {
