@@ -19,7 +19,9 @@
     <link rel="apple-touch-icon" href="logo-attp.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
     <style>
         /* Lucian UX/UI Prompt theme tokens mapped to Ban_tin_ATTP light/dark palette */
         :root {
@@ -1737,7 +1739,10 @@
             border-top: 1px solid var(--border);
             font-size: 12.2px;
             color: var(--muted);
-            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         /* Riêng trên Máy tính (> 940px): Header dùng Hướng 3 (Plus Jakarta Sans + Inter), Thẻ bài báo dùng Hướng 2 (Merriweather + Roboto) */
@@ -1745,6 +1750,7 @@
             body {
                 -webkit-font-smoothing: auto;
             }
+
             .article-title,
             .upcoming-title {
                 font-family: "Merriweather", Georgia, serif;
@@ -1752,55 +1758,13 @@
                 line-height: 1.42;
                 letter-spacing: -0.01em;
             }
+
             .summary,
             .upcoming-note {
                 font-family: "Roboto", "Segoe UI", sans-serif;
                 font-size: 15px;
                 line-height: 1.7;
             }
-        }
-
-        @media (max-width: 940px) {
-            body { padding-bottom: 124px; }
-            .hero-wrap { padding: 10px 12px; }
-            .main-wrap { padding: 14px 12px 0; }
-            .brand-left { align-items: center; gap: 10px; }
-            .header-logo { width: 38px; height: 38px; }
-            .eyebrow, .hero-sub { display: none; }
-            h1 { font-size: 17.5px; margin: 0; }
-            .meta { font-size: 11px; }
-            .hero-actions { width: 100%; gap: 6px; margin-top: 4px; }
-            .hero-actions > .lg-btn { flex: 1 1 auto; height: 34px; padding: 0 10px; font-size: 12px; }
-            .hero-actions > .lg-btn-icon { flex: 0 0 34px; width: 34px; }
-            .u001 { flex: 0 0 34px; }
-            .u001-btn, .u001[data-state="load"] .u001-btn { width: 34px; height: 34px; }
-            .layout-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-            .sidebar { display: contents !important; }
-            .consult-card { order: 1; }
-            .extra-contacts {
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-            display: none;
-            flex-direction: column;
-            gap: 9px;
-        }
-        .extra-contacts-title {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--muted);
-        }
-        .extra-contact-row {
-            background: var(--surface-soft);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 9px 11px;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
         }
 
         @media (max-width: 940px) {
@@ -1965,17 +1929,13 @@
                 }
 
                 .u001 {
-                    flex: 1 1 auto;
+                    flex: 0 0 34px;
                 }
 
-                .u001-btn {
-                    width: 100%;
-                    height: 34px;
-                }
-
+                .u001-btn,
                 .u001[data-state="load"] .u001-btn {
                     width: 34px;
-                    margin: 0 auto;
+                    height: 34px;
                 }
 
                 .layout-grid {
@@ -1991,48 +1951,154 @@
                     order: 1;
                 }
 
-                .checklist-card {
-                    order: 2;
-                }
-
-                .layout-grid>main {
-                    order: 3;
-                }
-
-                .faq-section {
-                    order: 4;
-                    margin-top: 4px;
-                }
-
-                .article-card {
-                    padding: 17px 16px;
-                }
-
-                .article-title {
-                    font-size: 18px;
-                }
-
-                .search-wrap {
-                    min-width: 0;
-                    width: 100%;
-                }
-
-                .kbd-hint {
+                .extra-contacts {
+                    margin-top: 14px;
+                    padding-top: 12px;
+                    border-top: 1px solid var(--border);
                     display: none;
+                    flex-direction: column;
+                    gap: 9px;
                 }
 
-                .date-select {
-                    width: 100%;
+                .extra-contacts-title {
+                    font-size: 11px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    color: var(--muted);
                 }
 
-                .mobile-dock {
-                    display: block !important;
+                .extra-contact-row {
+                    background: var(--surface-soft);
+                    border: 1px solid var(--border);
+                    border-radius: 10px;
+                    padding: 9px 11px;
+                    display: flex;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                    gap: 8px;
                 }
 
-                .toast-pill {
-                    bottom: 112px;
+                @media (max-width: 940px) {
+                    body {
+                        padding-bottom: 124px;
+                    }
+
+                    .hero-wrap {
+                        padding: 10px 12px;
+                    }
+
+                    .main-wrap {
+                        padding: 14px 12px 0;
+                    }
+
+                    .brand-left {
+                        align-items: center;
+                        gap: 10px;
+                    }
+
+                    .header-logo {
+                        width: 38px;
+                        height: 38px;
+                    }
+
+                    .eyebrow,
+                    .hero-sub {
+                        display: none;
+                    }
+
+                    h1 {
+                        font-size: 17.5px;
+                        margin: 0;
+                    }
+
+                    .meta {
+                        font-size: 11px;
+                    }
+
+                    .hero-actions {
+                        width: 100%;
+                        gap: 6px;
+                        margin-top: 4px;
+                    }
+
+                    .hero-actions>.lg-btn {
+                        flex: 1 1 auto;
+                        height: 34px;
+                        padding: 0 10px;
+                        font-size: 12px;
+                    }
+
+                    .hero-actions>.lg-btn-icon {
+                        flex: 0 0 34px;
+                        width: 34px;
+                    }
+
+                    .u001 {
+                        flex: 0 0 34px;
+                    }
+
+                    .u001-btn,
+                    .u001[data-state="load"] .u001-btn {
+                        width: 34px;
+                        height: 34px;
+                    }
+
+                    .layout-grid {
+                        grid-template-columns: minmax(0, 1fr);
+                        gap: 16px;
+                    }
+
+                    .sidebar {
+                        display: contents !important;
+                    }
+
+                    .consult-card {
+                        order: 1;
+                    }
+
+                    .checklist-card {
+                        order: 2;
+                    }
+
+                    .layout-grid>main {
+                        order: 3;
+                    }
+
+                    .faq-section {
+                        order: 4;
+                        margin-top: 4px;
+                    }
+
+                    .article-card {
+                        padding: 17px 16px;
+                    }
+
+                    .article-title {
+                        font-size: 18px;
+                    }
+
+                    .search-wrap {
+                        min-width: 0;
+                        width: 100%;
+                    }
+
+                    .kbd-hint {
+                        display: none;
+                    }
+
+                    .date-select {
+                        width: 100%;
+                    }
+
+                    .mobile-dock {
+                        display: block !important;
+                    }
+
+                    .toast-pill {
+                        bottom: 112px;
+                    }
                 }
-            }
     </style>
 </head>
 
@@ -2060,72 +2126,46 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="hero-actions">
-            <a href="checklist_attp.html" class="lg-btn">
-                <svg class="ico" viewBox="0 0 24 24">
-                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
-                    <rect x="9" y="3" width="6" height="4" rx="1" />
-                    <path d="m9 14 2 2 4-4" />
-                </svg>
-                Checklist ATTP
-            </a>
-            <button type="button" class="lg-btn" onclick="scrollToFaq()">
-                <svg class="ico" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.2c0 1.8-2.1 2.1-2.1 3.3" />
-                    <circle cx="12" cy="17.5" r=".6" fill="currentColor" />
-                </svg>
-                FAQ
-            </button>
-            <a id="hero-zalo-btn" href="#" target="_blank" rel="noopener" class="lg-btn lg-btn-primary">
-                <svg class="ico" viewBox="0 0 24 24">
-                    <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z" />
-                </svg>
-                Tư vấn Zalo
-            </a>
-            <!-- Ported Lucian #001 Liquid glass icon button (Quét tin mới) -->
-            <div id="sync-u001" class="u001" data-state="idle">
-                <button id="sync-btn" class="u001-btn" type="button" onclick="triggerUpdate()" title="Quét tin mới ngay"
-                    aria-label="Quét tin mới ngay">
-                    <span class="u001-sheen" aria-hidden="true"></span>
-                    <span class="u001-txt">
-                        <svg class="ico" viewBox="0 0 24 24">
-                            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-                            <path d="M21 3v6h-6" />
-                        </svg>
-                    </span>
-                    <span class="u001-spin" aria-hidden="true"><svg viewBox="0 0 30 30">
-                            <circle cx="15" cy="15" r="10" />
-                        </svg></span>
-                    <span class="u001-done" aria-hidden="true"><b><svg viewBox="0 0 16 16">
-                                <path d="M3.5 8.4l3 3 6-6.4" />
-                            </svg></b></span>
+            <div class="hero-actions">
+                <a href="checklist_attp.html" class="lg-btn">
+                    <svg class="ico" viewBox="0 0 24 24">
+                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                        <rect x="9" y="3" width="6" height="4" rx="1" />
+                        <path d="m9 14 2 2 4-4" />
+                    </svg>
+                    Checklist ATTP
+                </a>
+                <button type="button" class="lg-btn" onclick="scrollToFaq()">
+                    <svg class="ico" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.2c0 1.8-2.1 2.1-2.1 3.3" />
+                        <circle cx="12" cy="17.5" r=".6" fill="currentColor" />
+                    </svg>
+                    FAQ
                 </button>
                 <a id="hero-zalo-btn" href="#" target="_blank" rel="noopener" class="lg-btn lg-btn-primary">
                     <svg class="ico" viewBox="0 0 24 24">
-                        <path
-                            d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z" />
+                        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z" />
                     </svg>
                     Tư vấn Zalo
                 </a>
-                <!-- Ported Lucian #001 Liquid glass button -->
+                <!-- Ported Lucian #001 Liquid glass icon button (Quét tin mới) -->
                 <div id="sync-u001" class="u001" data-state="idle">
-                    <button id="sync-btn" class="u001-btn" type="button" onclick="triggerUpdate()">
+                    <button id="sync-btn" class="u001-btn" type="button" onclick="triggerUpdate()" title="Quét tin mới ngay"
+                        aria-label="Quét tin mới ngay">
                         <span class="u001-sheen" aria-hidden="true"></span>
                         <span class="u001-txt">
                             <svg class="ico" viewBox="0 0 24 24">
                                 <path d="M21 12a9 9 0 1 1-2.64-6.36" />
                                 <path d="M21 3v6h-6" />
                             </svg>
-                            Quét tin mới
                         </span>
                         <span class="u001-spin" aria-hidden="true"><svg viewBox="0 0 30 30">
                                 <circle cx="15" cy="15" r="10" />
                             </svg></span>
                         <span class="u001-done" aria-hidden="true"><b><svg viewBox="0 0 16 16">
                                     <path d="M3.5 8.4l3 3 6-6.4" />
-                                </svg></b>Đã xong</span>
+                                </svg></b></span>
                     </button>
                 </div>
                 <button id="theme-btn" type="button" class="lg-btn lg-btn-icon" onclick="toggleTheme()"
