@@ -1,11 +1,147 @@
 {
-  "updated_at": "14:39 ngày 15/12/2026",
+  "updated_at": "08:03 ngày 16/12/2026",
   "models_used": [
     "gemini-3.1-flash-lite"
   ],
-  "new_today": 4,
+  "new_today": 8,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Ninh Bình tăng cường phòng ngừa ngộ độc thực phẩm từ thức ăn đường phố",
+      "summary": "Công an tỉnh Ninh Bình triển khai đợt cao điểm kiểm tra, xử lý vi phạm về an toàn thực phẩm đối với các cơ sở kinh doanh dịch vụ ăn uống và thức ăn đường phố trên địa bàn.\n\n**Điểm cốt lõi:** Lực lượng chức năng tập trung kiểm soát nguồn gốc nguyên liệu, tình trạng thực phẩm ôi thiu, quá hạn sử dụng và việc lạm dụng phụ gia trái quy định. Các cơ sở kinh doanh bị yêu cầu tuân thủ nghiêm ngặt quy trình chế biến, bảo quản và vệ sinh môi trường kinh doanh để phòng ngừa ngộ độc thực phẩm.\n\n**Góc nhìn thực chiến:** Đối với cơ sở dịch vụ ăn uống, đoàn kiểm tra sẽ ưu tiên truy xuất hóa đơn, chứng từ chứng minh nguồn gốc nguyên liệu đầu vào. Chủ cơ sở cần lập tức kiểm tra sổ kiểm thực 3 bước và quy trình lưu mẫu thức ăn tối thiểu 24 giờ theo Quyết định 1246/QĐ-BYT. Đặc biệt, phải rà soát danh mục phụ gia đang sử dụng, đảm bảo nằm trong danh mục cho phép của Thông tư 24/2019/TT-BYT và Thông tư 17/2023/TT-BYT để tránh bị xử phạt theo Nghị định 115/2018/NĐ-CP.",
+      "doc_type": "thanh_tra_cao_diem",
+      "priority": "trung_binh",
+      "tags": [
+        "Thức ăn đường phố",
+        "Kiểm thực 3 bước",
+        "ATTP"
+      ],
+      "has_full_text": true,
+      "publisher": "thuonghieucongluan.com.vn",
+      "link": "https://thuonghieucongluan.com.vn/ninh-binh-tang-cuong-phong-ngua-ngo-doc-thuc-pham-tu-thuc-an-duong-pho-a345443.html",
+      "pub_date": "16/12/2026",
+      "fetched_date": "16/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Đam Rông 3 chủ động phòng ngừa ngộ độc thực phẩm dịp lễ Tết",
+      "summary": "Chính quyền huyện Đam Rông (Lâm Đồng) triển khai kế hoạch kiểm soát an toàn thực phẩm tại các cơ sở kinh doanh dịch vụ ăn uống và bếp ăn tập thể trong dịp lễ Tết.\n\n**Điểm cốt lõi:** Hoạt động tập trung vào việc ngăn ngừa ngộ độc thực phẩm thông qua kiểm tra điều kiện vệ sinh, nguồn gốc nguyên liệu và quy trình chế biến tại các cơ sở kinh doanh dịch vụ ăn uống trên địa bàn.\n\n**Góc nhìn thực chiến:** Đoàn kiểm tra sẽ tập trung vào hồ sơ lưu mẫu thức ăn 24h và sổ kiểm thực 3 bước theo Quyết định 1246/QĐ-BYT. Chủ cơ sở cần kiểm tra ngay: (1) Hóa đơn chứng từ chứng minh nguồn gốc nguyên liệu đầu vào; (2) Giấy xác nhận tập huấn kiến thức ATTP của nhân viên; (3) Tình trạng vệ sinh khu vực sơ chế để tránh nhiễm chéo. Đây là các điểm kiểm soát trọng yếu dễ bị xử phạt theo Nghị định 115/2018/NĐ-CP.",
+      "doc_type": "thanh_tra_cao_diem",
+      "priority": "thap",
+      "tags": [
+        "Ngộ độc",
+        "Kiểm thực 3 bước",
+        "Bếp ăn tập thể"
+      ],
+      "has_full_text": false,
+      "publisher": "Laodong.vn",
+      "link": "https://laodong.vn/xa-hoi/dam-rong-3-chu-dong-phong-ngua-ngo-doc-thuc-pham-dip-le-tet-1816155.ldo",
+      "pub_date": "15/12/2026",
+      "fetched_date": "16/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Bắc Ninh: Chuyển hồ sơ vụ bán 7.495 sản phẩm thực phẩm chức năng sang công an",
+      "summary": "Lực lượng Quản lý thị trường Bắc Ninh đã chuyển hồ sơ vụ việc kinh doanh 7.495 sản phẩm thực phẩm chức năng giả mạo nguồn gốc, mạo danh doanh nghiệp dược phẩm sang cơ quan công an điều tra.\n\n**Điểm cốt lõi:** Hộ kinh doanh Phan Quốc Hưng bị phát hiện tổ chức hội thảo, sử dụng phông nền mạo danh Công ty Cổ phần Dược phẩm BMP Pharma để bán thực phẩm chức năng với giá cao gấp nhiều lần giá nhập. Các sản phẩm này không rõ nguồn gốc, có dấu hiệu giả mạo nhãn hiệu và sử dụng thủ đoạn hoàn tiền gian dối để lừa đảo người tiêu dùng.\n\n**Góc nhìn thực chiến:** Đối với doanh nghiệp kinh doanh TPBVSK, rủi ro lớn nhất nằm ở việc kiểm soát kênh phân phối và tính pháp lý của các chương trình hội thảo. Cần rà soát ngay hồ sơ tự công bố sản phẩm theo Nghị định 15/2018/NĐ-CP và đối chiếu nhãn hàng hóa với Nghị định 37/2026/NĐ-CP. Tuyệt đối không để xảy ra tình trạng nhãn mác không khớp với bản công bố hoặc thông tin quảng cáo sai lệch so với hồ sơ đã đăng ký với cơ quan quản lý.",
+      "doc_type": "xu_phat_thu_hoi",
+      "priority": "trung_binh",
+      "tags": [
+        "TPBVSK",
+        "Ghi nhãn",
+        "Truy xuất nguồn gốc"
+      ],
+      "has_full_text": true,
+      "publisher": "Hangthat.vn",
+      "link": "https://hangthat.thuonghieucongluan.com.vn/bac-ninh-chuyen-ho-so-vu-ban-7-495-san-pham-thuc-pham-chuc-nang-sang-cong-an-a296108.html",
+      "pub_date": "15/12/2026",
+      "fetched_date": "16/12/2026"
+    },
+    {
+      "category": "Bộ Công Thương",
+      "title": "Ngành Đồ uống đặt yêu cầu an toàn thực phẩm song hành với phát triển bền vững",
+      "summary": "Diễn đàn Ngành Đồ uống Việt Nam 2026 nhấn mạnh yêu cầu siết chặt kiểm soát hàng giả, hàng nhập lậu và đẩy mạnh chuyển đổi số trong truy xuất nguồn gốc, quản lý chất lượng sản phẩm.\n\n**Điểm cốt lõi:** Ngành đồ uống đang đối mặt với thách thức từ hàng không rõ nguồn gốc, đòi hỏi doanh nghiệp phải tích hợp công nghệ vào kiểm soát nguyên liệu đầu vào, tự động hóa dây chuyền và minh bạch hóa thông tin sản phẩm. Giai đoạn 2026-2028 sẽ tập trung vào việc đồng bộ hóa chính sách và nâng cao trách nhiệm của doanh nghiệp trong chuỗi cung ứng.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát ngay sự tương thích giữa hệ thống truy xuất nguồn gốc nội bộ với các yêu cầu tại Nghị định 37/2026/NĐ-CP về ghi nhãn và truy xuất nguồn gốc. Đặc biệt, cần kiểm tra tính khớp nối giữa hồ sơ tự công bố sản phẩm (theo Nghị định 15/2018/NĐ-CP) với thông tin dinh dưỡng trên nhãn theo Thông tư 30/2026/TT-BYT. Đối với hàng nhập khẩu, phải lưu trữ đầy đủ COA và chứng từ kiểm soát chất lượng tại từng điểm kiểm soát tới hạn (CCP) để sẵn sàng cho công tác hậu kiểm.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Đồ uống",
+        "Truy xuất nguồn gốc",
+        "Ghi nhãn"
+      ],
+      "has_full_text": true,
+      "publisher": "Báo Thanh tra",
+      "link": "https://thanhtra.com.vn/an-sinh-47AB4F6D9/nganh-do-uong-dat-yeu-cau-an-toan-thuc-pham-song-hanh-voi-phat-trien-ben-vung-405a43ff2.html",
+      "pub_date": "15/12/2026",
+      "fetched_date": "16/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Quảng Ninh số hóa truy xuất nguồn gốc, nâng sức cạnh tranh cho sản phẩm OCOP",
+      "summary": "UBND thành phố Quảng Ninh ban hành Kế hoạch 520/KH-UBND, đặt mục tiêu 100% sản phẩm OCOP và hàng xuất khẩu phải tham gia hệ thống truy xuất nguồn gốc, sử dụng mã QR đến năm 2026.\n\n**Điểm cốt lõi:** Lộ trình số hóa giai đoạn 2026-2035 tập trung chuẩn hóa dữ liệu vùng trồng, cơ sở đóng gói và kết nối liên thông với Cổng thông tin truy xuất nguồn gốc quốc gia. Đến năm 2029, tỷ lệ sản phẩm sử dụng mã QR đạt 90-100%, đồng thời siết chặt kiểm soát sai lệch thông tin truy xuất.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần lưu ý tính pháp lý của dữ liệu trên mã QR phải khớp tuyệt đối với hồ sơ tự công bố theo Nghị định 15/2018/NĐ-CP. Rủi ro lớn nhất là thông tin truy xuất không đồng nhất với nhãn hàng hóa theo Nghị định 37/2026/NĐ-CP. Cần thiết lập ngay hệ thống nhật ký điện tử ghi chép chi tiết từ vùng nguyên liệu, nhật ký sản xuất đến kho vận để sẵn sàng cho việc hậu kiểm tính minh bạch của chuỗi cung ứng.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "OCOP"
+      ],
+      "has_full_text": true,
+      "publisher": "Thuonghieucongluan.com.vn",
+      "link": "https://thuonghieucongluan.com.vn/quang-ninh-so-hoa-truy-xuat-nguon-goc-nang-suc-canh-tranh-cho-san-pham-ocop-a345427.html",
+      "pub_date": "16/12/2026",
+      "fetched_date": "16/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Giữ vững mã số vùng trồng, đóng gói để sầu riêng Đồng Tháp vươn xa",
+      "summary": "Đồng Tháp đẩy mạnh quản lý mã số vùng trồng và cơ sở đóng gói sầu riêng nhằm đáp ứng các tiêu chuẩn kỹ thuật khắt khe cho thị trường xuất khẩu.\n\n**Điểm cốt lõi:** Việc duy trì mã số vùng trồng và cơ sở đóng gói là điều kiện tiên quyết để đảm bảo tính pháp lý và truy xuất nguồn gốc nông sản. Doanh nghiệp cần kiểm soát chặt chẽ dư lượng thuốc bảo vệ thực vật và tuân thủ các quy định về kiểm dịch thực vật tại thị trường đích.\n\n**Góc nhìn thực chiến:** Doanh nghiệp xuất khẩu cần thiết lập ma trận kiểm soát dư lượng (MRL) tại vườn và lưu trữ hồ sơ nhật ký canh tác theo thời gian thực. Đối với cơ sở đóng gói, điểm kiểm soát tới hạn (CCP) nằm ở quy trình vệ sinh thiết bị và kiểm soát sinh vật gây hại (pest control) để tránh bị hủy lô hàng tại cửa khẩu. Hãy đối chiếu hồ sơ truy xuất nguồn gốc với quy định tại Nghị định 37/2026/NĐ-CP về ghi nhãn và thông tin nguồn gốc hàng hóa.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Xuất khẩu",
+        "Truy xuất nguồn gốc"
+      ],
+      "has_full_text": false,
+      "publisher": "Báo Nông nghiệp và Môi trường",
+      "link": "https://nongnghiepmoitruong.vn/giu-vung-ma-so-vung-trong-dong-goi-de-sau-rieng-dong-thap-vuon-xa-d845416.html",
+      "pub_date": "15/12/2026",
+      "fetched_date": "16/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Nông sản phải có 'căn cước số': nhà vườn, doanh nghiệp cần chuẩn bị gì?",
+      "summary": "Nghị định 372/2026/NĐ-CP, có hiệu lực từ 01/01/2027, thiết lập hệ thống định danh số (UID) và danh tính số (DID) bắt buộc cho hàng hóa, thay đổi căn bản phương thức truy xuất nguồn gốc nông sản.\n\n**Điểm cốt lõi:** Mỗi lô hàng sẽ được gắn mã UID chuẩn GS1, cho phép quét QR để truy vết lịch sử lưu thông. Doanh nghiệp sử dụng mã DID để ký số dữ liệu thay cho giấy tờ truyền thống. Dù chưa bắt buộc toàn diện, các nhóm hàng rủi ro cao và yêu cầu từ thị trường xuất khẩu sẽ là áp lực buộc doanh nghiệp phải chuẩn hóa dữ liệu ngay từ bây giờ.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát lại ma trận truy xuất nguồn gốc trong hệ thống HACCP/ISO 22000 để tích hợp mã UID vào quy trình quản lý lô hàng. Lỗi dễ bị phạt nhất là sai lệch dữ liệu giữa hóa đơn điện tử và thực tế sản phẩm. Cần chuẩn bị ngay hồ sơ số hóa về mã vạch thương phẩm GTIN và tọa độ vùng trồng để đáp ứng yêu cầu từ các chuỗi bán lẻ và thị trường xuất khẩu như EUDR.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "Số hóa"
+      ],
+      "has_full_text": true,
+      "publisher": "Vietnam.vn",
+      "link": "https://www.vietnam.vn/nong-san-phai-co-can-cuoc-so-nha-vuon-doanh-nghiep-can-chuan-bi-gi",
+      "pub_date": "16/12/2026",
+      "fetched_date": "16/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "TCVN 14251:2024: Kiểm soát chất lượng sản phẩm, hàng hóa thông qua phân tích cảm quan",
+      "summary": "TCVN 14251:2024 (tương đương ISO 20613:2019) chính thức thiết lập khung hướng dẫn khoa học cho việc áp dụng phân tích cảm quan trong kiểm soát chất lượng tại các nhà máy sản xuất thực phẩm.\n\n**Điểm cốt lõi:** Tiêu chuẩn này thay thế việc đánh giá cảm quan dựa trên kinh nghiệm cá nhân bằng quy trình chuẩn hóa, bao gồm: xác định thuộc tính chất lượng, thiết lập tiêu chí văn bản hóa, áp dụng các phép thử (đạt/không đạt, so sánh, mô tả) và tích hợp đánh giá cảm quan vào mọi giai đoạn sản xuất thay vì chỉ kiểm tra thành phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần cập nhật ngay TCVN 14251:2024 vào hệ thống tài liệu ISO 22000/HACCP. Lỗi phổ biến nhất là thiếu hồ sơ chứng minh tính nhất quán của hội đồng đánh giá. Cần thiết lập ngay bảng tiêu chí cảm quan (Sensory Specification) cho từng CCP, lưu trữ phiếu kết quả thử nghiệm theo lô và đối chiếu với bản tự công bố sản phẩm theo Nghị định 15/2018/NĐ-CP để đảm bảo tính đồng nhất giữa thực tế sản xuất và hồ sơ pháp lý.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "TCVN",
+        "Kiểm soát chất lượng",
+        "Phân tích cảm quan"
+      ],
+      "has_full_text": true,
+      "publisher": "VietQ.vn",
+      "link": "https://vietq.vn/tcvn-142512024-kiem-soat-chat-luong-san-pham-hang-hoa-thong-qua-phan-tich-cam-quan-d245810.html",
+      "pub_date": "11/12/2026",
+      "fetched_date": "16/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Sau ngộ độc thực phẩm, người dân đòi bồi thường thế nào?",
