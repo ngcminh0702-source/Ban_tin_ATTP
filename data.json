@@ -1,9 +1,79 @@
 {
-  "updated_at": "13:43 ngày 16/12/2026",
-  "models_used": [],
-  "new_today": 0,
+  "updated_at": "23:49 ngày 16/12/2026",
+  "models_used": [
+    "gemini-3.1-flash-lite"
+  ],
+  "new_today": 4,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Danh mục động vật, sản phẩm động vật thủy sản phải kiểm dịch từ 01/01/2027 gồm những gì?",
+      "summary": "Từ ngày 01/01/2027, Thông tư 52/2026/TT-BNNMT chính thức áp dụng danh mục 11 nhóm động vật và 03 nhóm sản phẩm thủy sản bắt buộc phải kiểm dịch khi lưu thông, xuất nhập khẩu.\n\n**Điểm cốt lõi:** Quy định mới liệt kê chi tiết các nhóm đối tượng từ cá, giáp xác, thân mềm đến động vật có vú sống dưới nước thuộc diện kiểm dịch. Doanh nghiệp cần đối chiếu danh mục tại Phụ lục II và các trường hợp miễn kiểm dịch tại Phụ lục IV của Thông tư 52/2026/TT-BNNMT để chủ động kế hoạch kinh doanh.\n\n**Góc nhìn thực chiến:** Đối với doanh nghiệp nhập khẩu và chế biến thủy sản, rủi ro lớn nhất là thiếu giấy chứng nhận kiểm dịch cho các loài nằm trong danh mục mới, dẫn đến bị đình chỉ thông quan hoặc xử phạt theo Nghị định 115/2018/NĐ-CP. Cần rà soát ngay mã HS của nguyên liệu đầu vào, cập nhật ma trận danh mục kiểm dịch vào quy trình kiểm soát nhà cung cấp (Supplier Approval) và đảm bảo hồ sơ truy xuất nguồn gốc khớp với danh mục quy định trước thời điểm 01/01/2027.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Thủy sản",
+        "Kiểm dịch",
+        "Nhập khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "LuatVietnam",
+      "link": "https://luatvietnam.vn/linh-vuc-khac/danh-muc-dong-vat-san-pham-dong-vat-thuy-san-phai-kiem-dich-tu-01-01-2027-gom-nhung-gi-883-117336-article.html",
+      "pub_date": "16/12/2026",
+      "fetched_date": "16/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Công bố hệ thống dữ liệu phục vụ truy xuất nguồn gốc cà phê",
+      "summary": "Bộ Nông nghiệp và Phát triển nông thôn chính thức công bố hệ thống dữ liệu số tập trung nhằm chuẩn hóa quy trình truy xuất nguồn gốc cho toàn bộ chuỗi cung ứng cà phê tại Việt Nam.\n\n**Điểm cốt lõi:** Hệ thống mới thiết lập cơ sở dữ liệu đồng bộ từ vùng trồng, cơ sở thu mua đến nhà máy chế biến, đảm bảo tính minh bạch về nguồn gốc và đáp ứng các tiêu chuẩn kỹ thuật khắt khe của thị trường quốc tế, đặc biệt là quy định chống phá rừng (EUDR).\n\n**Góc nhìn thực chiến:** Đối với doanh nghiệp xuất khẩu, đây là yêu cầu bắt buộc để chuẩn bị hồ sơ mã số vùng trồng và bản đồ định vị GPS. Cần rà soát lại toàn bộ hồ sơ đầu vào, đối chiếu dữ liệu sổ sách thu mua với hệ thống số mới để tránh sai lệch thông tin khi cơ quan chức năng hậu kiểm. Đảm bảo tính liên kết dữ liệu trong hệ thống HACCP/ISO 22000 tại khâu tiếp nhận nguyên liệu để chứng minh tính truy xuất ngược theo quy định tại Nghị định 37/2026/NĐ-CP.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Cà phê",
+        "Truy xuất nguồn gốc",
+        "Nông sản"
+      ],
+      "has_full_text": false,
+      "publisher": "Báo Nông nghiệp và Môi trường",
+      "link": "https://nongnghiepmoitruong.vn/cong-bo-he-thong-du-lieu-phuc-vu-truy-xuat-nguon-goc-ca-phe-d845539.html",
+      "pub_date": "16/12/2026",
+      "fetched_date": "16/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Nông dân trồng sầu riêng Đắk Lắk lo mã số vùng trồng bị mạo danh, cây giống kém chất lượng",
+      "summary": "Nông dân trồng sầu riêng tại Đắk Lắk đang đối mặt với rủi ro uy tín nghiêm trọng do tình trạng mạo danh mã số vùng trồng và sự trà trộn của nguồn giống kém chất lượng.\n\n**Điểm cốt lõi:** Việc mạo danh mã số vùng trồng không chỉ làm mất kiểm soát chất lượng nông sản mà còn đe dọa trực tiếp đến các đơn hàng xuất khẩu chính ngạch. Tình trạng cây giống không rõ nguồn gốc làm suy giảm năng suất và chất lượng quả, gây khó khăn cho việc truy xuất nguồn gốc theo tiêu chuẩn kỹ thuật hiện hành.\n\n**Góc nhìn thực chiến:** Doanh nghiệp thu mua cần kiểm soát chặt chẽ hồ sơ đầu vào bằng cách đối chiếu mã số vùng trồng với dữ liệu thực tế tại địa phương. Cần thiết lập chốt kiểm soát (CCP) tại khâu tiếp nhận: kiểm tra biên bản giao nhận, chứng chỉ nguồn gốc giống và nhật ký canh tác. Tuyệt đối không thu mua hàng hóa không có hồ sơ truy xuất nguồn gốc rõ ràng để tránh rủi ro bị từ chối kiểm dịch hoặc thu hồi lô hàng xuất khẩu.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Sầu riêng"
+      ],
+      "has_full_text": false,
+      "publisher": "Báo Dân Việt",
+      "link": "https://danviet.vn/nong-dan-trong-sau-rieng-dak-lak-lo-ma-so-vung-trong-bi-mao-danh-cay-giong-kem-chat-luong-d1483154.html",
+      "pub_date": "16/12/2026",
+      "fetched_date": "16/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Tiêu chuẩn VietGAP góp phần nâng cao chất lượng nuôi trồng thủy sản bền vững",
+      "summary": "TCVN 13582-2:2026 chính thức thiết lập chuẩn mực thực hành nuôi trồng thủy sản tốt (VietGAP) cho các loại hình nuôi trên biển, sông, hồ, đầm, phá nhằm kiểm soát chặt chẽ an toàn thực phẩm từ gốc.\n\n**Điểm cốt lõi:** Tiêu chuẩn quy định khắt khe về địa điểm nuôi, chất lượng con giống, kiểm soát thức ăn và hóa chất thú y. Cơ sở bắt buộc phải lưu trữ hồ sơ truy xuất nguồn gốc tối thiểu 24 tháng, thực hiện kiểm tra nội bộ định kỳ hàng năm và có quy trình xử lý, thu hồi sản phẩm không đạt chuẩn.\n\n**Góc nhìn thực chiến:** Doanh nghiệp thủy sản cần rà soát ngay ma trận kiểm soát mối nguy (HACCP) tại các điểm CCP như: nguồn nước đầu vào, dư lượng kháng sinh trong thức ăn và thời gian ngừng thuốc trước thu hoạch. Hồ sơ bắt buộc phải có nhật ký sản xuất chi tiết và COA (giấy chứng nhận phân tích) của từng lô giống/thức ăn để đáp ứng yêu cầu truy xuất nguồn gốc theo Nghị định 37/2026/NĐ-CP khi đưa sản phẩm ra thị trường.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Thủy sản",
+        "VietGAP",
+        "Truy xuất nguồn gốc"
+      ],
+      "has_full_text": true,
+      "publisher": "VietQ.vn",
+      "link": "https://vietq.vn/tieu-chuan-vietgap-gop-phan-nang-cao-chat-luong-nuoi-trong-thuy-san-ben-vung-d245892.html",
+      "pub_date": "16/12/2026",
+      "fetched_date": "16/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Sửa Luật An toàn thực phẩm: Giảm tiền kiểm nhưng không giảm trách nhiệm",
