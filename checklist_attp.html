@@ -476,10 +476,10 @@
         </div>
         <div class="author-strip">
             <div class="author-left">
-                <strong>Nguyễn Công Minh</strong><br>
-                Pháp lý Công bố &amp; Hệ thống ISO 22000 • ISO 9001 • ISO 14001 • ISO 45001 • HACCP
+                <strong id="clAuthorName">Nguyễn Công Minh</strong><br>
+                <span id="clAuthorRole">Pháp lý Công bố &amp; Hệ thống ISO 22000 • ISO 9001 • ISO 14001 • ISO 45001 • HACCP</span>
             </div>
-            <a href="tel:0837022003" class="author-right">📞 Zalo / SĐT: 083 7022003</a>
+            <a id="clAuthorPhone" href="tel:0837022003" class="author-right">Zalo / SĐT: 083 7022003</a>
         </div>
     </header>
 
@@ -592,6 +592,38 @@
         refreshScore();
     }
 
+    let primaryContact = {
+        name: "Nguyễn Công Minh",
+        role: "Pháp lý Công bố & Hệ thống ISO 22000 • ISO 9001 • ISO 14001 • ISO 45001 • HACCP",
+        phoneDisplay: "083 7022003",
+        phoneRaw: "0837022003",
+        zaloNumber: "0837022003"
+    };
+
+    async function loadChecklistContact() {
+        try {
+            const res = await fetch('site_config.json?t=' + Date.now());
+            if (!res.ok) return;
+            const cfg = await res.json();
+            const contacts = Array.isArray(cfg.contacts) ? cfg.contacts : [];
+            if (!contacts.length) return;
+            const p = contacts.find(c => c.isPrimary) || contacts[0];
+            primaryContact = {
+                name: p.name || primaryContact.name,
+                role: p.role || primaryContact.role,
+                phoneDisplay: p.phoneDisplay || primaryContact.phoneDisplay,
+                phoneRaw: p.phoneRaw || (p.phoneDisplay || '').replace(/\D/g, '') || primaryContact.phoneRaw,
+                zaloNumber: p.zaloNumber || p.phoneRaw || primaryContact.zaloNumber
+            };
+            document.getElementById('clAuthorName').textContent = primaryContact.name;
+            document.getElementById('clAuthorRole').textContent = primaryContact.role;
+            const ph = document.getElementById('clAuthorPhone');
+            ph.href = 'tel:' + primaryContact.phoneRaw;
+            ph.textContent = 'Zalo / SĐT: ' + primaryContact.phoneDisplay;
+            document.getElementById('ctaZaloBtn').textContent = `Gửi kết quả qua Zalo (${primaryContact.phoneDisplay})`;
+        } catch (_) {}
+    }
+
     function sendResultToZalo() {
         const meta = TAB_META[currentTab];
         const items = [...document.querySelectorAll('.section:not(.hidden) .check-item')];
@@ -605,22 +637,24 @@
             else missing.push(label);
         });
 
-        let msg = `Chào Minh, mình vừa tự kiểm tra bộ Checklist [${meta.shortName}] — Kết quả: Đạt ${done.length}/${total} mục.`;
+        let msg = `Chào ${primaryContact.name}, mình vừa tự kiểm tra bộ Checklist [${meta.shortName}] — Kết quả: Đạt ${done.length}/${total} mục.`;
         if (missing.length) {
             msg += `\n\nCác mục cơ sở mình CÒN THIẾU / CHƯA CHẮC:\n` + missing.map((m, i) => `${i + 1}. ${m}`).join('\n');
-            msg += `\n\nNhờ Minh tư vấn giúp mình cách hoàn thiện các mục này nhé!`;
+            msg += `\n\nNhờ bạn tư vấn giúp mình cách hoàn thiện các mục này nhé!`;
         } else {
-            msg += `\nCơ sở mình đã tick đủ các mục cơ bản, nhờ Minh xem thêm giúp cho chắc chắn nhé!`;
+            msg += `\nCơ sở mình đã tick đủ các mục cơ bản, nhờ bạn xem thêm giúp cho chắc chắn nhé!`;
         }
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(msg).catch(() => {});
         }
-        document.getElementById('sendNotice').textContent = "✅ Đã tự động copy tóm tắt kết quả! Nếu Zalo chưa tự điền chữ, bạn chỉ cần bấm Dán (Paste) và gửi cho Minh.";
-        showToast("✅ Đã copy kết quả Checklist — đang mở Zalo!");
-        const zaloUrl = `https://zalo.me/0837022003?text=${encodeURIComponent(msg)}`;
+        document.getElementById('sendNotice').textContent = "Đã tự động copy tóm tắt kết quả! Nếu Zalo chưa tự điền chữ, bạn chỉ cần bấm Dán (Paste) và gửi.";
+        showToast("Đã copy kết quả Checklist — đang mở Zalo!");
+        const zaloUrl = `https://zalo.me/${encodeURIComponent(primaryContact.zaloNumber)}?text=${encodeURIComponent(msg)}`;
         window.open(zaloUrl, '_blank', 'noopener');
     }
+
+    loadChecklistContact();
 
     let toastTimer = null;
     function showToast(message) {

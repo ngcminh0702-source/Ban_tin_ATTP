@@ -1,0 +1,33 @@
+{
+  "site_title": "Bản Tin Pháp Luật ATTP",
+  "site_subtitle": "Cập nhật QCVN, Nghị định, hậu kiểm & góc nhìn thực chiến Công bố • Ghi nhãn • ISO • HACCP",
+  "contacts": [
+    {
+      "name": "Nguyễn Công Minh",
+      "role": "Pháp lý Hồ sơ Công bố & Hệ thống ISO • HACCP",
+      "phoneRaw": "0837022003",
+      "phoneDisplay": "083 7022003",
+      "zaloNumber": "0837022003",
+      "email": "",
+      "isPrimary": true
+    }
+  ],
+  "services": [
+    {
+      "title": "Hồ sơ Tự công bố / Đăng ký công bố",
+      "desc": "sản phẩm trong nước và nhập khẩu."
+    },
+    {
+      "title": "Rà soát nhãn thực phẩm.",
+      "desc": ""
+    },
+    {
+      "title": "Tư vấn, đánh giá & hoàn thiện hồ sơ",
+      "desc": "ISO 22000, ISO 9001, ISO 14001, ISO 45001, HACCP."
+    },
+    {
+      "title": "Rà soát hồ sơ đón đoàn hậu kiểm",
+      "desc": "cho cơ sở sản xuất, kinh doanh thực phẩm & F&B."
+    }
+  ]
+}

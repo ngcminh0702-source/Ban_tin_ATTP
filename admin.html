@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị Thông Tin Cá Nhân &amp; Liên Hệ | Bản Tin ATTP</title>
+    <link rel="icon" type="image/png" href="Logo%20IFT.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-serif: "Lora", Georgia, serif;
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --font-mono: "JetBrains Mono", ui-monospace, monospace;
+            --bg: #f4f6fa;
+            --card: #ffffff;
+            --soft: #f8fafc;
+            --navy: #0b1f3a;
+            --navy-2: #163d6e;
+            --text: #0f172a;
+            --body: #334155;
+            --muted: #64748b;
+            --accent: #0b63f6;
+            --accent-soft: rgba(11, 99, 246, 0.1);
+            --green: #059669;
+            --danger: #dc2626;
+            --border: rgba(15, 23, 42, 0.10);
+            --spring: cubic-bezier(.34, 1.45, .64, 1);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0 0 60px;
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 31, 58, 0.88);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            backdrop-filter: blur(20px) saturate(180%);
+            color: #fff;
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.14);
+        }
+        .topbar-inner {
+            max-width: 920px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .topbar h1 {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            margin: 0;
+        }
+        .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 0;
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform .35s var(--spring), opacity .2s;
+        }
+        .btn:active { transform: scale(1.02, .93); }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-glass {
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.22);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            box-shadow: 0 8px 20px -8px rgba(5, 150, 105, 0.6);
+        }
+        .btn-outline {
+            background: var(--soft);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-add {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid rgba(11, 99, 246, 0.22);
+            padding: 7px 14px;
+            font-size: 12.5px;
+        }
+        .btn-del {
+            background: rgba(220, 38, 38, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .btn-star {
+            background: var(--soft);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .btn-star.is-primary {
+            background: rgba(11, 99, 246, 0.12);
+            color: var(--accent);
+            border-color: rgba(11, 99, 246, 0.35);
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 22px auto 0;
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .status-bar {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+        .status-bar.info { display: block; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+        .status-bar.ok { display: block; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+        .status-bar.err { display: block; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 22px;
+            box-shadow: 0 4px 18px -8px rgba(11, 31, 58, 0.08);
+        }
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .card-head h2 {
+            font-family: var(--font-serif);
+            font-size: 17px;
+            margin: 0;
+            color: var(--navy);
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        @media (max-width: 640px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+        .field { display: flex; flex-direction: column; gap: 5px; }
+        .field label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+        .field input, .field textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: var(--text);
+            background: var(--soft);
+        }
+        .field input:focus, .field textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #fff;
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+        .item-box {
+            background: var(--soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+        }
+        .item-box:last-child { margin-bottom: 0; }
+        .item-box-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .item-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+        .token-note {
+            font-size: 12.2px;
+            color: var(--muted);
+            margin: 6px 0 0;
+        }
+        .footer-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <h1>Quản trị Thông tin &amp; Liên hệ</h1>
+        <div class="topbar-actions">
+            <a href="index.html" class="btn btn-glass">← Xem trang chính</a>
+            <button type="button" id="saveTopBtn" class="btn btn-primary" onclick="publishToGitHub()">Lưu &amp; Cập nhật lên Web</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <div id="statusBar" class="status-bar"></div>
+
+    <!-- 1. GitHub Token (lưu riêng trên máy bạn) -->
+    <section class="card">
+        <div class="card-head">
+            <h2>1. Kết nối cập nhật tự động (GitHub Token)</h2>
+        </div>
+        <div class="field">
+            <label for="ghTokenInput">GitHub Personal Access Token (quyền Repository Contents: Read &amp; Write — chỉ lưu trên trình duyệt máy bạn)</label>
+            <input type="password" id="ghTokenInput" placeholder="Dán github_pat_... (chỉ cần dán 1 lần)" oninput="localStorage.setItem('gh_attp_contents_token', this.value.trim())">
+        </div>
+        <p class="token-note">Nếu chưa có quyền <strong>Contents: Read and write</strong>, vào <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Settings → Fine-grained tokens</a>, chọn repo <strong>Ban_tin_ATTP</strong> và bật <strong>Contents: Read and write</strong>.</p>
+    </section>
+
+    <!-- 2. Thông tin chung của Web -->
+    <section class="card">
+        <div class="card-head">
+            <h2>2. Tiêu đề &amp; Mô tả đầu trang</h2>
+        </div>
+        <div class="grid-2">
+            <div class="field">
+                <label for="siteTitleInput">Tên trang web</label>
+                <input type="text" id="siteTitleInput" placeholder="Bản Tin Pháp Luật ATTP">
+            </div>
+            <div class="field">
+                <label for="siteSubInput">Dòng mô tả phụ</label>
+                <input type="text" id="siteSubInput" placeholder="Cập nhật QCVN, Nghị định...">
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Danh sách Người liên hệ & SĐT -->
+    <section class="card">
+        <div class="card-head">
+            <h2>3. Danh sách Người liên hệ &amp; Số điện thoại / Zalo</h2>
+            <button type="button" class="btn btn-add" onclick="addContact()">+ Thêm người liên hệ / SĐT</button>
+        </div>
+        <div id="contactsList"></div>
+    </section>
+
+    <!-- 4. Danh sách Dịch vụ -->
+    <section class="card">
+        <div class="card-head">
+            <h2>4. Danh sách Dịch vụ hiển thị</h2>
+            <button type="button" class="btn btn-add" onclick="addService()">+ Thêm dịch vụ</button>
+        </div>
+        <div id="servicesList"></div>
+    </section>
+
+    <!-- Action Bar -->
+    <section class="card">
+        <div class="footer-bar">
+            <button type="button" class="btn btn-outline" onclick="downloadConfigJson()">Tải file site_config.json (dự phòng)</button>
+            <button type="button" id="saveBottomBtn" class="btn btn-primary" onclick="publishToGitHub()">Lưu &amp; Cập nhật lên Web ngay</button>
+        </div>
+    </section>
+</main>
+
+<script>
+    const OWNER = "ngcminh0702-source";
+    const REPO = "Ban_tin_ATTP";
+    const FILE_PATH = "site_config.json";
+
+    let config = {
+        site_title: "Bản Tin Pháp Luật ATTP",
+        site_subtitle: "Cập nhật QCVN, Nghị định, hậu kiểm & góc nhìn thực chiến Công bố • Ghi nhãn • ISO • HACCP",
+        contacts: [],
+        services: []
+    };
+
+    function showStatus(msg, type = 'info') {
+        const el = document.getElementById('statusBar');
+        el.className = 'status-bar ' + type;
+        el.innerHTML = msg;
+    }
+
+    function escapeAttr(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/"/g, "&quot;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+    }
+
+    function renderContacts() {
+        const host = document.getElementById('contactsList');
+        if (!config.contacts.length) {
+            host.innerHTML = '<p style="color:var(--muted);font-size:13px;margin:0;">Chưa có người liên hệ nào. Bấm "+ Thêm người liên hệ / SĐT" ở trên.</p>';
+            return;
+        }
+        host.innerHTML = config.contacts.map((c, idx) => `
+            <div class="item-box">
+                <div class="item-box-head">
+                    <span class="item-label">LIÊN HỆ #${String(idx + 1).padStart(2, '0')} ${c.isPrimary ? '(Liên hệ chính trên Header)' : ''}</span>
+                    <div style="display:flex;gap:6px;">
+                        <button type="button" class="btn btn-star ${c.isPrimary ? 'is-primary' : ''}" onclick="setPrimaryContact(${idx})">${c.isPrimary ? 'Đang là liên hệ chính' : 'Đặt làm liên hệ chính'}</button>
+                        ${config.contacts.length > 1 ? `<button type="button" class="btn btn-del" onclick="removeContact(${idx})">Xóa</button>` : ''}
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Họ tên người liên hệ</label>
+                        <input type="text" value="${escapeAttr(c.name)}" placeholder="VD: Nguyễn Công Minh" oninput="config.contacts[${idx}].name = this.value">
+                    </div>
+                    <div class="field">
+                        <label>Chức danh / Chuyên môn</label>
+                        <input type="text" value="${escapeAttr(c.role)}" placeholder="VD: Pháp lý Công bố & ISO/HACCP" oninput="config.contacts[${idx}].role = this.value">
+                    </div>
+                    <div class="field">
+                        <label>Số điện thoại hiển thị</label>
+                        <input type="text" value="${escapeAttr(c.phoneDisplay)}" placeholder="VD: 083 7022003" oninput="onPhoneInput(${idx}, this.value)">
+                    </div>
+                    <div class="field">
+                        <label>Số Zalo (viết liền, để trống nếu trùng SĐT)</label>
+                        <input type="text" value="${escapeAttr(c.zaloNumber)}" placeholder="VD: 0837022003" oninput="config.contacts[${idx}].zaloNumber = this.value.replace(/\\D/g, '')">
+                    </div>
+                    <div class="field">
+                        <label>Email (tùy chọn)</label>
+                        <input type="email" value="${escapeAttr(c.email || '')}" placeholder="VD: minh@domain.com" oninput="config.contacts[${idx}].email = this.value.trim()">
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function onPhoneInput(idx, val) {
+        const cleanDigits = val.replace(/\D/g, '');
+        const prevRaw = config.contacts[idx].phoneRaw;
+        config.contacts[idx].phoneDisplay = val;
+        config.contacts[idx].phoneRaw = cleanDigits;
+        // Nếu Zalo đang trùng SĐT cũ hoặc trống thì tự đồng bộ theo
+        if (!config.contacts[idx].zaloNumber || config.contacts[idx].zaloNumber === prevRaw) {
+            config.contacts[idx].zaloNumber = cleanDigits;
+        }
+    }
+
+    function setPrimaryContact(idx) {
+        config.contacts.forEach((c, i) => { c.isPrimary = (i === idx); });
+        renderContacts();
+    }
+
+    function addContact() {
+        config.contacts.push({
+            name: "",
+            role: "Hỗ trợ Pháp lý & Chứng nhận ATTP",
+            phoneRaw: "",
+            phoneDisplay: "",
+            zaloNumber: "",
+            email: "",
+            isPrimary: config.contacts.length === 0
+        });
+        renderContacts();
+    }
+
+    function removeContact(idx) {
+        const wasPrimary = config.contacts[idx].isPrimary;
+        config.contacts.splice(idx, 1);
+        if (wasPrimary && config.contacts.length) config.contacts[0].isPrimary = true;
+        renderContacts();
+    }
+
+    function renderServices() {
+        const host = document.getElementById('servicesList');
+        host.innerHTML = config.services.map((s, idx) => `
+            <div class="item-box">
+                <div class="item-box-head">
+                    <span class="item-label">DỊCH VỤ ${String(idx + 1).padStart(2, '0')}</span>
+                    ${config.services.length > 1 ? `<button type="button" class="btn btn-del" onclick="removeService(${idx})">Xóa</button>` : ''}
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Phần in đậm (Tiêu đề dịch vụ)</label>
+                        <input type="text" value="${escapeAttr(s.title)}" oninput="config.services[${idx}].title = this.value">
+                    </div>
+                    <div class="field">
+                        <label>Phần mô tả đi kèm (có thể để trống)</label>
+                        <input type="text" value="${escapeAttr(s.desc)}" oninput="config.services[${idx}].desc = this.value">
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function addService() {
+        config.services.push({ title: "Dịch vụ mới", desc: "" });
+        renderServices();
+    }
+
+    function removeService(idx) {
+        config.services.splice(idx, 1);
+        renderServices();
+    }
+
+    function collectConfig() {
+        config.site_title = document.getElementById('siteTitleInput').value.trim() || "Bản Tin Pháp Luật ATTP";
+        config.site_subtitle = document.getElementById('siteSubInput').value.trim();
+        config.contacts = config.contacts
+            .map(c => ({
+                name: (c.name || "").trim(),
+                role: (c.role || "").trim(),
+                phoneDisplay: (c.phoneDisplay || "").trim(),
+                phoneRaw: (c.phoneRaw || (c.phoneDisplay || "").replace(/\D/g, '')).trim(),
+                zaloNumber: (c.zaloNumber || (c.phoneDisplay || "").replace(/\D/g, '')).trim(),
+                email: (c.email || "").trim(),
+                isPrimary: !!c.isPrimary
+            }))
+            .filter(c => c.name || c.phoneRaw);
+        if (config.contacts.length && !config.contacts.some(c => c.isPrimary)) {
+            config.contacts[0].isPrimary = true;
+        }
+        config.services = config.services
+            .map(s => ({ title: (s.title || "").trim(), desc: (s.desc || "").trim() }))
+            .filter(s => s.title);
+        return config;
+    }
+
+    function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return btoa(bin);
+    }
+
+    async function publishToGitHub() {
+        const token = document.getElementById('ghTokenInput').value.trim();
+        if (!token) {
+            showStatus("Hãy dán GitHub Personal Access Token (có quyền Contents: Read & Write) vào mục 1 trước khi bấm Lưu.", "err");
+            document.getElementById('ghTokenInput').focus();
+            return;
+        }
+        localStorage.setItem('gh_attp_contents_token', token);
+        const payload = collectConfig();
+        if (!payload.contacts.length) {
+            showStatus("Cần ít nhất 1 người liên hệ có tên hoặc số điện thoại.", "err");
+            return;
+        }
+
+        const btns = [document.getElementById('saveTopBtn'), document.getElementById('saveBottomBtn')];
+        btns.forEach(b => { b.disabled = true; b.textContent = "Đang lưu lên GitHub..."; });
+        showStatus("Đang kết nối GitHub để cập nhật site_config.json...", "info");
+
+        const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`;
+        const headers = {
+            'Accept': 'application/vnd.github+json',
+            'Authorization': `Bearer ${token}`,
+            'X-GitHub-Api-Version': '2022-11-28',
+            'Content-Type': 'application/json'
+        };
+
+        try {
+            let sha = undefined;
+            const getRes = await fetch(apiUrl + '?ref=main', { headers });
+            if (getRes.ok) {
+                const existing = await getRes.json();
+                sha = existing.sha;
+            } else if (getRes.status !== 404) {
+                throw new Error(`Không đọc được file trên GitHub (HTTP ${getRes.status}). Hãy kiểm tra Token.`);
+            }
+
+            const jsonStr = JSON.stringify(payload, null, 2) + "\n";
+            const putBody = {
+                message: "Cap nhat thong tin ca nhan & lien he tu trang admin",
+                content: utf8ToBase64(jsonStr),
+                branch: "main"
+            };
+            if (sha) putBody.sha = sha;
+
+            const putRes = await fetch(apiUrl, {
+                method: 'PUT',
+                headers,
+                body: JSON.stringify(putBody)
+            });
+
+            if (!putRes.ok) {
+                const errJson = await putRes.json().catch(() => ({}));
+                throw new Error(errJson.message || `HTTP ${putRes.status} — Kiểm tra quyền Contents: Read & Write của Token.`);
+            }
+
+            showStatus("Đã lưu thành công lên GitHub! Đợi khoảng 30–60 giây để GitHub Pages cập nhật rồi mở trang chính nhấn Ctrl + F5 để xem thay đổi.", "ok");
+        } catch (err) {
+            showStatus("Lỗi lưu lên GitHub: " + err.message, "err");
+        } finally {
+            btns.forEach(b => { b.disabled = false; b.textContent = "Lưu & Cập nhật lên Web"; });
+        }
+    }
+
+    function downloadConfigJson() {
+        const payload = collectConfig();
+        const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'site_config.json';
+        a.click();
+        showStatus("Đã tải file site_config.json về máy.", "ok");
+    }
+
+    async function init() {
+        const savedToken = localStorage.getItem('gh_attp_contents_token') || localStorage.getItem('gh_attp_token') || "";
+        if (savedToken) document.getElementById('ghTokenInput').value = savedToken;
+
+        try {
+            const res = await fetch('site_config.json?t=' + Date.now());
+            if (res.ok) {
+                config = await res.json();
+            }
+        } catch (_) {}
+
+        if (!Array.isArray(config.contacts) || !config.contacts.length) {
+            config.contacts = [{
+                name: "Nguyễn Công Minh",
+                role: "Pháp lý Hồ sơ Công bố & Hệ thống ISO • HACCP",
+                phoneRaw: "0837022003",
+                phoneDisplay: "083 7022003",
+                zaloNumber: "0837022003",
+                email: "",
+                isPrimary: true
+            }];
+        }
+        if (!Array.isArray(config.services) || !config.services.length) {
+            config.services = [
+                { title: "Hồ sơ Tự công bố / Đăng ký công bố", desc: "sản phẩm trong nước và nhập khẩu." },
+                { title: "Rà soát nhãn thực phẩm.", desc: "" },
+                { title: "Tư vấn, đánh giá & hoàn thiện hồ sơ", desc: "ISO 22000, ISO 9001, ISO 14001, ISO 45001, HACCP." },
+                { title: "Rà soát hồ sơ đón đoàn hậu kiểm", desc: "cho cơ sở sản xuất, kinh doanh thực phẩm & F&B." }
+            ];
+        }
+
+        document.getElementById('siteTitleInput').value = config.site_title || "";
+        document.getElementById('siteSubInput').value = config.site_subtitle || "";
+        renderContacts();
+        renderServices();
+    }
+
+    init();
+</script>
+</body>
+</html>

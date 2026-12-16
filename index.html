@@ -913,6 +913,47 @@
         .btn-copy-phone:hover { border-color: var(--accent); color: var(--accent); }
         .btn-copy-phone:active { transform: scale(.94); }
 
+        .extra-contacts {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: none;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .extra-contacts-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--muted);
+        }
+        .extra-contact-row {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 11px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .extra-c-name { font-size: 13px; font-weight: 700; color: var(--text); }
+        .extra-c-role { font-size: 11.5px; color: var(--muted); }
+        .extra-c-phone { font-family: var(--font-mono); font-size: 11.8px; color: var(--accent); margin-top: 2px; }
+        .extra-c-actions { display: flex; gap: 5px; flex-shrink: 0; }
+        .extra-c-btn {
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 5px 9px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: var(--card);
+        }
+        .extra-c-btn.zalo { background: var(--zalo); color: #fff; border-color: transparent; }
+
         .checklist-card {
             flex-shrink: 0;
             background: var(--card);
@@ -1158,7 +1199,48 @@
             .layout-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
             .sidebar { display: contents !important; }
             .consult-card { order: 1; }
-            .checklist-card { order: 2; }
+            .extra-contacts {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: none;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .extra-contacts-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--muted);
+        }
+        .extra-contact-row {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 11px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .extra-c-name { font-size: 13px; font-weight: 700; color: var(--text); }
+        .extra-c-role { font-size: 11.5px; color: var(--muted); }
+        .extra-c-phone { font-family: var(--font-mono); font-size: 11.8px; color: var(--accent); margin-top: 2px; }
+        .extra-c-actions { display: flex; gap: 5px; flex-shrink: 0; }
+        .extra-c-btn {
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 5px 9px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: var(--card);
+        }
+        .extra-c-btn.zalo { background: var(--zalo); color: #fff; border-color: transparent; }
+
+        .checklist-card { order: 2; }
             .layout-grid > main { order: 3; }
             .faq-section { order: 4; margin-top: 4px; }
             .article-card { padding: 17px 16px; }
@@ -1182,8 +1264,8 @@
                     <svg class="ico" style="width:12px;height:12px" viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-4 7 4M3 14l2-6 2 6a3 3 0 0 1-4 0Zm14 0 2-6 2 6a3 3 0 0 1-4 0Z"/></svg>
                     Pháp Chế Thực Phẩm &amp; Quản Lý Chất Lượng
                 </div>
-                <h1>Bản Tin Pháp Luật ATTP</h1>
-                <p class="hero-sub">Cập nhật QCVN, Nghị định, hậu kiểm &amp; góc nhìn thực chiến Công bố • Ghi nhãn • ISO • HACCP</p>
+                <h1 id="site-title">Bản Tin Pháp Luật ATTP</h1>
+                <p id="site-subtitle" class="hero-sub">Cập nhật QCVN, Nghị định, hậu kiểm &amp; góc nhìn thực chiến Công bố • Ghi nhãn • ISO • HACCP</p>
                 <div class="meta">
                     <span id="updated-time">Đang tải dữ liệu...</span>
                     <span>•</span>
@@ -1280,7 +1362,7 @@
                     <p id="expert-role" class="consult-role">Pháp lý Hồ sơ Công bố &amp; Hệ thống ISO • HACCP</p>
                 </div>
                 <div class="consult-body">
-                    <ul class="service-list">
+                    <ul id="sidebar-services" class="service-list">
                         <li>
                             <span class="svc-icon">01</span>
                             <span><strong>Hồ sơ Tự công bố / Đăng ký công bố</strong> sản phẩm trong nước và nhập khẩu.</span>
@@ -1313,7 +1395,9 @@
                                 Copy
                             </button>
                         </div>
+                        <div id="primary-email-row" style="display:none;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center;"></div>
                     </div>
+                    <div id="extra-contacts" class="extra-contacts"></div>
                 </div>
             </div>
 
@@ -1380,8 +1464,8 @@
 
 <div class="mobile-dock">
     <div class="mobile-dock-top">
-        <div class="mobile-dock-info">Nguyễn Công Minh <span>• Pháp lý &amp; ISO/HACCP</span></div>
-        <button type="button" class="mobile-dock-svc-btn" onclick="toggleServiceModal(true)">Dịch vụ &amp; Checklist</button>
+        <div id="dock-info" class="mobile-dock-info">Nguyễn Công Minh <span>• Pháp lý &amp; ISO/HACCP</span></div>
+        <button type="button" class="mobile-dock-svc-btn" onclick="toggleServiceModal(true)">Dịch vụ &amp; Liên hệ</button>
     </div>
     <div class="mobile-dock-actions">
         <a id="float-call-btn" href="tel:0837022003" class="dock-btn dock-call">083 7022003</a>
@@ -1393,13 +1477,13 @@
     <div class="svc-modal-sheet">
         <div class="svc-modal-head">
             <div>
-                <div style="font-family:var(--font-serif);font-weight:700;font-size:16.5px;">Nguyễn Công Minh</div>
-                <div style="font-size:12px;color:#cbd5e1;">Pháp lý Hồ sơ Công bố &amp; Hệ thống ISO • HACCP</div>
+                <div id="modal-expert-name" style="font-family:var(--font-serif);font-weight:700;font-size:16.5px;">Nguyễn Công Minh</div>
+                <div id="modal-expert-role" style="font-size:12px;color:#cbd5e1;">Pháp lý Hồ sơ Công bố &amp; Hệ thống ISO • HACCP</div>
             </div>
             <button type="button" class="svc-modal-close" onclick="toggleServiceModal(false)">✕</button>
         </div>
         <div class="consult-body">
-            <ul class="service-list">
+            <ul id="modal-services" class="service-list">
                 <li><span class="svc-icon">01</span><span><strong>Hồ sơ Tự công bố / Đăng ký công bố</strong> sản phẩm trong nước và nhập khẩu.</span></li>
                 <li><span class="svc-icon">02</span><span><strong>Rà soát nhãn thực phẩm.</strong></span></li>
                 <li><span class="svc-icon">03</span><span><strong>Tư vấn, đánh giá &amp; hoàn thiện hồ sơ</strong> ISO 22000, ISO 9001, ISO 14001, ISO 45001, HACCP.</span></li>
@@ -1409,6 +1493,7 @@
                 <a href="checklist_attp.html" class="btn-phone-main" style="background:var(--accent-soft);color:var(--accent);border-color:var(--angle-border);font-family:var(--font-sans);">Mở 3 bộ Checklist ATTP (Miễn phí)</a>
                 <a id="modal-zalo-btn" href="#" target="_blank" rel="noopener" class="btn-zalo-main">Nhắn Zalo: 083 7022003</a>
             </div>
+            <div id="modal-extra-contacts" class="extra-contacts"></div>
         </div>
     </div>
 </div>
@@ -1448,22 +1533,120 @@
         return prefillText ? `${base}?text=${encodeURIComponent(prefillText)}` : base;
     }
 
-    function initContactBindings() {
+    function initContactBindings(extraContacts = [], services = null, siteMeta = null) {
+        if (siteMeta && siteMeta.site_title) {
+            const st = document.getElementById('site-title');
+            if (st) st.textContent = siteMeta.site_title;
+        }
+        if (siteMeta && siteMeta.site_subtitle) {
+            const ss = document.getElementById('site-subtitle');
+            if (ss) ss.textContent = siteMeta.site_subtitle;
+        }
+
         document.getElementById('expert-name').textContent = CONTACT_CONFIG.name;
         document.getElementById('expert-role').textContent = CONTACT_CONFIG.role;
         document.getElementById('phone-display').textContent = CONTACT_CONFIG.phoneDisplay;
+        const mName = document.getElementById('modal-expert-name');
+        const mRole = document.getElementById('modal-expert-role');
+        if (mName) mName.textContent = CONTACT_CONFIG.name;
+        if (mRole) mRole.textContent = CONTACT_CONFIG.role;
+        const dockInfo = document.getElementById('dock-info');
+        if (dockInfo) dockInfo.innerHTML = `${escapeHtml(CONTACT_CONFIG.name)} <span>• Pháp lý &amp; ISO/HACCP</span>`;
 
-        const zaloDefault = buildZaloUrl("Chào Minh, mình xem Bản tin ATTP và muốn trao đổi thêm về hồ sơ ATTP / ISO-HACCP.");
-        const zaloChecklist = buildZaloUrl("Chào Minh, cho mình xin tư vấn về hồ sơ ATTP & ghi nhãn nhé.");
+        const emailRow = document.getElementById('primary-email-row');
+        if (emailRow) {
+            if (CONTACT_CONFIG.email) {
+                emailRow.style.display = 'block';
+                emailRow.innerHTML = `<a href="mailto:${escapeHtml(CONTACT_CONFIG.email)}" style="color:inherit;text-decoration:none;">Email: ${escapeHtml(CONTACT_CONFIG.email)}</a>`;
+            } else {
+                emailRow.style.display = 'none';
+            }
+        }
+
+        const zaloDefault = buildZaloUrl(`Chào ${CONTACT_CONFIG.name}, mình xem Bản tin ATTP và muốn trao đổi thêm về hồ sơ ATTP / ISO-HACCP.`);
+        const zaloChecklist = buildZaloUrl(`Chào ${CONTACT_CONFIG.name}, cho mình xin tư vấn về hồ sơ ATTP & ghi nhãn nhé.`);
         const telHref = `tel:${CONTACT_CONFIG.phoneRaw.replace(/\s+/g, '')}`;
 
         document.getElementById('hero-zalo-btn').href = zaloDefault;
         document.getElementById('sidebar-zalo-btn').href = zaloDefault;
         document.getElementById('float-zalo-btn').href = zaloDefault;
-        document.getElementById('modal-zalo-btn').href = zaloDefault;
+        const modalZalo = document.getElementById('modal-zalo-btn');
+        if (modalZalo) {
+            modalZalo.href = zaloDefault;
+            modalZalo.textContent = `Nhắn Zalo: ${CONTACT_CONFIG.phoneDisplay}`;
+        }
         document.getElementById('checklist-zalo-link').href = zaloChecklist;
         document.getElementById('sidebar-phone-btn').href = telHref;
-        document.getElementById('float-call-btn').href = telHref;
+        const floatCall = document.getElementById('float-call-btn');
+        if (floatCall) {
+            floatCall.href = telHref;
+            floatCall.textContent = CONTACT_CONFIG.phoneDisplay;
+        }
+
+        if (Array.isArray(services) && services.length) {
+            const svcHtml = services.map((s, i) => `
+                <li>
+                    <span class="svc-icon">${String(i + 1).padStart(2, '0')}</span>
+                    <span><strong>${escapeHtml(s.title)}</strong>${s.desc ? ' ' + escapeHtml(s.desc) : ''}</span>
+                </li>
+            `).join('');
+            const sbSvc = document.getElementById('sidebar-services');
+            const mdSvc = document.getElementById('modal-services');
+            if (sbSvc) sbSvc.innerHTML = svcHtml;
+            if (mdSvc) mdSvc.innerHTML = svcHtml;
+        }
+
+        const extraHtml = extraContacts.length ? (
+            '<div class="extra-contacts-title">Liên hệ khác</div>' +
+            extraContacts.map(c => {
+                const raw = (c.phoneRaw || (c.phoneDisplay || '').replace(/\D/g, ''));
+                const zalo = (c.zaloNumber || raw).replace(/\D/g, '');
+                const zUrl = zalo ? `https://zalo.me/${encodeURIComponent(zalo)}` : '#';
+                return `
+                    <div class="extra-contact-row">
+                        <div style="min-width:0;">
+                            <div class="extra-c-name">${escapeHtml(c.name || 'Liên hệ')}</div>
+                            ${c.role ? `<div class="extra-c-role">${escapeHtml(c.role)}</div>` : ''}
+                            ${c.phoneDisplay ? `<div class="extra-c-phone">${escapeHtml(c.phoneDisplay)}</div>` : ''}
+                        </div>
+                        <div class="extra-c-actions">
+                            ${raw ? `<a href="tel:${escapeHtml(raw)}" class="extra-c-btn">Gọi</a>` : ''}
+                            ${zalo ? `<a href="${zUrl}" target="_blank" rel="noopener" class="extra-c-btn zalo">Zalo</a>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('')
+        ) : '';
+
+        ['extra-contacts', 'modal-extra-contacts'].forEach(id => {
+            const host = document.getElementById(id);
+            if (!host) return;
+            host.innerHTML = extraHtml;
+            host.style.display = extraContacts.length ? 'flex' : 'none';
+        });
+    }
+
+    async function loadSiteConfig() {
+        try {
+            const res = await fetch('site_config.json?t=' + Date.now());
+            if (!res.ok) return;
+            const cfg = await res.json();
+            const contacts = Array.isArray(cfg.contacts) ? cfg.contacts : [];
+            if (contacts.length) {
+                const primary = contacts.find(c => c.isPrimary) || contacts[0];
+                CONTACT_CONFIG.name = primary.name || CONTACT_CONFIG.name;
+                CONTACT_CONFIG.role = primary.role || CONTACT_CONFIG.role;
+                CONTACT_CONFIG.phoneDisplay = primary.phoneDisplay || CONTACT_CONFIG.phoneDisplay;
+                CONTACT_CONFIG.phoneRaw = primary.phoneRaw || CONTACT_CONFIG.phoneDisplay.replace(/\D/g, '');
+                CONTACT_CONFIG.zaloNumber = primary.zaloNumber || CONTACT_CONFIG.phoneRaw;
+                CONTACT_CONFIG.email = primary.email || "";
+                const others = contacts.filter(c => c !== primary);
+                initContactBindings(others, cfg.services, cfg);
+                syncHeroHeight();
+            } else if (Array.isArray(cfg.services) && cfg.services.length) {
+                initContactBindings([], cfg.services, cfg);
+            }
+        } catch (_) {}
     }
 
     function toggleServiceModal(open) {
@@ -2069,6 +2252,7 @@
     }
 
     initContactBindings();
+    loadSiteConfig();
     document.fonts.ready.then(() => { moveCategoryPill(false); syncHeroHeight(); });
     loadBriefing();
 </script>
