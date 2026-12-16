@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ngcminh0702-source.github.io/Ban_tin_ATTP/sitemap.xml

@@ -7,22 +7,26 @@
     <link rel="icon" type="image/png" href="Logo%20IFT.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Lora:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --navy: #0c2340;
+            --font-serif: "Lora", Georgia, serif;
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --font-mono: "JetBrains Mono", ui-monospace, monospace;
+            --navy: #0b1f3a;
             --navy-2: #163e6e;
             --accent: #0b63f6;
             --zalo: #0068ff;
-            --bg: #eef2f7;
+            --bg: #f4f6fa;
             --card: #ffffff;
             --text: #0f172a;
             --body: #334155;
             --muted: #64748b;
-            --border: #dbe3ee;
+            --border: rgba(15, 23, 42, 0.10);
             --green: #059669;
             --warn-bg: #fff7ed;
             --warn-border: #fdba74;
+            --spring: cubic-bezier(.34, 1.45, .64, 1);
         }
         [data-theme="dark"] {
             --bg: #0b1220;
@@ -77,10 +81,11 @@
         body {
             margin: 0;
             padding: 18px 14px 48px;
-            font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-family: var(--font-sans);
             background: var(--bg);
             color: var(--text);
-            line-height: 1.56;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
         .topbar {
@@ -109,8 +114,9 @@
             border-radius: 9px;
         }
         .score-pill {
-            font-size: 13px;
-            font-weight: 700;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            font-weight: 600;
             background: #ecfdf5;
             color: var(--green);
             border: 1px solid #a7f3d0;
@@ -118,17 +124,20 @@
             border-radius: 999px;
         }
         .btn-print {
-            background: var(--navy);
+            background: linear-gradient(145deg, var(--navy), var(--navy-2));
             color: #fff;
             border: none;
             padding: 9px 16px;
-            border-radius: 9px;
-            font-size: 13.5px;
-            font-weight: 700;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
             font-family: inherit;
             cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 8px 18px -10px rgba(11,31,58,0.5);
+            transition: transform .4s var(--spring), opacity .2s;
         }
-        .btn-print:hover { opacity: 0.92; }
+        .btn-print:hover { opacity: 0.94; }
+        .btn-print:active { transform: scale(1.03, .92); }
 
         /* 3-Checklist Selector Bar */
         .selector-wrap {
@@ -231,8 +240,9 @@
             margin-bottom: 6px;
         }
         .doc-header h1 {
-            font-size: 19.5px;
-            font-weight: 800;
+            font-family: var(--font-serif);
+            font-size: 21px;
+            font-weight: 700;
             margin: 0 0 4px 0;
             line-height: 1.32;
         }
@@ -304,14 +314,16 @@
             margin-bottom: 12px;
         }
         .section-title {
-            font-size: 15px;
-            font-weight: 800;
+            font-family: var(--font-serif);
+            font-size: 16px;
+            font-weight: 700;
             color: var(--navy);
             margin: 0;
         }
         .section-law {
-            font-size: 11.5px;
-            font-weight: 700;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
             color: var(--accent);
             background: #eff6ff;
             padding: 3px 9px;
