@@ -1,11 +1,28 @@
 {
-  "updated_at": "08:03 ngày 16/12/2026",
+  "updated_at": "08:58 ngày 16/12/2026",
   "models_used": [
     "gemini-3.1-flash-lite"
   ],
-  "new_today": 8,
+  "new_today": 1,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "VMC Việt Nam đưa ‘Một sức khỏe’ vào thực tiễn nuôi trồng thủy sản",
+      "summary": "Bộ Nông nghiệp và Phát triển nông thôn cùng các đối tác quốc tế đẩy mạnh cách tiếp cận 'Một sức khỏe' nhằm kiểm soát dư lượng kháng sinh trong nuôi trồng thủy sản tại Việt Nam.\n\n**Điểm cốt lõi:** Hội nghị tập trung vào việc chuyển dịch từ tư duy xử lý dịch bệnh sang quản trị rủi ro toàn chuỗi sản xuất. Doanh nghiệp sản xuất thuốc thú y, thủy sản được yêu cầu tăng cường trách nhiệm trong việc hướng dẫn người nuôi sử dụng kháng sinh đúng quy định, giảm thiểu kháng kháng sinh (AMR) trong thực phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp chế biến thủy sản cần siết chặt kiểm soát đầu vào tại CCP (Điểm kiểm soát tới hạn) đối với dư lượng kháng sinh. Cần yêu cầu nhà cung cấp cung cấp COA (Giấy chứng nhận phân tích) cho từng lô hàng và thực hiện kiểm nghiệm định kỳ theo các chỉ tiêu trong QCVN về giới hạn dư lượng kháng sinh. Đối với cơ sở nuôi trồng, phải lưu trữ nhật ký sử dụng thuốc thú y và tuân thủ nghiêm ngặt thời gian cách ly trước khi thu hoạch để đảm bảo hồ sơ truy xuất nguồn gốc đạt chuẩn xuất khẩu.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Thủy sản",
+        "Kháng sinh",
+        "Một sức khỏe"
+      ],
+      "has_full_text": true,
+      "publisher": "Tạp chí Thủy sản Việt Nam",
+      "link": "https://thuysanvietnam.com.vn/vmc-viet-nam-dua-mot-suc-khoe-vao-thuc-tien-nuoi-trong-thuy-san/",
+      "pub_date": "14/12/2026",
+      "fetched_date": "16/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Ninh Bình tăng cường phòng ngừa ngộ độc thực phẩm từ thức ăn đường phố",
