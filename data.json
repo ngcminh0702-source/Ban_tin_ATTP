@@ -1,11 +1,79 @@
 {
-  "updated_at": "08:58 ngày 16/12/2026",
+  "updated_at": "13:03 ngày 16/12/2026",
   "models_used": [
     "gemini-3.1-flash-lite"
   ],
-  "new_today": 1,
+  "new_today": 4,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Sửa Luật An toàn thực phẩm: Giảm tiền kiểm nhưng không giảm trách nhiệm",
+      "summary": "Dự thảo Luật An toàn thực phẩm sửa đổi định hướng chuyển dịch trọng tâm quản lý từ tiền kiểm sang hậu kiểm, yêu cầu doanh nghiệp tự chịu trách nhiệm toàn diện về tính xác thực của hồ sơ công bố.\n\n**Điểm cốt lõi:** Doanh nghiệp phải chịu trách nhiệm trực tiếp về tính trung thực của hồ sơ và chất lượng sản phẩm. Cơ quan quản lý sẽ tăng cường hậu kiểm dựa trên đánh giá rủi ro, kiểm soát chặt dữ liệu gốc của các tổ chức thử nghiệm và áp dụng cơ chế rà soát ngược khi phát hiện phiếu kiểm nghiệm giả.\n\n**Góc nhìn thực chiến:** Khi cơ chế hậu kiểm siết chặt, doanh nghiệp cần lưu trữ hồ sơ kỹ thuật (dữ liệu thô, nhật ký thiết bị, kết quả phân tích) thay vì chỉ lưu phiếu kết quả. Lỗi dễ bị phạt nhất là hồ sơ công bố theo Nghị định 15/2018/NĐ-CP không khớp với thực tế sản xuất. Cần kiểm soát ngay tính xác thực của COA/phiếu kiểm nghiệm đầu vào, yêu cầu đơn vị thử nghiệm cung cấp mã định danh và bằng chứng phân tích mẫu thực tế để tránh rủi ro bị thu hồi sản phẩm do phiếu kiểm nghiệm giả.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Tự công bố",
+        "Hậu kiểm",
+        "Kiểm nghiệm"
+      ],
+      "has_full_text": true,
+      "publisher": "Tạp chí Thương trường",
+      "link": "https://thuongtruong.com.vn/news/sua-luat-an-toan-thuc-pham-giam-tien-kiem-nhung-khong-giam-trach-nhiem-173302.html",
+      "pub_date": "16/12/2026",
+      "fetched_date": "16/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Mỹ phẩm, thực phẩm chức năng vào diện kiểm soát cao điểm trước Tết",
+      "summary": "Các địa phương như Hưng Yên và Hà Nội đồng loạt triển khai cao điểm kiểm tra ATTP đối với thực phẩm bảo vệ sức khỏe, phụ gia thực phẩm trước Tết Nguyên đán 2027.\n\n**Điểm cốt lõi:** Cơ quan chức năng tập trung hậu kiểm nguồn gốc nguyên liệu, tính chính xác của thông tin trên nhãn hàng hóa, hồ sơ tự công bố sản phẩm và lấy mẫu kiểm nghiệm các mặt hàng có nguy cơ cao về chất cấm hoặc giả mạo tại các kho trung chuyển và kênh thương mại điện tử.\n\n**Góc nhìn thực chiến:** Đoàn kiểm tra sẽ ưu tiên đối chiếu: (1) Bản tự công bố sản phẩm theo NĐ 15/2018/NĐ-CP với thực tế thành phần trên nhãn; (2) Hóa đơn, chứng từ chứng minh nguồn gốc phụ gia theo Thông tư 24/2019/TT-BYT; (3) Hồ sơ ghi nhãn phải tuân thủ NĐ 37/2026/NĐ-CP. Doanh nghiệp cần kiểm tra ngay tính đồng nhất giữa kết quả kiểm nghiệm định kỳ và hồ sơ công bố để tránh lỗi vi phạm về chất lượng.",
+      "doc_type": "thanh_tra_cao_diem",
+      "priority": "trung_binh",
+      "tags": [
+        "TPBVSK",
+        "Phụ gia",
+        "Ghi nhãn"
+      ],
+      "has_full_text": true,
+      "publisher": "Tạp chí Thương trường",
+      "link": "https://thuongtruong.com.vn/news/my-pham-thuc-pham-chuc-nang-vao-dien-kiem-soat-cao-diem-truoc-tet-173284.html",
+      "pub_date": "16/12/2026",
+      "fetched_date": "16/12/2026"
+    },
+    {
+      "category": "Bộ Công Thương",
+      "title": "Bộ Công Thương yêu cầu chuyển hướng hậu kiểm thương mại điện tử theo mức độ rủi ro, chống hàng giả, hàng nhập lậu, xâm phạm sở hữu trí tuệ",
+      "summary": "Bộ Công Thương yêu cầu Cục Thương mại điện tử siết chặt hậu kiểm, ứng dụng AI giám sát và xác thực người bán từ ngày 01/01/2027 nhằm loại bỏ hàng giả, hàng không rõ nguồn gốc trên môi trường mạng.\n\n**Điểm cốt lõi:** Năm 2026, hơn 118.000 sản phẩm bị gỡ bỏ và 31.270 gian hàng bị chặn, tập trung vào mỹ phẩm và thực phẩm chức năng. Bộ Công Thương chuyển hướng sang hậu kiểm theo mức độ rủi ro, yêu cầu chuẩn hóa dữ liệu người bán và phối hợp liên ngành để xử lý vi phạm trên các nền tảng số.\n\n**Góc nhìn thực chiến:** Đối với doanh nghiệp thực phẩm kinh doanh online, rủi ro lớn nhất là bị khóa gian hàng do thiếu hồ sơ chứng minh nguồn gốc hoặc nhãn hàng hóa không khớp với bản tự công bố theo Nghị định 15/2018/NĐ-CP. Cần rà soát ngay: (1) Hóa đơn, chứng từ chứng minh nguồn gốc nguyên liệu/thành phẩm; (2) Bản tự công bố sản phẩm còn hiệu lực; (3) Nhãn hàng hóa phải tuân thủ đúng Nghị định 37/2026/NĐ-CP. Khi bị kiểm tra, cơ quan chức năng sẽ truy xuất trực tiếp từ mã số gian hàng đến hồ sơ công bố chất lượng tại địa phương.",
+      "doc_type": "thanh_tra_cao_diem",
+      "priority": "cao",
+      "tags": [
+        "Thương mại điện tử",
+        "TPBVSK",
+        "Truy xuất nguồn gốc"
+      ],
+      "has_full_text": true,
+      "publisher": "Thuonghieucongluan.com.vn",
+      "link": "https://thuonghieucongluan.com.vn/bo-cong-thuong-yeu-cau-chuyen-huong-hau-kiem-thuong-mai-dien-tu-theo-muc-do-rui-ro-chong-hang-gia-hang-nhap-lau-xam-pham-so-huu-tri-tue-a345472.html",
+      "pub_date": "16/12/2026",
+      "fetched_date": "16/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Nông sản đứng trước cuộc đua minh bạch nguồn gốc từ năm 2027",
+      "summary": "Từ ngày 01/01/2027, Nghị định 372/2026/NĐ-CP chính thức áp dụng mã định danh số (UID) chuẩn GS1, cho phép lưu vết toàn bộ hành trình nông sản trên nền tảng VnUID.\n\n**Điểm cốt lõi:** Quy định thiết lập hệ thống truy xuất nguồn gốc số hóa, nơi các chứng chỉ kiểm nghiệm và hóa đơn điện tử có giá trị pháp lý tương đương bản gốc. Dù lộ trình bắt buộc tập trung vào nhóm rủi ro cao, các doanh nghiệp nông sản trong chuỗi cung ứng siêu thị và xuất khẩu phải chủ động áp dụng để đáp ứng điều khoản hợp đồng và yêu cầu kiểm soát vùng trồng.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần chuẩn hóa dữ liệu đầu vào theo chuẩn GS1 ngay từ bây giờ để tránh đứt gãy chuỗi cung ứng. Rủi ro lớn nhất là sự sai lệch giữa dữ liệu số và hồ sơ lưu trữ thực tế (hóa đơn, COA, phiếu kiểm nghiệm). Cần rà soát lại ma trận truy xuất nguồn gốc trong hệ thống HACCP/ISO 22000, đảm bảo mã UID khớp với thông tin trên nhãn hàng hóa theo Nghị định 37/2026/NĐ-CP và hồ sơ tự công bố theo Nghị định 15/2018/NĐ-CP.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "Nghị định 372"
+      ],
+      "has_full_text": true,
+      "publisher": "Khoa học và Đời sống",
+      "link": "https://khoahocdoisong.vn/nong-san-dung-truoc-cuoc-dua-minh-bach-nguon-goc-tu-nam-2027-post2149137368.html",
+      "pub_date": "16/12/2026",
+      "fetched_date": "16/12/2026"
+    },
     {
       "category": "Bộ NN & Môi trường",
       "title": "VMC Việt Nam đưa ‘Một sức khỏe’ vào thực tiễn nuôi trồng thủy sản",
