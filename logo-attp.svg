@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Logo Bản Tin Pháp Luật ATTP">
+  <defs>
+    <linearGradient id="shieldGrad" x1="16" y1="10" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B63F6"/>
+      <stop offset="100%" stop-color="#0B1F3A"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="44" y1="36" x2="94" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Shield -->
+  <path d="M64 8L18 25v34c0 31.5 19.6 54.4 46 61 26.4-6.6 46-29.5 46-61V25L64 8z" fill="url(#shieldGrad)"/>
+  <!-- Subtle inner specular rim -->
+  <path d="M64 14L24 28.8v30.2c0 27.6 16.8 48 40 54.4 23.2-6.4 40-26.8 40-54.4V28.8L64 14z" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2.5"/>
+  <!-- Fresh Food Safety Leaf -->
+  <path d="M88 38c-22 1-39 14-42 36 12-4 22-11 30-21-5 12-13 22-25 29 5 4 12 6 19 5 18-3 28-21 18-49z" fill="url(#leafGrad)"/>
+  <!-- Crisp Verification Checkmark -->
+  <path d="M39 67l15 15 34-36" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
