@@ -1,11 +1,45 @@
 {
-  "updated_at": "23:49 ngày 16/12/2026",
+  "updated_at": "08:03 ngày 17/12/2026",
   "models_used": [
     "gemini-3.1-flash-lite"
   ],
-  "new_today": 4,
+  "new_today": 2,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Tọa đàm quản lý mã số vùng trồng và truy xuất nguồn gốc nông sản",
+      "summary": "Tỉnh Bắc Ninh tổ chức tọa đàm chuyên sâu về quản lý mã số vùng trồng và truy xuất nguồn gốc nông sản nhằm chuẩn hóa quy trình cung ứng thực phẩm an toàn.\n\n**Điểm cốt lõi:** Tọa đàm tập trung vào việc thiết lập hệ thống định danh vùng trồng, cơ sở đóng gói và số hóa dữ liệu truy xuất nguồn gốc. Đây là yêu cầu bắt buộc để đáp ứng các tiêu chuẩn kỹ thuật trong chuỗi cung ứng nông sản, đảm bảo tính minh bạch từ khâu canh tác đến khi sản phẩm đến tay người tiêu dùng.\n\n**Góc nhìn thực chiến:** Doanh nghiệp thu mua và chế biến nông sản cần rà soát ngay hồ sơ liên kết vùng trồng. Lỗi phổ biến nhất là thiếu nhật ký canh tác và hồ sơ kiểm soát dư lượng BVTV tại nguồn. Cần thiết lập ma trận truy xuất nguồn gốc theo thời gian thực, đối chiếu dữ liệu mã số vùng trồng với hóa đơn đầu vào và kết quả kiểm nghiệm định kỳ để tránh rủi ro bị từ chối thu mua hoặc đình chỉ lưu thông hàng hóa do không chứng minh được nguồn gốc xuất xứ.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Mã số vùng trồng"
+      ],
+      "has_full_text": false,
+      "publisher": "Cổng thông tin tỉnh Bắc Ninh",
+      "link": "https://chuyendoiso.bacninh.gov.vn/ko/news/-/details/9319834/bac-ninh-toa-am-quan-ly-ma-so-vung-trong-va-truy-xuat-nguon-goc-nong-san-130114596",
+      "pub_date": "16/12/2026",
+      "fetched_date": "17/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Tăng trưởng đàn vật nuôi và thủy sản, bảo đảm nguồn cung thực phẩm dịp cuối năm",
+      "summary": "Sở Nông nghiệp và Môi trường Hà Nội đẩy mạnh giám sát chuỗi cung ứng thực phẩm từ sản xuất đến chế biến nhằm đảm bảo nguồn cung và an toàn thực phẩm dịp Tết Đinh Mùi 2027.\n\n**Điểm cốt lõi:** Hà Nội dự báo nhu cầu tiêu thụ thịt và thủy sản tăng cao trong tháng 1 và 2/2027. Ngành nông nghiệp tập trung kiểm soát dịch bệnh, sơ chế và chế biến, đồng thời kết nối nguồn cung từ các tỉnh để bù đắp thiếu hụt sản phẩm chế biến và rau củ quả.\n\n**Góc nhìn thực chiến:** Doanh nghiệp F&B cần tập trung kiểm soát hồ sơ truy xuất nguồn gốc (Hóa đơn, Giấy chứng nhận kiểm dịch động vật/thủy sản) theo Nghị định 37/2026/NĐ-CP khi nhập hàng từ các tỉnh về Hà Nội. Đặc biệt, lưu ý kiểm thực 3 bước và lưu mẫu thức ăn tối thiểu 24 giờ theo Quyết định 1246/QĐ-BYT để tránh rủi ro pháp lý khi cơ quan chức năng tăng cường hậu kiểm trong giai đoạn cao điểm cuối năm.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Thủy sản",
+        "Truy xuất nguồn gốc"
+      ],
+      "has_full_text": true,
+      "publisher": "thanglong.chinhphu.vn",
+      "link": "https://thanglong.chinhphu.vn/tang-truong-dan-vat-nuoi-va-thuy-san-bao-dam-nguon-cung-thuc-pham-dip-cuoi-nam-103261216155607718.htm",
+      "pub_date": "16/12/2026",
+      "fetched_date": "17/12/2026"
+    },
     {
       "category": "Bộ NN & Môi trường",
       "title": "Danh mục động vật, sản phẩm động vật thủy sản phải kiểm dịch từ 01/01/2027 gồm những gì?",
