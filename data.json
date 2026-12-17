@@ -1,12 +1,62 @@
 {
-  "updated_at": "13:04 ngày 17/12/2026",
+  "updated_at": "13:43 ngày 17/12/2026",
   "models_used": [
-    "gemini-3.1-flash-lite",
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
   ],
-  "new_today": 8,
+  "new_today": 3,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Măng Đen ấn định ngày cưỡng chế công trình vi phạm tại quán cà phê Trạm Mây",
+      "summary": "UBND xã Măng Đen ấn định ngày 22.12.2026 tổ chức cưỡng chế phá dỡ công trình vi phạm tại quán cà phê Trạm Mây do xây dựng sai phép và lấn chiếm 794m2 đất.\n\n**Điểm cốt lõi:** Cơ sở Trạm Mây (thôn Kon Plông) bị cưỡng chế theo các Quyết định số 1574 và 1575 do vi phạm trật tự xây dựng và sử dụng đất sai mục đích. Dù đã có quyết định xử lý, cơ sở vẫn tiếp tục tái phạm bằng cách khôi phục các hạng mục đã bị tháo dỡ, gây khó khăn cho công tác quản lý địa phương.\n\n**Góc nhìn thực chiến:** Đối với cơ sở F&B, việc xây dựng sai phép hoặc lấn chiếm đất không chỉ dẫn đến cưỡng chế mà còn là 'điểm đen' khiến đoàn kiểm tra ATTP liên ngành chú ý đặc biệt. Khi bị cưỡng chế, cơ sở thường bị đình chỉ hoạt động, dẫn đến rủi ro mất hiệu lực Giấy chứng nhận đủ điều kiện ATTP do thay đổi cấu trúc mặt bằng. Cần rà soát ngay hồ sơ pháp lý mặt bằng và sổ kiểm thực 3 bước theo Quyết định 1246/QĐ-BYT để đảm bảo mọi điều kiện kinh doanh đều khớp với thực địa.",
+      "doc_type": "xu_phat_thu_hoi",
+      "priority": "trung_binh",
+      "tags": [
+        "Dịch vụ ăn uống",
+        "ATTP",
+        "Xử lý vi phạm"
+      ],
+      "has_full_text": true,
+      "publisher": "Báo Văn Hóa",
+      "link": "https://baovanhoa.vn/mang-den-an-dinh-ngay-cuong-che-cong-trinh-vi-pham-tai-quan-ca-phe-tram-may.html",
+      "pub_date": "17/12/2026",
+      "fetched_date": "17/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Nguồn gốc thực phẩm",
+      "summary": "Bộ Nông nghiệp và Phát triển nông thôn ban hành Thông tư số 70/2026/TT-BNNMT quy định chi tiết về việc cập nhật, khai thác và quản lý cơ sở dữ liệu chuyên ngành thủy sản trên nền tảng số.\n\n**Điểm cốt lõi:** Thông tư thiết lập khung pháp lý cho việc số hóa dữ liệu thủy sản, yêu cầu các cơ sở kinh doanh, chế biến và nuôi trồng phải cập nhật thông tin định kỳ vào hệ thống cơ sở dữ liệu quốc gia, nhằm tối ưu hóa công tác quản lý chất lượng và truy xuất nguồn gốc sản phẩm từ ao nuôi đến bàn ăn.\n\n**Góc nhìn thực chiến:** Doanh nghiệp thủy sản cần rà soát lại quy trình lưu trữ hồ sơ nhật ký sản xuất và hồ sơ xuất nhập kho để đồng bộ hóa với yêu cầu báo cáo trên nền tảng số mới. Điểm kiểm soát trọng yếu (CCP) hiện nay không chỉ dừng ở an toàn thực phẩm mà còn là tính chính xác của dữ liệu truy xuất nguồn gốc. Cần kiểm tra ngay khả năng kết nối dữ liệu nội bộ với hệ thống của cơ quan quản lý để tránh lỗi sai lệch thông tin khi hậu kiểm.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Thủy sản",
+        "Truy xuất nguồn gốc",
+        "Số hóa"
+      ],
+      "has_full_text": false,
+      "publisher": "Thư Viện Pháp Luật",
+      "link": "https://thuvienphapluat.vn/phap-luat/chu-de/nguon-goc-thuc-pham",
+      "pub_date": "17/12/2026",
+      "fetched_date": "17/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "TCVN 12195-2-19:2026 Giám định nấm Ciborinia allii - Quy trình cụ thể",
+      "summary": "Bộ Khoa học và Công nghệ ban hành TCVN 12195-2-19:2026 quy định quy trình giám định nấm Ciborinia allii (Sawada) Kohn gây bệnh trên thực vật, có hiệu lực từ ngày 01/08/2026.\n\n**Điểm cốt lõi:** Tiêu chuẩn này thiết lập phương pháp kỹ thuật chuẩn hóa để nhận diện nấm Ciborinia allii, tác nhân gây bệnh nguy hiểm trên các loại cây họ hành. Đây là căn cứ pháp lý quan trọng cho các đơn vị kiểm dịch thực vật và phòng thí nghiệm trong việc kiểm soát chất lượng nông sản đầu vào, ngăn chặn lây lan dịch bệnh.\n\n**Góc nhìn thực chiến:** Doanh nghiệp xuất nhập khẩu nông sản cần cập nhật ngay quy trình này vào ma trận kiểm soát chất lượng (QC) đối với các lô hàng hành, tỏi. Lỗi dễ bị phạt là không có hồ sơ kiểm dịch hoặc COA (Certificate of Analysis) không khớp với phương pháp giám định chuẩn. Cần rà soát lại danh mục chỉ tiêu kiểm nghiệm tại các phòng lab đối tác để đảm bảo phương pháp thử nghiệm đáp ứng đúng TCVN mới, tránh rủi ro bị từ chối thông quan hoặc thu hồi lô hàng do không đạt chuẩn kỹ thuật.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Nông sản",
+        "TCVN",
+        "Kiểm nghiệm"
+      ],
+      "has_full_text": true,
+      "publisher": "LuatVietnam",
+      "link": "https://luatvietnam.vn/nong-nghiep/tcvn-12195-2-192026-giam-dinh-nam-ciborinia-allii-quy-trinh-cu-the-460897-d3.html",
+      "pub_date": "16/12/2026",
+      "fetched_date": "17/12/2026"
+    },
     {
       "category": "Bộ NN & Môi trường",
       "title": "Nông sản xuất khẩu trước những yêu cầu SPS mới",
