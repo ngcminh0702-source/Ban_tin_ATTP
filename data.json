@@ -1,11 +1,63 @@
 {
-  "updated_at": "08:03 ngày 17/12/2026",
+  "updated_at": "08:50 ngày 17/12/2026",
   "models_used": [
-    "gemini-3.1-flash-lite"
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
   ],
-  "new_today": 2,
+  "new_today": 3,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Thông tư số 70/2026/TT-BNNMT quy định việc cập nhật, khai thác và quản lý cơ sở dữ liệu chuyên ngành thủy sản",
+      "summary": "Thông tư số 70/2026/TT-BNNMT quy định chi tiết về việc cập nhật, khai thác và quản lý cơ sở dữ liệu chuyên ngành thủy sản, thiết lập nền tảng số hóa trong quản lý chuỗi cung ứng thủy sản.\n\n**Điểm cốt lõi:** Thông tư thiết lập khung pháp lý cho việc số hóa dữ liệu từ khâu nuôi trồng, khai thác đến chế biến thủy sản. Doanh nghiệp phải thực hiện cập nhật dữ liệu định kỳ vào hệ thống quốc gia, đảm bảo tính đồng bộ với hồ sơ truy xuất nguồn gốc và nhật ký sản xuất theo quy định mới.\n\n**Góc nhìn thực chiến:** Doanh nghiệp chế biến thủy sản cần rà soát lại quy trình lưu trữ dữ liệu nội bộ để khớp với yêu cầu kết nối của hệ thống mới. Lỗi dễ bị phạt nhất là sai lệch dữ liệu giữa nhật ký sản xuất thực tế và báo cáo trên hệ thống. Cần kiểm tra ngay tính chính xác của mã số vùng nuôi, mã số cơ sở đóng gói và hồ sơ truy xuất nguồn gốc theo Nghị định 37/2026/NĐ-CP để tránh gián đoạn chuỗi cung ứng.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Thủy sản",
+        "Truy xuất nguồn gốc",
+        "Cơ sở dữ liệu"
+      ],
+      "has_full_text": true,
+      "link": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-70-2026-tt-bnnmt-472076.htm",
+      "publisher": "Công báo Chính phủ",
+      "pub_date": "17/12/2026",
+      "fetched_date": "17/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Số hóa vùng trồng cà phê phục vụ truy xuất nguồn gốc",
+      "summary": "Tỉnh Sơn La triển khai số hóa hơn 243.000 lô cà phê, thiết lập bản đồ phân vùng rủi ro theo Quy định EUDR nhằm đáp ứng tiêu chuẩn xuất khẩu khắt khe.\n\n**Điểm cốt lõi:** Địa phương huy động lực lượng đo vẽ, thu thập tọa độ và quy mô sản xuất của hơn 84.000 hộ dân. Dữ liệu số được chuẩn hóa, đối chiếu với bản đồ hiện trạng rừng và tham chiếu của Ủy ban châu Âu (JRC) để chứng minh nguồn gốc hợp pháp, không gây mất rừng sau ngày 31/12/2020.\n\n**Góc nhìn thực chiến:** Đối với doanh nghiệp chế biến và xuất khẩu nông sản, dữ liệu mã số vùng trồng và bản đồ tọa độ khép kín là điều kiện tiên quyết để vượt qua hàng rào kỹ thuật EUDR. Doanh nghiệp phải kiểm soát chặt chẽ chuỗi cung ứng khép kín từ nông hộ, lưu giữ đầy đủ biên bản giao nhận nguyên liệu, mã định danh lô hàng và kết quả giải đoán ảnh vệ tinh để khớp nối trực tiếp với hệ thống dữ liệu quốc gia trước khi thông quan xuất khẩu.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Nông sản",
+        "Nhập khẩu",
+        "Truy xuất nguồn gốc"
+      ],
+      "has_full_text": true,
+      "publisher": "Báo Sơn La",
+      "link": "https://baosonla.vn/kinh-te/so-hoa-vung-trong-ca-phe-phuc-vu-truy-xuat-nguon-goc-XMb5AZmdg.html",
+      "pub_date": "17/12/2026",
+      "fetched_date": "17/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "TCVN 13582-2:2026 VietGAP Nuôi trồng thủy sản trên biển, sông, hồ, đầm, phá",
+      "summary": "Bộ Khoa học và Công nghệ vừa ban hành TCVN 13582-2:2026 về Thực hành nuôi trồng thủy sản tốt VietGAP áp dụng cho hoạt động nuôi trên biển, sông, hồ, đầm, phá.\n\n**Điểm cốt lõi:** Tiêu chuẩn quốc gia TCVN 13582-2:2026 thiết lập các yêu cầu kỹ thuật và quy trình thực hành nuôi trồng thủy sản tốt nhằm kiểm soát chất lượng, an toàn thực phẩm và giảm thiểu ô nhiễm môi trường tại các thủy vực tự nhiên và nhân tạo.\n\n**Góc nhìn thực chiến:** Đối với các cơ sở nuôi trồng thủy sản và doanh nghiệp chế biến xuất khẩu, rủi ro lớn nhất là dư lượng kháng sinh, kim loại nặng và kiểm soát mối nguy sinh học từ nguồn nước tự nhiên. Cần cập nhật ngay tiêu chuẩn này vào hệ thống quản lý chất lượng, rà soát lại hồ sơ kiểm soát môi trường ao/lồng bè, nhật ký sử dụng thức ăn/thú y thủy sản, và đối chiếu với yêu cầu truy xuất nguồn gốc theo Nghị định 37/2026/NĐ-CP trước khi đánh giá chứng nhận.",
+      "doc_type": "vbqppl",
+      "priority": "trung_binh",
+      "tags": [
+        "Thủy sản",
+        "VietGAP",
+        "QCVN"
+      ],
+      "has_full_text": true,
+      "publisher": "LuatVietnam",
+      "link": "https://luatvietnam.vn/nong-nghiep/tcvn-13582-22026-vietgap-nuoi-trong-thuy-san-tren-bien-song-ho-dam-pha-460898-d3.html",
+      "pub_date": "16/12/2026",
+      "fetched_date": "17/12/2026"
+    },
     {
       "category": "Bộ NN & Môi trường",
       "title": "Tọa đàm quản lý mã số vùng trồng và truy xuất nguồn gốc nông sản",
