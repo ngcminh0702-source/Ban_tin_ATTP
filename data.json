@@ -1,12 +1,148 @@
 {
-  "updated_at": "08:50 ngày 17/12/2026",
+  "updated_at": "13:04 ngày 17/12/2026",
   "models_used": [
     "gemini-3.1-flash-lite",
     "gemini-3.5-flash-lite"
   ],
-  "new_today": 3,
+  "new_today": 8,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Nông sản xuất khẩu trước những yêu cầu SPS mới",
+      "summary": "Trong giai đoạn 1-15/12/2026, WTO ghi nhận 63 thông báo SPS từ các thị trường trọng điểm như Nhật Bản, Canada, EU và Thái Lan liên quan trực tiếp đến giới hạn dư lượng thuốc BVTV và quy định ghi nhãn.\n\n**Điểm cốt lõi:** Nhật Bản điều chỉnh MRL hoạt chất mefentrifluconazole trên nhiều nông sản (chanh leo giảm từ 2mg/kg xuống 0.2mg/kg); Canada ban hành MRL mới cho epyrifenacil; Thái Lan siết quy định ghi nhãn tiếng Thái; Thụy Sĩ đề xuất cấm BPA trong bao bì tiếp xúc thực phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp xuất khẩu cần cập nhật ngay ma trận MRL theo thị trường mục tiêu, đặc biệt là các hoạt chất mới như mefentrifluconazole. Đối với thị trường Thái Lan, phải rà soát lại thiết kế nhãn theo Nghị định 37/2026/NĐ-CP để đảm bảo tính tương thích. Cần yêu cầu nhà cung cấp nguyên liệu cung cấp COA chi tiết cho từng lô hàng, tập trung kiểm soát các chỉ tiêu kim loại nặng và dư lượng hóa chất theo danh mục cảnh báo mới để tránh bị từ chối thông quan.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Xuất khẩu",
+        "Dư lượng BVTV",
+        "Ghi nhãn"
+      ],
+      "has_full_text": true,
+      "publisher": "Thuonghieucongluan.com.vn",
+      "link": "https://thuonghieucongluan.com.vn/nong-san-xuat-khau-truoc-nhung-yeu-cau-sps-moi-a345584.html",
+      "pub_date": "17/12/2026",
+      "fetched_date": "17/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Nông sản nhập khẩu trước yêu cầu kiểm soát chặt dư lượng thuốc bảo vệ thực vật",
+      "summary": "Cục Trồng trọt và Bảo vệ thực vật cảnh báo tình trạng quýt và dâu tây nhập khẩu từ Trung Quốc vi phạm nghiêm trọng giới hạn dư lượng thuốc bảo vệ thực vật Abamectin, Cypermethrin và Deltamethrin.\n\n**Điểm cốt lõi:** Cơ quan chức năng phát hiện gần 8 tấn trái cây nhập khẩu vượt ngưỡng dư lượng thuốc BVTV từ 2 đến 6 lần. Các địa phương được yêu cầu tăng cường kiểm tra, rút ngắn thời gian kiểm nghiệm và siết chặt truy xuất nguồn gốc đối với các lô hàng có nguy cơ cao từ nhà xuất khẩu đã bị cảnh báo.\n\n**Góc nhìn thực chiến:** Doanh nghiệp nhập khẩu cần kiểm soát chặt COA (Certificate of Analysis) của từng lô hàng, đặc biệt với các hoạt chất BVTV thường gặp. Rủi ro pháp lý nằm ở việc không khớp kết quả kiểm nghiệm thực tế với hồ sơ tự công bố theo Nghị định 15/2018/NĐ-CP. Cần thiết lập ma trận kiểm tra định kỳ dựa trên lịch sử vi phạm của nhà cung cấp và yêu cầu đơn vị cung ứng cung cấp bằng chứng về mã số vùng trồng/cơ sở đóng gói hợp lệ.",
+      "doc_type": "canh_bao_an_toan",
+      "priority": "cao",
+      "tags": [
+        "Nông sản",
+        "Dư lượng BVTV",
+        "Nhập khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "Tạp chí Doanh nghiệp & Kinh tế xanh",
+      "link": "https://doanhnghiepkinhtexanh.vn/nong-san-nhap-khau-truoc-yeu-cau-kiem-soat-chat-du-luong-thuoc-bao-ve-thuc-vat-a57546.html",
+      "pub_date": "17/12/2026",
+      "fetched_date": "17/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Cảnh báo sớm rào cản kỹ thuật để xuất khẩu nông sản thông suốt",
+      "summary": "Văn phòng SPS Việt Nam cảnh báo 133 trường hợp vi phạm quy định an toàn thực phẩm và kiểm dịch động thực vật trong năm 2026, chủ yếu từ thị trường EU, Thái Lan và Hàn Quốc.\n\n**Điểm cốt lõi:** Năm 2026, Việt Nam tiếp nhận 1.075 thông báo từ WTO về các biện pháp SPS, trong đó 443 quy định đã có hiệu lực. Các doanh nghiệp xuất khẩu đang đối mặt với rủi ro cao về dư lượng hóa chất và quy trình kiểm dịch, đòi hỏi phải cập nhật liên tục hệ thống dữ liệu cảnh báo sớm để điều chỉnh sản xuất kịp thời.\n\n**Góc nhìn thực chiến:** Doanh nghiệp xuất khẩu cần rà soát ngay ma trận kiểm soát mối nguy (HACCP) đối với các chỉ tiêu dư lượng BVTV và kháng sinh theo yêu cầu mới của thị trường nhập khẩu. Đặc biệt, cần đối chiếu hồ sơ truy xuất nguồn gốc và mã số vùng trồng/cơ sở đóng gói với các quy định tại Nghị định 37/2026/NĐ-CP về ghi nhãn và thông tin sản phẩm để tránh ách tắc tại cửa khẩu do sai lệch thông tin kỹ thuật.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Xuất khẩu",
+        "Nông sản",
+        "SPS"
+      ],
+      "has_full_text": true,
+      "publisher": "Bnews.vn",
+      "link": "https://bnews.vn/canh-bao-som-rao-can-ky-thuat-de-xuat-khau-nong-san-thong-suot/467454.html",
+      "pub_date": "17/12/2026",
+      "fetched_date": "17/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Cần xây dựng hệ thống dữ liệu truy xuất nguồn gốc thống nhất cho ngành tôm",
+      "summary": "Bộ Nông nghiệp và Phát triển nông thôn đẩy mạnh triển khai Thông tư 70/2026/TT-BNNMT nhằm thiết lập hệ thống dữ liệu số tập trung, bắt buộc truy xuất nguồn gốc toàn diện cho chuỗi cung ứng ngành tôm.\n\n**Điểm cốt lõi:** Hệ thống dữ liệu mới yêu cầu chuẩn hóa thông tin từ vùng nuôi, cơ sở sơ chế đến nhà máy đóng gói. Việc đồng bộ hóa dữ liệu số giúp kiểm soát chặt chẽ mã số vùng nuôi và nhật ký khai thác, thay thế dần phương thức ghi chép thủ công, đảm bảo tính minh bạch cho các đơn hàng xuất khẩu.\n\n**Góc nhìn thực chiến:** Doanh nghiệp thủy sản cần rà soát ngay hệ thống ERP hoặc phần mềm quản lý kho để tương thích với cấu trúc dữ liệu của Thông tư 70/2026/TT-BNNMT. Rủi ro lớn nhất là sai lệch thông tin giữa nhật ký nuôi trồng và hồ sơ xuất khẩu dẫn đến bị từ chối truy xuất. Cần cập nhật ngay ma trận truy xuất nguồn gốc (Traceability Matrix) và đảm bảo tính liên thông dữ liệu giữa bộ phận thu mua và QA/QC để khớp lệnh kiểm soát đầu vào theo tiêu chuẩn mới.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Thủy sản",
+        "Truy xuất nguồn gốc",
+        "Số hóa"
+      ],
+      "has_full_text": false,
+      "publisher": "Báo Nông nghiệp và Môi trường",
+      "link": "https://nongnghiepmoitruong.vn/can-xay-dung-he-thong-du-lieu-truy-xuat-nguon-goc-thong-nhat-cho-nganh-tom-d845825.html",
+      "pub_date": "17/12/2026",
+      "fetched_date": "17/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Khai thác dữ liệu số để mở rộng thị trường cho nông sản Việt",
+      "summary": "Nghị định 372/2026/NĐ-CP có hiệu lực từ 01/01/2027 chính thức thiết lập khung pháp lý bắt buộc về định danh, xác thực và truy xuất nguồn gốc nông sản, hàng hóa tại Việt Nam.\n\n**Điểm cốt lõi:** Hệ thống truy xuất nguồn gốc nông sản đang được chuẩn hóa theo lộ trình dựa trên mức độ rủi ro. Các địa phương đang đẩy mạnh số hóa mã số vùng trồng, cơ sở đóng gói và tích hợp dữ liệu Blockchain/Big Data để đáp ứng tiêu chuẩn khắt khe từ thị trường quốc tế như Nhật Bản.\n\n**Góc nhìn thực chiến:** Doanh nghiệp xuất khẩu cần chuẩn bị ngay bộ hồ sơ số hóa bao gồm: nhật ký canh tác, hồ sơ sử dụng vật tư nông nghiệp và chứng nhận VietGAP/hữu cơ để khớp nối dữ liệu theo Nghị định 372/2026/NĐ-CP. Rủi ro lớn nhất là sai lệch thông tin giữa hồ sơ giấy và dữ liệu điện tử dẫn đến bị từ chối thông quan. Cần rà soát lại mã số vùng trồng và tính đồng nhất của nhãn mác theo quy định tại Nghị định 37/2026/NĐ-CP trước khi xuất hàng.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "Xuất khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "Vietnam.vn",
+      "link": "https://www.vietnam.vn/khai-thac-du-lieu-so-de-mo-rong-thi-truong-cho-nong-san-viet",
+      "pub_date": "17/12/2026",
+      "fetched_date": "17/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Thông tin, hồ sơ phục vụ truy xuất nguồn gốc thực phẩm theo Thông tư 63/2026/TT-BCT được quy định thế nào?",
+      "summary": "Thông tư 63/2026/TT-BCT thiết lập khung pháp lý chi tiết về thông tin và hồ sơ phục vụ truy xuất nguồn gốc thực phẩm thuộc quản lý của Bộ Công Thương.\n\n**Điểm cốt lõi:** Quy định rõ danh mục dữ liệu, cấu trúc thông tin định danh sản phẩm và thành phần hồ sơ điện tử hoặc giấy mà cơ sở sản xuất, kinh doanh thực phẩm bắt buộc phải duy trì để phục vụ công tác truy xuất từ gốc đến tay người tiêu dùng.\n\n**Góc nhìn thực chiến:** Đối tượng chịu tác động trực tiếp là toàn bộ doanh nghiệp sản xuất, gia công, phân phối và nhập khẩu thực phẩm thuộc thẩm quyền Bộ Công Thương. Lỗi thực tế dễ dính phạt là đứt gãy chuỗi thông tin dữ liệu đầu vào giữa nhà cung cấp và thương mại, thiếu mã định danh lô hoặc không khớp số liệu xuất nhập tồn. Doanh nghiệp cần lập tức rà soát và thiết lập hệ thống phần mềm hoặc sổ sách quản lý chuỗi cung ứng, đối chiếu dữ liệu với các yêu cầu tại Nghị định 37/2026/NĐ-CP về ghi nhãn và truy xuất, đồng thời lưu trữ đầy đủ COA, hóa đơn VAT và biên bản giao nhận của từng lô hàng.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Ghi nhãn hàng hóa",
+        "Nghị định 37"
+      ],
+      "has_full_text": false,
+      "publisher": "Thư Viện Pháp Luật",
+      "link": "https://thuvienphapluat.vn/phap-luat/thong-tin-ho-so-phuc-vu-truy-xuat-nguon-goc-thuc-pham-theo-thong-tu-632026tt-bct-duoc-quy-dinh-the-301160.html",
+      "pub_date": "17/12/2026",
+      "fetched_date": "17/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Quy định về tạo lập Cơ sở dữ liệu thực phẩm theo Thông tư 63/2026/TT-BCT thế nào? Nội dung Cơ sở dữ liệu thực phẩm ra sao?",
+      "summary": "Thông tư 63/2026/TT-BCT ban hành quy định mới về thiết lập và vận hành Cơ sở dữ liệu thực phẩm, tác động trực tiếp đến dữ liệu quản lý của doanh nghiệp ngành công thương.\n\n**Điểm cốt lõi:** Thông tư quy định cấu trúc, phương thức tạo lập, cập nhật, khai thác và quản lý hệ thống Cơ sở dữ liệu chuyên ngành thực phẩm thuộc thẩm quyền quản lý của Bộ Công Thương nhằm số hóa công tác quản lý an toàn thực phẩm.\n\n**Góc nhìn thực chiến:** Đối với doanh nghiệp sản xuất và kinh doanh thực phẩm thuộc Bộ Công Thương quản lý, điểm nghẽn lớn nhất là tính đồng bộ của dữ liệu sản phẩm khi kết nối với cổng thông tin quốc gia. Doanh nghiệp cần rà soát lại toàn bộ hồ sơ tự công bố sản phẩm, dữ liệu kiểm nghiệm định kỳ, hệ thống mã vạch và thông tin truy xuất nguồn gốc trên nhãn (tuân thủ Nghị định 37/2026/NĐ-CP) để sẵn sàng đồng bộ dữ liệu vào hệ thống khi có yêu cầu.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Cơ sở dữ liệu",
+        "Quy chuẩn",
+        "Truy xuất nguồn gốc"
+      ],
+      "has_full_text": false,
+      "publisher": "Thư Viện Pháp Luật",
+      "link": "https://thuvienphapluat.vn/phap-luat/quy-dinh-ve-tao-lap-co-so-du-lieu-thuc-pham-theo-thong-tu-632026tt-bct-the-nao-noi-dung-co-so-du-li-300940.html",
+      "pub_date": "17/12/2026",
+      "fetched_date": "17/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Cơ sở dữ liệu thực phẩm",
+      "summary": "Cơ sở dữ liệu pháp lý ATTP cập nhật các bảng neo hiệu lực bắt buộc đối với văn bản quy phạm pháp luật mới về ghi nhãn, phụ gia và thủy sản.\n\n**Điểm cốt lõi:** Hệ thống chuẩn hóa các văn bản đang có hiệu lực như Nghị định 37/2026/NĐ-CP về ghi nhãn, Thông tư 30/2026/TT-BYT về dinh dưỡng và Thông tư 70/2026/TT-BNNMT về cơ sở dữ liệu thủy sản, đồng thời loại bỏ hoàn toàn các quy định cũ đã hết hiệu lực.\n\n**Góc nhìn thực chiến:** Doanh nghiệp phải lập tức rà soát và cập nhật ma trận nhãn hàng hóa theo Nghị định 37/2026/NĐ-CP, đồng thời đối chiếu lại thông tin dinh dưỡng theo Thông tư 30/2026/TT-BYT trước khi in ấn bao bì mới để tránh rủi ro bị xử phạt hành chính do dùng văn bản cũ.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Ghi nhãn",
+        "Thủy sản",
+        "QCVN"
+      ],
+      "has_full_text": false,
+      "publisher": "Thư Viện Pháp Luật",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1HeTFUc0ZfSmNJZTlKa2tURzVZS1JoeEJTSmk1S3hTaWtGczNNbjFRbDUzcm9GT1FLam85NjhoQjJYMGt0M09TWUNCSENhY05iS3RkdUVUcklMUEszNEhkdjBCWVZqU1VpSHhzZVNfU3QzVVl4Tnc?oc=5",
+      "pub_date": "17/12/2026",
+      "fetched_date": "17/12/2026"
+    },
     {
       "category": "Văn bản Pháp luật",
       "title": "Thông tư số 70/2026/TT-BNNMT quy định việc cập nhật, khai thác và quản lý cơ sở dữ liệu chuyên ngành thủy sản",
