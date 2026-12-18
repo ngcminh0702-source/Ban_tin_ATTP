@@ -1,11 +1,79 @@
 {
-  "updated_at": "08:04 ngày 18/12/2026",
+  "updated_at": "08:50 ngày 18/12/2026",
   "models_used": [
     "gemini-3.1-flash-lite"
   ],
-  "new_today": 9,
+  "new_today": 4,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Truy xuất nguồn gốc nông sản: Từ nền tảng công nghệ đến kết nối toàn quốc",
+      "summary": "Bộ Nông nghiệp và Phát triển nông thôn đang đẩy mạnh kết nối hệ thống dữ liệu truy xuất nguồn gốc nông sản toàn quốc thông qua nền tảng số chuyên ngành.\n\n**Điểm cốt lõi:** Việc chuẩn hóa dữ liệu truy xuất nguồn gốc không chỉ dừng lại ở quản lý hành chính mà hướng tới minh bạch hóa chuỗi cung ứng nông sản. Hệ thống tập trung vào việc định danh vùng trồng, cơ sở đóng gói và nhật ký canh tác điện tử, tạo tiền đề cho việc đối soát dữ liệu khi lưu thông hàng hóa trên thị trường nội địa và xuất khẩu.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần chuyển dịch từ quản lý sổ sách thủ công sang nhật ký điện tử để khớp nối với mã số vùng trồng/cơ sở đóng gói. Rủi ro lớn nhất là dữ liệu truy xuất không đồng nhất giữa hồ sơ tự công bố và thực tế lô hàng, dẫn đến bị từ chối lưu thông hoặc thu hồi. Cần kiểm soát chặt chẽ hồ sơ đầu vào (hóa đơn, chứng từ, COA) và đảm bảo thông tin trên nhãn (theo Nghị định 37/2026/NĐ-CP) khớp hoàn toàn với dữ liệu đã khai báo trên hệ thống số.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Số hóa"
+      ],
+      "has_full_text": false,
+      "publisher": "Báo Nông nghiệp và Môi trường",
+      "link": "https://nongnghiepmoitruong.vn/truy-xuat-nguon-goc-nong-san-tu-nen-tang-cong-nghe-den-ket-noi-toan-quoc-d845968.html",
+      "pub_date": "18/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Ninh Bình cập nhật truy xuất nguồn gốc cho gần 1.000 nông sản",
+      "summary": "Tỉnh Ninh Bình vừa hoàn tất cập nhật dữ liệu truy xuất nguồn gốc cho gần 1.000 mã nông sản, chuẩn hóa quy trình quản lý chuỗi cung ứng thực phẩm trên địa bàn.\n\n**Điểm cốt lõi:** Việc số hóa dữ liệu nông sản tại Ninh Bình nhằm kiểm soát chặt chẽ từ vùng trồng đến khâu lưu thông, đảm bảo tính minh bạch về nguồn gốc và chất lượng trước khi ra thị trường. Đây là bước đệm quan trọng để đáp ứng các tiêu chuẩn khắt khe về truy xuất nguồn gốc theo quy định hiện hành.\n\n**Góc nhìn thực chiến:** Đối với doanh nghiệp thu mua và phân phối, rủi ro lớn nhất là sai lệch dữ liệu giữa hóa đơn đầu vào và mã truy xuất thực tế. Cần rà soát ngay hồ sơ nhật ký canh tác, biên bản giao nhận và mã số vùng trồng. Trong hệ thống ISO 22000, hãy đối chiếu ma trận truy xuất (Traceability Matrix) với dữ liệu số này để đảm bảo khả năng thu hồi sản phẩm tức thời khi có sự cố ATTP phát sinh.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Quản lý chất lượng"
+      ],
+      "has_full_text": false,
+      "publisher": "Báo Nông nghiệp và Môi trường",
+      "link": "https://nongnghiepmoitruong.vn/ninh-binh-cap-nhat-truy-xuat-nguon-goc-cho-gan-1000-nong-san-d845907.html",
+      "pub_date": "17/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Nâng sức cạnh tranh nông sản Việt từ minh bạch nguồn gốc",
+      "summary": "Bộ Nông nghiệp và Phát triển nông thôn đẩy mạnh số hóa cơ sở dữ liệu nông sản nhằm minh bạch hóa nguồn gốc, đáp ứng yêu cầu khắt khe của thị trường xuất khẩu và tiêu dùng nội địa.\n\n**Điểm cốt lõi:** Việc chuẩn hóa dữ liệu vùng trồng, cơ sở đóng gói và chuỗi cung ứng là yêu cầu bắt buộc để nâng cao năng lực cạnh tranh. Doanh nghiệp phải chuyển đổi từ quản lý thủ công sang hệ thống dữ liệu số, đảm bảo tính liên thông và xác thực thông tin sản phẩm theo thời gian thực.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát ngay mã số vùng trồng và mã số cơ sở đóng gói theo yêu cầu của đối tác nhập khẩu. Điểm kiểm soát quan trọng (CCP) hiện nay là tính đồng nhất giữa hồ sơ nhật ký canh tác/thu hoạch với dữ liệu trên hệ thống truy xuất nguồn gốc. Cần chuẩn hóa bộ hồ sơ chứng minh nguồn gốc nguyên liệu đầu vào để tránh rủi ro bị từ chối thông quan hoặc thu hồi sản phẩm do sai lệch thông tin truy xuất.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Quản lý chất lượng"
+      ],
+      "has_full_text": false,
+      "publisher": "Báo Nông nghiệp và Môi trường",
+      "link": "https://nongnghiepmoitruong.vn/nang-suc-canh-tranh-nong-san-viet-tu-minh-bach-nguon-goc-d845986.html",
+      "pub_date": "18/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Tải Mẫu báo cáo kết quả thực hiện truy xuất nguồn gốc thực phẩm không bảo đảm an toàn của cơ sở sản xuất, kinh doanh thực phẩm theo Thông tư 63?",
+      "summary": "Thông tư 63/2024/TT-BNNPTNT quy định chi tiết về mẫu báo cáo kết quả thực hiện truy xuất nguồn gốc đối với thực phẩm không bảo đảm an toàn thuộc phạm vi quản lý của Bộ Nông nghiệp và Phát triển nông thôn.\n\n**Điểm cốt lõi:** Thông tư thiết lập quy chuẩn báo cáo bắt buộc khi phát hiện thực phẩm không đạt chuẩn ATTP, yêu cầu cơ sở sản xuất, kinh doanh phải thực hiện truy xuất nguồn gốc theo chuỗi từ nguyên liệu đầu vào đến thành phẩm đầu ra, đảm bảo tính minh bạch và khả năng thu hồi sản phẩm kịp thời.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần cập nhật ngay mẫu báo cáo này vào hệ thống quản lý chất lượng (ISO 22000/HACCP). Lỗi thường gặp là thiếu hồ sơ lưu trữ về thông tin nhà cung cấp và nhật ký sản xuất theo lô. Cần rà soát lại ma trận truy xuất nguồn gốc (Traceability Matrix) để đảm bảo thông tin trên báo cáo khớp với sổ sách kiểm soát nội bộ và hóa đơn chứng từ đầu vào, tránh sai lệch khi cơ quan chức năng hậu kiểm.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "ATTP",
+        "Quy trình quản lý"
+      ],
+      "has_full_text": false,
+      "publisher": "Thư Viện Pháp Luật",
+      "link": "https://thuvienphapluat.vn/phap-luat/tai-mau-bao-cao-ket-qua-thuc-hien-truy-xuat-nguon-goc-thuc-pham-khong-bao-dam-an-toan-cua-co-so-san-309042.html",
+      "pub_date": "17/12/2026",
+      "fetched_date": "18/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Ngộ độc thực phẩm có thể bắt đầu từ bữa cơm nhà",
