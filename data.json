@@ -1,11 +1,164 @@
 {
-  "updated_at": "13:43 ngày 17/12/2026",
+  "updated_at": "08:04 ngày 18/12/2026",
   "models_used": [
     "gemini-3.1-flash-lite"
   ],
-  "new_today": 3,
+  "new_today": 9,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Ngộ độc thực phẩm có thể bắt đầu từ bữa cơm nhà",
+      "summary": "Trung tâm Chống độc Bệnh viện Bạch Mai cảnh báo nguy cơ ngộ độc thực phẩm gia tăng từ các thói quen sai lầm trong chế biến, bảo quản thực phẩm tại hộ gia đình và bếp ăn tập thể.\n\n**Điểm cốt lõi:** Các hành vi nguy cơ cao bao gồm sử dụng nguyên liệu không rõ nguồn gốc, dùng chung dụng cụ cho đồ sống và chín, nấu chưa đạt nhiệt độ an toàn và bảo quản thực phẩm ở nhiệt độ phòng quá lâu gây phát sinh vi sinh vật.\n\n**Góc nhìn thực chiến:** Đối với cơ sở kinh doanh dịch vụ ăn uống, đây là lời nhắc nhở về việc tuân thủ nghiêm ngặt Quyết định 1246/QĐ-BYT. Cần kiểm soát chặt chẽ quy trình kiểm thực 3 bước và lưu mẫu thức ăn tối thiểu 24 giờ. Đặc biệt, phải thiết lập phân khu sơ chế riêng biệt để ngăn chặn nhiễm chéo vi sinh vật giữa thực phẩm sống và thực phẩm đã qua chế biến.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "thap",
+      "tags": [
+        "Ngộ độc",
+        "Kiểm thực 3 bước",
+        "Nhiễm chéo"
+      ],
+      "has_full_text": true,
+      "publisher": "BÁO PHỤ NỮ VIỆT NAM ĐIỆN TỬ",
+      "link": "https://phunuvietnam.vn/ngo-doc-thuc-pham-co-the-bat-dau-tu-bua-com-nha-238261217154509917.htm",
+      "pub_date": "17/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Bộ Y tế",
+      "title": "Ninh Bình: Tăng cường tuyên truyền, ngăn chặn ngộ độc thực phẩm trong kinh doanh thức ăn đường phố",
+      "summary": "Công an tỉnh Ninh Bình vừa chỉ đạo các đơn vị tăng cường kiểm tra, xử lý nghiêm vi phạm về nguồn gốc nguyên liệu, phụ gia và điều kiện ATTP tại các cơ sở kinh doanh thức ăn đường phố.\n\n**Điểm cốt lõi:** Cơ quan chức năng tập trung kiểm soát hành vi sử dụng nguyên liệu không rõ nguồn gốc, thực phẩm ôi thiu, quá hạn sử dụng và phụ gia ngoài danh mục cho phép. Hoạt động này nhằm ngăn chặn nguy cơ ngộ độc tại các khu vực tập trung đông người như trường học, chợ và khu công nghiệp.\n\n**Góc nhìn thực chiến:** Đối với cơ sở kinh doanh, đoàn kiểm tra sẽ tập trung vào hóa đơn chứng từ chứng minh nguồn gốc nguyên liệu đầu vào và nhãn mác phụ gia. Chủ cơ sở phải duy trì sổ kiểm thực 3 bước và lưu mẫu thức ăn tối thiểu 24 giờ theo Quyết định 1246/QĐ-BYT. Cần kiểm soát chặt CCP về nhiệt độ bảo quản và vệ sinh bề mặt tiếp xúc thực phẩm để tránh nhiễm chéo, đây là các lỗi dễ bị xử phạt nhất theo Nghị định 115/2018/NĐ-CP.",
+      "doc_type": "thanh_tra_cao_diem",
+      "priority": "trung_binh",
+      "tags": [
+        "Thức ăn đường phố",
+        "ATTP",
+        "Kiểm thực 3 bước"
+      ],
+      "has_full_text": true,
+      "publisher": "doanhnghiepthuonghieu.vn",
+      "link": "https://doanhnghiepthuonghieu.vn/ninh-binh-tang-cuong-tuyen-truyen-ngan-chan-ngo-doc-thuc-pham-trong-kinh-doanh-thuc-an-duong-pho-p72011.html",
+      "pub_date": "16/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Cảm biến nano vàng kết hợp điện thoại thông minh: Hướng mới phát hiện dư lượng kháng sinh trong thực phẩm",
+      "summary": "Viện Hàn lâm KH&CN Việt Nam phát triển cảm biến nano vàng kết hợp điện thoại thông minh giúp sàng lọc nhanh dư lượng kháng sinh ampicillin trong sữa và thịt.\n\n**Điểm cốt lõi:** Công nghệ sử dụng hạt nano vàng và aptamer để nhận diện ampicillin, chuyển đổi tín hiệu màu sắc từ đỏ sang xanh khi có mặt kháng sinh. Phương pháp này tối ưu hóa việc giám sát tại hiện trường, thay thế các kỹ thuật phân tích chuyên sâu như HPLC hay LC-MS/MS vốn đòi hỏi thiết bị phức tạp và nhân lực trình độ cao.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần lưu ý dư lượng kháng sinh là chỉ tiêu kiểm soát trọng yếu trong hồ sơ tự công bố sản phẩm theo Nghị định 15/2018/NĐ-CP. Với các cơ sở sản xuất, cần thiết lập điểm kiểm soát tới hạn (CCP) tại khâu tiếp nhận nguyên liệu đầu vào, yêu cầu nhà cung cấp cung cấp COA (Chứng nhận phân tích) đạt chuẩn cho từng lô. Việc ứng dụng các phương pháp sàng lọc nhanh giúp giảm thiểu rủi ro bị xử phạt theo Nghị định 115/2018/NĐ-CP khi kiểm tra đột xuất.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Thủy sản",
+        "Kiểm nghiệm"
+      ],
+      "has_full_text": true,
+      "publisher": "Tạp chí KH&CN Việt Nam",
+      "link": "https://vjst.vn/cam-bien-nano-vang-ket-hop-dien-thoai-thong-minh-huong-moi-phat-hien-du-luong-khang-sinh-trong-thuc-pham-105026.html",
+      "pub_date": "17/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Kiểm soát toàn chuỗi, nâng chuẩn xuất khẩu nông sản",
+      "summary": "Bộ NN&PTNT đẩy mạnh quản lý mã số vùng trồng và cơ sở đóng gói theo Nghị quyết 36/2026/NQ-CP nhằm đáp ứng tiêu chuẩn kỹ thuật khắt khe từ thị trường Trung Quốc, EU và các đối tác quốc tế.\n\n**Điểm cốt lõi:** Doanh nghiệp nông sản phải chuyển dịch từ kiểm soát khâu cuối sang quản trị toàn chuỗi, bao gồm: số hóa nhật ký canh tác, kiểm soát vật tư đầu vào, tuân thủ Lệnh 280 của Trung Quốc và Quy định chống phá rừng (EUDR) của EU. Việc gắn kết vùng nguyên liệu với hệ thống sơ chế và logistics lạnh là yêu cầu bắt buộc để duy trì mã số vùng trồng.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần thiết lập ma trận truy xuất nguồn gốc từ gốc (vùng trồng) đến thành phẩm, thay vì chỉ dán tem nhãn cuối quy trình. Điểm kiểm soát tới hạn (CCP) cần tập trung vào hồ sơ kiểm soát dư lượng hóa chất, nhật ký sử dụng vật tư nông nghiệp và bằng chứng xác thực số trong chuỗi cung ứng. Cần rà soát ngay tính pháp lý của dữ liệu vùng trồng theo Nghị quyết 36/2026/NQ-CP để tránh rủi ro bị đình chỉ mã số xuất khẩu.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Nông sản",
+        "Xuất khẩu",
+        "Truy xuất nguồn gốc"
+      ],
+      "has_full_text": true,
+      "publisher": "bnews.vn",
+      "link": "https://bnews.vn/kiem-soat-toan-chuoi-nang-chuan-xuat-khau-nong-san/467196.html",
+      "pub_date": "18/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Hơn 840.000 sản phẩm tham gia hệ thống truy xuất nguồn gốc nông sản",
+      "summary": "Hệ thống truy xuất nguồn gốc nông sản quốc gia đã ghi nhận hơn 840.000 sản phẩm tham gia, tạo nền tảng số hóa dữ liệu chuỗi cung ứng nông sản thực phẩm.\n\n**Điểm cốt lõi:** Việc chuẩn hóa dữ liệu truy xuất nguồn gốc giúp minh bạch hóa thông tin từ vùng trồng đến cơ sở đóng gói. Đây là bước đệm quan trọng để đáp ứng các yêu cầu khắt khe về hồ sơ nguồn gốc nguyên liệu theo Nghị định 37/2026/NĐ-CP và các tiêu chuẩn xuất khẩu quốc tế.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát lại ma trận truy xuất nguồn gốc trong hệ thống HACCP/ISO 22000. Lỗi phổ biến nhất là dữ liệu trên nhãn không khớp với nhật ký canh tác hoặc hồ sơ nhập kho. Cần đối chiếu ngay mã số vùng trồng/cơ sở đóng gói trên nhãn với bản tự công bố sản phẩm theo Nghị định 15/2018/NĐ-CP để tránh rủi ro bị thu hồi do thông tin không trung thực.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "Số hóa"
+      ],
+      "has_full_text": false,
+      "publisher": "Báo Nông nghiệp và Môi trường",
+      "link": "https://nongnghiepmoitruong.vn/hon-840000-san-pham-tham-gia-he-thong-truy-xuat-nguon-goc-nong-san-d845973.html",
+      "pub_date": "18/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Mời tham dự Diễn đàn truy xuất nguồn gốc nông sản đáp ứng yêu cầu xuất khẩu",
+      "summary": "Diễn đàn truy xuất nguồn gốc nông sản tập trung định hướng doanh nghiệp chuẩn hóa dữ liệu chuỗi cung ứng nhằm đáp ứng các rào cản kỹ thuật khắt khe tại thị trường xuất khẩu.\n\n**Điểm cốt lõi:** Sự kiện nhấn mạnh yêu cầu chuyển đổi số trong quản lý vùng trồng, cơ sở đóng gói và minh bạch hóa thông tin sản phẩm. Doanh nghiệp cần cập nhật quy trình ghi chép nhật ký sản xuất và mã số định danh để đảm bảo tính liên thông dữ liệu theo yêu cầu của các thị trường nhập khẩu khó tính.\n\n**Góc nhìn thực chiến:** Doanh nghiệp xuất khẩu cần rà soát ngay hệ thống hồ sơ truy xuất nguồn gốc (Traceability) theo tiêu chuẩn ISO 22005. Lỗi phổ biến nhất là sự đứt gãy dữ liệu giữa nhật ký canh tác và hồ sơ đóng gói. Cần kiểm soát chặt chẽ mã số vùng trồng, mã số cơ sở đóng gói và đối chiếu khớp tuyệt đối với thông tin ghi trên nhãn theo Nghị định 37/2026/NĐ-CP để tránh bị trả hàng hoặc từ chối thông quan tại nước nhập khẩu.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "Xuất khẩu"
+      ],
+      "has_full_text": false,
+      "publisher": "Báo Nông nghiệp và Môi trường",
+      "link": "https://nongnghiepmoitruong.vn/moi-tham-du-dien-dan-truy-xuat-nguon-goc-nong-san-dap-ung-yeu-cau-xuat-khau-d845994.html",
+      "pub_date": "17/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Thông tư 229/2026/TT-BQP tiêu chuẩn thực phẩm chức năng thường xuyên đối với huấn luyện viên trong Quân đội mới nhất",
+      "summary": "Thông tư 229/2026/TT-BQP chính thức quy định tiêu chuẩn, định mức thực phẩm chức năng dành riêng cho huấn luyện viên trong Quân đội nhân dân Việt Nam.\n\n**Điểm cốt lõi:** Văn bản xác lập danh mục và hàm lượng dinh dưỡng cụ thể cho nhóm đối tượng đặc thù là huấn luyện viên. Doanh nghiệp cung ứng cần lưu ý các tiêu chuẩn kỹ thuật riêng biệt này để đảm bảo sản phẩm đáp ứng yêu cầu đấu thầu và đặc thù vận động cường độ cao.\n\n**Góc nhìn thực chiến:** Đối với doanh nghiệp cung ứng, rủi ro lớn nhất là không khớp giữa hồ sơ tự công bố sản phẩm với các chỉ tiêu kỹ thuật đặc thù trong Thông tư 229/2026/TT-BQP. Cần rà soát ngay ma trận thành phần dinh dưỡng và hồ sơ kiểm nghiệm định kỳ theo Thông tư 30/2026/TT-BYT để đảm bảo nhãn mác và giá trị dinh dưỡng công bố hoàn toàn tương thích với yêu cầu của Bộ Quốc phòng.",
+      "doc_type": "vbqppl",
+      "priority": "trung_binh",
+      "tags": [
+        "TPBVSK",
+        "Quân đội",
+        "Tiêu chuẩn"
+      ],
+      "has_full_text": false,
+      "publisher": "Thư Viện Pháp Luật",
+      "link": "https://thuvienphapluat.vn/van-ban/Tai-chinh-nha-nuoc/Thong-tu-229-2026-TT-BQP-tieu-chuan-thuc-pham-chuc-nang-thuong-xuyen-doi-voi-huan-luyen-vien-trong-Quan-doi-738928.aspx?tab=2",
+      "pub_date": "15/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Cơ sở dữ liệu thực phẩm thuộc phạm vi quản lý của Bộ Công Thương bao gồm những nội dung chủ yếu ra sao theo TT 63?",
+      "summary": "Thông tư 63 của Bộ Công Thương quy định chi tiết về cấu trúc, nội dung và phương thức vận hành cơ sở dữ liệu thực phẩm thuộc phạm vi quản lý nhà nước của ngành.\n\n**Điểm cốt lõi:** Cơ sở dữ liệu này tập trung vào việc số hóa thông tin về tổ chức, cá nhân sản xuất, kinh doanh thực phẩm, kết quả kiểm tra, thanh tra, giám sát ATTP và dữ liệu về tự công bố sản phẩm, giúp cơ quan quản lý thực hiện hậu kiểm và truy xuất nguồn gốc hiệu quả trên môi trường số.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần lưu ý dữ liệu trên hệ thống sẽ là căn cứ trực tiếp để cơ quan chức năng thực hiện phân loại rủi ro và lập kế hoạch thanh tra định kỳ. Bộ phận QA/QC phải đảm bảo tính đồng nhất giữa hồ sơ lưu trữ tại cơ sở với dữ liệu đã khai báo trên hệ thống, đặc biệt là tình trạng hiệu lực của bản tự công bố và các chỉ tiêu kiểm nghiệm định kỳ để tránh bị đưa vào danh sách cảnh báo hoặc kiểm tra đột xuất do sai lệch thông tin.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Bộ Công Thương",
+        "Cơ sở dữ liệu",
+        "Quản lý ATTP"
+      ],
+      "has_full_text": false,
+      "publisher": "Thư Viện Pháp Luật",
+      "link": "https://thuvienphapluat.vn/phap-luat/co-so-du-lieu-thuc-pham-thuoc-pham-vi-quan-ly-cua-bo-cong-thuong-bao-gom-nhung-noi-dung-chu-yeu-ra-309245.html",
+      "pub_date": "17/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Thông tư số 25/2010/TT-BYT của Bộ Y tế: Ban hành Quy chuẩn kỹ thuật quốc gia về phụ gia thực phẩm - Chất ngọt tổng hợp",
+      "summary": "Thông tư 25/2010/TT-BYT ban hành QCVN 4-8:2010/BYT quy định các yêu cầu kỹ thuật, quản lý đối với nhóm chất ngọt tổng hợp dùng trong thực phẩm tại Việt Nam.\n\n**Điểm cốt lõi:** Văn bản thiết lập khung tiêu chuẩn kỹ thuật cho các loại chất ngọt tổng hợp (như Aspartame, Acesulfame K, Sucralose...), bao gồm định nghĩa, yêu cầu về độ tinh khiết, phương pháp thử nghiệm và quy định quản lý đối với phụ gia thực phẩm lưu thông trên thị trường.\n\n**Góc nhìn thực chiến:** Doanh nghiệp phải đối chiếu danh mục phụ gia sử dụng với Thông tư 24/2019/TT-BYT (sửa đổi bởi TT 17/2023/TT-BYT) để đảm bảo hàm lượng không vượt ngưỡng. Khi kiểm soát đầu vào, bộ phận QA/QC cần yêu cầu nhà cung cấp cung cấp COA (Certificate of Analysis) khớp với các chỉ tiêu tinh khiết trong QCVN 4-8:2010/BYT. Rủi ro lớn nhất là sử dụng phụ gia không rõ nguồn gốc hoặc quá hàm lượng cho phép trong công thức sản phẩm, dẫn đến vi phạm quy định về tự công bố sản phẩm theo Nghị định 15/2018/NĐ-CP.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Phụ gia",
+        "QCVN",
+        "Chất ngọt"
+      ],
+      "has_full_text": true,
+      "publisher": "Cổng Thông tin điện tử Chính phủ",
+      "link": "https://vanban.chinhphu.vn/?pageid=27160&docid=97103",
+      "pub_date": "16/12/2026",
+      "fetched_date": "18/12/2026"
+    },
     {
       "category": "Bộ NN & Môi trường",
       "title": "Măng Đen ấn định ngày cưỡng chế công trình vi phạm tại quán cà phê Trạm Mây",
