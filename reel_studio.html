@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>Studio Video Ảnh Thật + Thuyết Minh Gemini TTS &amp; Nhạc Nền Cố Định (9:16)</title>
     <link rel="icon" type="image/svg+xml" href="logo-attp.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1107,20 +1108,31 @@ Anh chị chủ cơ sở hoặc anh em QA/QC cần bộ Checklist tự kiểm tr
             vy += 50;
         });
 
-        // 6. Clean, Centered Author Footer — NEVER clipped on left or right!
+        // 6. Clean, Centered Author Footer — synced with site_config.json
         ctx.save();
         ctx.textAlign = "center";
         ctx.fillStyle = "#ffffff";
         ctx.font = "800 30px 'Be Vietnam Pro', sans-serif";
-        ctx.fillText("Nguyễn Công Minh  •  Zalo / SĐT: 083 7022003", W / 2, 1738);
+        ctx.fillText(`${REEL_CONTACT.name}  •  Zalo / SĐT: ${REEL_CONTACT.phoneDisplay}`, W / 2, 1732);
         ctx.fillStyle = "#93c5fd";
-        ctx.font = "600 26px 'Be Vietnam Pro', sans-serif";
-        ctx.fillText("Pháp lý Hồ sơ Công bố  •  Rà soát Nhãn  •  ISO & HACCP", W / 2, 1786);
+        ctx.font = "600 25px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Đọc bản tin & nhận 3 Checklist miễn phí: ban-tin-attp.pages.dev", W / 2, 1782);
         ctx.restore();
 
         ctx.fillStyle = scene.accent;
         ctx.fillRect(0, H - 14, W * Math.min(1, t / total), 14);
     }
+
+    let REEL_CONTACT = {
+        name: "Nguyễn Công Minh",
+        phoneDisplay: "083 7022003"
+    };
+    fetch('site_config.json?t=' + Date.now())
+        .then(r => r.ok ? r.json() : null)
+        .then(cfg => {
+            const p = cfg && ((cfg.contacts || []).find(c => c.isPrimary) || (cfg.contacts || [])[0]);
+            if (p) REEL_CONTACT = { name: p.name || REEL_CONTACT.name, phoneDisplay: p.phoneDisplay || REEL_CONTACT.phoneDisplay };
+        }).catch(() => {});
 
     function stopAll() {
         isRunning = false;

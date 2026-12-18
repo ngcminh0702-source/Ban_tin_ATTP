@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>Studio Ảnh Báo Chí Tin Nóng ATTP (TikTok Photo Mode &amp; FB Album)</title>
     <link rel="icon" type="image/svg+xml" href="logo-attp.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -390,6 +391,14 @@
             <textarea id="captionBox" class="caption-box"></textarea>
             <button type="button" class="copy-btn" onclick="copyCaption()">Copy Caption</button>
         </div>
+
+        <div class="card">
+            <h2>
+                <span>4. Bình luận đầu tiên (FB) / Trả lời dưới bài (Threads) — Kèm link từng tin &amp; Checklist</span>
+            </h2>
+            <textarea id="firstCommentBox" class="caption-box" style="min-height:175px;"></textarea>
+            <button type="button" class="copy-btn" onclick="copyFirstComment()">Copy Bình luận đầu tiên</button>
+        </div>
     </div>
 </div>
 
@@ -509,8 +518,80 @@
         return pool[idx];
     }
 
+    const SITE_ORIGIN = "https://ban-tin-attp.pages.dev";
+    let STUDIO_CONTACT = {
+        name: "Nguyễn Công Minh",
+        phoneDisplay: "083 7022003"
+    };
+    let STUDIO_SERVICES = [
+        "01. Hồ sơ Tự công bố / Đăng ký công bố sản phẩm trong nước & nhập khẩu",
+        "02. Rà soát nhãn thực phẩm (NĐ 37/2026/NĐ-CP & TT 30/2026/TT-BYT)",
+        "03. Tư vấn, đánh giá & hoàn thiện hồ sơ ISO 22000, ISO 9001, ISO 14001, ISO 45001, HACCP",
+        "04. Rà soát hồ sơ đón đoàn hậu kiểm"
+    ];
+
+    function articleSlugId(item) {
+        const str = String(item.title || "") + "|" + String(item.fetched_date || "");
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36);
+    }
+
+    function toHashtag(raw, lower = false) {
+        const clean = String(raw || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d").replace(/Đ/g, "D")
+            .replace(/[^a-zA-Z0-9\s]/g, " ")
+            .trim();
+        if (!clean) return "";
+        if (lower) return "#" + clean.toLowerCase().replace(/\s+/g, "");
+        return "#" + clean.split(/\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join("");
+    }
+
+    function buildDynamicHashtags(chosen, lower = false) {
+        const base = lower
+            ? ["#antoanthucpham", "#attp", "#bantinattp", "#fnb"]
+            : ["#AnToanThucPham", "#ATTP", "#FnB", "#ISO22000", "#HACCP"];
+        const seen = new Set(base.map(t => t.toLowerCase()));
+        const extras = [];
+        (chosen || []).forEach(a => {
+            (a.tags || []).forEach(t => {
+                const h = toHashtag(t, lower);
+                if (h && h.length > 2 && !seen.has(h.toLowerCase())) {
+                    seen.add(h.toLowerCase());
+                    extras.push(h);
+                }
+            });
+        });
+        return [...base, ...extras.slice(0, 5)].join(" ");
+    }
+
     async function init() {
         document.getElementById('coverDateInput').value = getTodayStr();
+        try {
+            const cfgRes = await fetch('site_config.json?t=' + Date.now());
+            if (cfgRes.ok) {
+                const cfg = await cfgRes.json();
+                const primary = (cfg.contacts || []).find(c => c.isPrimary) || (cfg.contacts || [])[0];
+                if (primary) {
+                    STUDIO_CONTACT = {
+                        name: primary.name || STUDIO_CONTACT.name,
+                        phoneDisplay: primary.phoneDisplay || STUDIO_CONTACT.phoneDisplay
+                    };
+                }
+                if (Array.isArray(cfg.services) && cfg.services.length) {
+                    STUDIO_SERVICES = cfg.services.map((s, idx) => {
+                        const num = String(idx + 1).padStart(2, '0');
+                        const tail = s.desc ? ` ${s.desc}` : "";
+                        return `${num}. ${s.title}${tail}`;
+                    });
+                }
+            }
+        } catch (_) {}
         try {
             const res = await fetch('data.json?t=' + Date.now());
             const data = await res.json();
@@ -522,7 +603,7 @@
             autoPickTop(6);
             document.getElementById('statusLine').textContent = `✅ Đã nạp ${allArticles.length} tin. Ảnh thật tự khớp theo chủ đề từng bài!`;
         } catch (err) {
-            document.getElementById('statusLine').textContent = "⚠️ Không tải được data.json (hãy mở qua link web GitHub Pages).";
+            document.getElementById('statusLine').textContent = "⚠️ Không tải được data.json (hãy mở qua link web ban-tin-attp.pages.dev).";
         }
     }
 
@@ -638,17 +719,29 @@
         lastChosenArticles = chosen;
         lastCoverDate = coverDate;
         const bullets = chosen.map((a, i) => `${i + 1}. ${a.title}`).join('\n');
+        const fbTags = buildDynamicHashtags(chosen, false);
+        const ttTags = buildDynamicHashtags(chosen, true);
         let text = "";
 
         if (captionPlatform === 'fb') {
-            text = `Điểm tin An toàn thực phẩm ngày ${coverDate}\n\n${bullets}\n\nMình tóm gọn thành bộ ảnh trên để anh chị làm F&B, sản xuất thực phẩm và QA/QC lướt nhanh trong 30 giây. Chi tiết phân tích pháp lý từng tin và 3 bộ Checklist tự kiểm tra hồ sơ (Tự công bố, Nhãn thực phẩm theo NĐ 37/2026 & TT 30/2026, Hậu kiểm ISO/HACCP) mình để ở bình luận đầu tiên để bài đỡ bị bóp tương tác.\n\nAnh chị cần rà soát hồ sơ công bố trong nước/nhập khẩu, nhãn sản phẩm hay hệ thống ISO 22000, 9001, 14001, 45001, HACCP có thể nhắn trực tiếp qua Zalo 083 7022003.\n\n#AnToanThucPham #ATTP #FnB #ISO22000 #HACCP`;
+            text = `Điểm tin An toàn thực phẩm ngày ${coverDate}\n\n${bullets}\n\nMình tóm gọn thành bộ ảnh trên để anh chị làm F&B, sản xuất thực phẩm và QA/QC lướt nhanh trong 30 giây. Chi tiết phân tích pháp lý từng tin và 3 bộ Checklist tự kiểm tra hồ sơ (Tự công bố, Nhãn thực phẩm theo NĐ 37/2026 & TT 30/2026, Hậu kiểm ISO/HACCP) mình để ở bình luận đầu tiên để bài đỡ bị bóp tương tác.\n\nAnh chị cần rà soát hồ sơ công bố trong nước/nhập khẩu, nhãn sản phẩm hay hệ thống ISO 22000, 9001, 14001, 45001, HACCP có thể nhắn trực tiếp qua Zalo ${STUDIO_CONTACT.phoneDisplay}.\n\n${fbTags}`;
         } else if (captionPlatform === 'tiktok') {
-            text = `Cập nhật ${chosen.length} tin nóng An toàn thực phẩm ngày ${coverDate}. Lưu lại để đối chiếu nếu bạn đang làm F&B, thực phẩm hoặc QA/QC.\n\nBản tin chi tiết và 3 bộ Checklist tự kiểm tra miễn phí mình để ở link trang cá nhân.\n\n#antoanthucpham #attp #bantinattp #fnb #kiemsoatchatluong`;
+            text = `Cập nhật ${chosen.length} tin nóng An toàn thực phẩm ngày ${coverDate}. Lưu lại để đối chiếu nếu bạn đang làm F&B, thực phẩm hoặc QA/QC.\n\nBản tin chi tiết và 3 bộ Checklist tự kiểm tra miễn phí mình để ở link trang cá nhân.\n\n${ttTags}`;
         } else {
             const topOne = chosen[0] ? chosen[0].title : "tình hình an toàn thực phẩm hôm nay";
-            text = `Điểm tin ATTP sáng ${coverDate}: đáng chú ý nhất hôm nay là "${topOne}". Mình gom nhanh ${chosen.length} tin quan trọng trong bộ ảnh bên dưới cho anh em ngành thực phẩm và chủ quán F&B tiện theo dõi.\n\n(Mình để link đọc chi tiết và 3 bộ Checklist tự kiểm tra ở phần trả lời ngay bên dưới cho gọn bài.)`;
+            text = `Điểm tin ATTP sáng ${coverDate}: đáng chú ý nhất hôm nay là "${topOne}". Mình gom nhanh ${chosen.length} tin quan trọng trong bộ ảnh bên dưới cho anh em ngành thực phẩm và chủ quán F&B tiện theo dõi.\n\n(Mình để link đọc chi tiết từng tin và 3 bộ Checklist tự kiểm tra ở phần trả lời ngay bên dưới cho gọn bài.)`;
         }
         document.getElementById('captionBox').value = text;
+
+        const linkLines = chosen.slice(0, 6).map((a, i) => {
+            const slug = articleSlugId(a);
+            const shortTitle = a.title.length > 68 ? a.title.slice(0, 65) + "..." : a.title;
+            return `${i + 1}. ${shortTitle}\n${SITE_ORIGIN}/tin/${slug}.html`;
+        }).join('\n');
+
+        const firstComment = `Đọc bản tin đầy đủ hôm nay (${coverDate}) tại: ${SITE_ORIGIN}/\n\nLink phân tích từng tin:\n${linkLines}\n\n3 bộ Checklist ATTP tự rà soát miễn phí:\n- Tự công bố & TCCS: ${SITE_ORIGIN}/checklist_attp.html#cong-bo\n- Ghi nhãn (NĐ 37/2026 & TT 30/2026): ${SITE_ORIGIN}/checklist_attp.html#nhan\n- Đón đoàn Hậu kiểm & ISO/HACCP: ${SITE_ORIGIN}/checklist_attp.html#hau-kiem\n\nCần hỗ trợ hồ sơ thực tế nhắn Zalo ${STUDIO_CONTACT.phoneDisplay} (${STUDIO_CONTACT.name}).`;
+        const fcEl = document.getElementById('firstCommentBox');
+        if (fcEl) fcEl.value = firstComment;
     }
 
     function setRatio(w, h, btn) {
@@ -901,12 +994,7 @@
             ctx.font = "600 27px 'Be Vietnam Pro', sans-serif";
             ctx.fillText("Chuyên sâu Hồ sơ Công bố • Nhãn thực phẩm • ISO / HACCP", padX + 36, y);
 
-            const services = [
-                "01. Hồ sơ Tự công bố / Đăng ký công bố sản phẩm trong nước & nhập khẩu",
-                "02. Rà soát nhãn thực phẩm",
-                "03. Tư vấn, đánh giá & hoàn thiện hồ sơ ISO 22000, ISO 9001, ISO 14001, ISO 45001, HACCP",
-                "04. Rà soát hồ sơ đón đoàn hậu kiểm"
-            ];
+            const services = STUDIO_SERVICES;
 
             y += 58;
             services.forEach(sv => {
@@ -925,17 +1013,20 @@
                 y += boxH + 18;
             });
 
-            // Zalo CTA pill
-            const zY = cardTop + cardH - 185;
+            // Zalo + Website CTA pill
+            const zY = cardTop + cardH - 196;
             ctx.fillStyle = "#0068ff";
-            roundRect(ctx, padX + 36, zY, W - padX * 2 - 72, 145, 22);
+            roundRect(ctx, padX + 36, zY, W - padX * 2 - 72, 160, 22);
             ctx.fill();
             ctx.fillStyle = "#dbeafe";
-            ctx.font = "700 25px 'Be Vietnam Pro', sans-serif";
-            ctx.fillText("💬 NHẮN ZALO TƯ VẤN & NHẬN CHECKLIST ATTP MIỄN PHÍ", padX + 66, zY + 50);
+            ctx.font = "700 24px 'Be Vietnam Pro', sans-serif";
+            ctx.fillText("NHẮN ZALO TƯ VẤN & NHẬN CHECKLIST ATTP MIỄN PHÍ", padX + 66, zY + 46);
             ctx.fillStyle = "#ffffff";
-            ctx.font = "900 52px 'Be Vietnam Pro', sans-serif";
-            ctx.fillText("Zalo / SĐT: 083 7022003", padX + 66, zY + 114);
+            ctx.font = "900 48px 'Be Vietnam Pro', sans-serif";
+            ctx.fillText(`Zalo / SĐT: ${STUDIO_CONTACT.phoneDisplay}`, padX + 66, zY + 104);
+            ctx.fillStyle = "#fde047";
+            ctx.font = "700 25px 'Be Vietnam Pro', sans-serif";
+            ctx.fillText("Đọc bản tin & Checklist: ban-tin-attp.pages.dev", padX + 66, zY + 144);
         }
 
         // Bottom thin progress bar
@@ -995,7 +1086,14 @@
         const el = document.getElementById('captionBox');
         el.select();
         navigator.clipboard.writeText(el.value);
-        document.getElementById('statusLine').textContent = "📋 Đã copy Caption Facebook/TikTok!";
+        document.getElementById('statusLine').textContent = "📋 Đã copy Caption Facebook/TikTok/Threads!";
+    }
+
+    function copyFirstComment() {
+        const el = document.getElementById('firstCommentBox');
+        el.select();
+        navigator.clipboard.writeText(el.value);
+        document.getElementById('statusLine').textContent = "📋 Đã copy Bình luận đầu tiên (kèm link từng bài & Checklist)!";
     }
 
     logoImg.onload = () => renderCurrentSlide();
