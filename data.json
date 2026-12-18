@@ -1,12 +1,79 @@
 {
-  "updated_at": "13:03 ngày 18/12/2026",
+  "updated_at": "13:43 ngày 18/12/2026",
   "models_used": [
-    "gemini-3.1-flash-lite",
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
   ],
   "new_today": 4,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Công Thương",
+      "title": "Lào Cai: Xử phạt 19,5 triệu đồng, buộc tiêu hủy 500 lít rượu nếp không rõ nguồn gốc, xuất xứ",
+      "summary": "Đội Quản lý thị trường số 7 tỉnh Lào Cai vừa xử phạt 19,5 triệu đồng và tiêu hủy 500 lít rượu nếp không nhãn mác, không hóa đơn chứng từ tại cơ sở kinh doanh xã Gia Phú.\n\n**Điểm cốt lõi:** Cơ sở bị xử phạt do kinh doanh rượu thủ công không rõ nguồn gốc, không có nhãn hàng hóa và không chứng minh được tính hợp pháp của nguyên liệu đầu vào. Hành vi này vi phạm nghiêm trọng các quy định về kinh doanh rượu và ATTP, tiềm ẩn nguy cơ ngộ độc methanol cao cho người tiêu dùng trong dịp Tết.\n\n**Góc nhìn thực chiến:** Tử huyệt của cơ sở này là thiếu hóa đơn, chứng từ chứng minh nguồn gốc rượu (hàng trôi nổi). Để tránh rủi ro, chủ cơ sở kinh doanh rượu phải lưu trữ đầy đủ: (1) Giấy phép kinh doanh rượu, (2) Hợp đồng mua bán với đơn vị có tư cách pháp nhân, (3) Bản sao công bố chất lượng/tự công bố của nhà sản xuất, và (4) Hóa đơn VAT đầu vào. Tuyệt đối không nhập hàng 'rượu quê' không nhãn mác vì đây là đối tượng kiểm tra trọng điểm của QLTT.",
+      "doc_type": "xu_phat_thu_hoi",
+      "priority": "trung_binh",
+      "tags": [
+        "Rượu",
+        "Truy xuất nguồn gốc",
+        "ATTP"
+      ],
+      "has_full_text": true,
+      "publisher": "Thuonghieucongluan.com.vn",
+      "link": "https://thuonghieucongluan.com.vn/lao-cai-xu-phat-19-5-trieu-dong-buoc-tieu-huy-500-lit-ruou-nep-khong-ro-nguon-goc-xuat-xu-a345698.html",
+      "pub_date": "18/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Truy xuất nguồn gốc nông sản: Không chỉ đăng ký mà phải có dữ liệu thực - Báo Tin tức và Dân tộc",
+      "summary": "Bộ Nông nghiệp và Môi trường vận hành hệ thống truy xuất nguồn gốc điện tử txng.mae.gov.vn từ 01/07/2026, yêu cầu doanh nghiệp chuẩn hóa dữ liệu lô hàng theo chuỗi cung ứng toàn trình.\n\n**Điểm cốt lõi:** Hệ thống tập trung vào việc liên kết dữ liệu từ vùng trồng, cơ sở đóng gói đến khâu phân phối, khắc phục tình trạng gián đoạn thông tin. Trọng tâm giai đoạn 2027-2030 là chuẩn hóa mã lô, ghi chép điện tử và liên thông dữ liệu hải quan, đặc biệt đối với các mặt hàng xuất khẩu chủ lực như sầu riêng và chăn nuôi.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần thiết lập ma trận truy xuất hai chiều (truy ngược từ thành phẩm về lô nguyên liệu/hộ sản xuất). Lỗi rủi ro nhất là thiếu dữ liệu ghi chép tại các điểm chia/gộp lô. Cần rà soát ngay hồ sơ nhật ký sản xuất, phiếu kiểm soát vật tư đầu vào và mã số vùng trồng/cơ sở đóng gói theo quy định tại Nghị định 37/2026/NĐ-CP để đảm bảo tính minh bạch khi đối chiếu dữ liệu với cơ quan hải quan.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "Xuất khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "Báo Tin tức và Dân tộc - TTXVN",
+      "link": "https://baotintuc.vn/truy-xuat-nguon-goc-nong-san-khong-chi-dang-ky-ma-phai-co-du-lieu-thuc-post1412052.html",
+      "pub_date": "18/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Minh bạch nguồn gốc nông sản để khẳng định uy tín trên thị trường",
+      "summary": "Bộ Nông nghiệp và Phát triển nông thôn vận hành Hệ thống truy xuất nguồn gốc nông, lâm, thủy sản quốc gia từ ngày 01/07/2026 nhằm minh bạch hóa chuỗi cung ứng và đáp ứng yêu cầu thị trường.\n\n**Điểm cốt lõi:** Hệ thống tập trung vào việc số hóa nhật ký sản xuất, chứng từ giao nhận và kết quả kiểm nghiệm để truy ngược nguồn gốc lô hàng khi phát hiện dư lượng thuốc bảo vệ thực vật hoặc vi phạm chất lượng. Doanh nghiệp cần đồng bộ dữ liệu để tránh khai báo nhiều lần, bảo vệ mã số vùng trồng và củng cố uy tín xuất khẩu.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát ngay tính liên thông giữa nhật ký sản xuất tại vườn/cơ sở đóng gói với hồ sơ giao nhận hàng hóa. Lỗi phổ biến là đứt gãy thông tin giữa các khâu trung gian. Cần thiết lập ma trận truy xuất (Traceability Matrix) theo ISO 22000, đảm bảo mỗi lô hàng xuất đi phải khớp 100% với COA đầu vào và nhật ký thu hoạch, sẵn sàng cho việc truy xuất ngược trong vòng 4 giờ khi có yêu cầu từ cơ quan quản lý.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "Xuất khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "Báo Quân đội nhân dân",
+      "link": "https://www.qdnd.vn/kinh-te/tin-tuc/minh-bach-nguon-goc-nong-san-de-khang-dinh-uy-tin-tren-thi-truong-1069564",
+      "pub_date": "18/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Hơn 1,3 triệu sản phẩm nông sản đăng ký truy xuất nguồn gốc trên hệ thống quốc gia",
+      "summary": "Hệ thống quốc gia về truy xuất nguồn gốc nông sản vừa ghi nhận cột mốc hơn 1,3 triệu sản phẩm được đăng ký, đánh dấu bước chuyển dịch bắt buộc trong quản lý chuỗi cung ứng thực phẩm.\n\n**Điểm cốt lõi:** Việc chuẩn hóa dữ liệu truy xuất nguồn gốc nông sản trên nền tảng số quốc gia là yêu cầu tất yếu để đáp ứng các tiêu chuẩn xuất khẩu và kiểm soát ATTP nội địa. Dữ liệu này giúp minh bạch hóa thông tin từ vùng trồng, cơ sở đóng gói đến tay người tiêu dùng, giảm thiểu rủi ro gian lận thương mại và truy vết nhanh khi có sự cố ATTP.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát lại mã số vùng trồng và mã số cơ sở đóng gói theo quy định của Bộ NN&PTNT. Rủi ro lớn nhất hiện nay là sự sai lệch giữa thông tin trên nhãn hàng hóa (theo Nghị định 37/2026/NĐ-CP) và dữ liệu thực tế trên hệ thống truy xuất. Cần đối chiếu ngay hồ sơ nhật ký canh tác/sản xuất với dữ liệu đã khai báo để tránh bị đình chỉ mã số khi đoàn thanh tra hậu kiểm thực địa.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Số hóa"
+      ],
+      "has_full_text": false,
+      "publisher": "Báo Dân Việt",
+      "link": "https://danviet.vn/hon-13-trieu-san-pham-nong-san-dang-ky-truy-xuat-nguon-goc-tren-he-thong-quoc-gia-d1483669.html",
+      "pub_date": "18/12/2026",
+      "fetched_date": "18/12/2026"
+    },
     {
       "category": "Bộ Y tế",
       "title": "Traphaco sử dụng phụ gia thực phẩm sản xuất 1.347 lô thuốc",
