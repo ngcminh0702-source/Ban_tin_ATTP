@@ -736,10 +736,10 @@
         const linkLines = chosen.slice(0, 6).map((a, i) => {
             const slug = articleSlugId(a);
             const shortTitle = a.title.length > 68 ? a.title.slice(0, 65) + "..." : a.title;
-            return `${i + 1}. ${shortTitle}\n${SITE_ORIGIN}/tin/${slug}.html`;
+            return `${i + 1}. ${shortTitle}\n${SITE_ORIGIN}/tin/${slug}`;
         }).join('\n');
 
-        const firstComment = `Đọc bản tin đầy đủ hôm nay (${coverDate}) tại: ${SITE_ORIGIN}/\n\nLink phân tích từng tin:\n${linkLines}\n\n3 bộ Checklist ATTP tự rà soát miễn phí:\n- Tự công bố & TCCS: ${SITE_ORIGIN}/checklist_attp.html#cong-bo\n- Ghi nhãn (NĐ 37/2026 & TT 30/2026): ${SITE_ORIGIN}/checklist_attp.html#nhan\n- Đón đoàn Hậu kiểm & ISO/HACCP: ${SITE_ORIGIN}/checklist_attp.html#hau-kiem\n\nCần hỗ trợ hồ sơ thực tế nhắn Zalo ${STUDIO_CONTACT.phoneDisplay} (${STUDIO_CONTACT.name}).`;
+        const firstComment = `Đọc bản tin đầy đủ hôm nay (${coverDate}) tại: ${SITE_ORIGIN}/\n\nLink phân tích từng tin:\n${linkLines}\n\n3 bộ Checklist ATTP tự rà soát miễn phí:\n- Tự công bố & TCCS: ${SITE_ORIGIN}/checklist_attp#cong-bo\n- Ghi nhãn (NĐ 37/2026 & TT 30/2026): ${SITE_ORIGIN}/checklist_attp#nhan\n- Đón đoàn Hậu kiểm & ISO/HACCP: ${SITE_ORIGIN}/checklist_attp#hau-kiem\n\nCần hỗ trợ hồ sơ thực tế nhắn Zalo ${STUDIO_CONTACT.phoneDisplay} (${STUDIO_CONTACT.name}).`;
         const fcEl = document.getElementById('firstCommentBox');
         if (fcEl) fcEl.value = firstComment;
     }

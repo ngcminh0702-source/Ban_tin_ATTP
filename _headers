@@ -1,14 +1,15 @@
 /*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/admin.html
+/admin*
   X-Robots-Tag: noindex, nofollow
 
-/carousel_studio.html
+/carousel_studio*
   X-Robots-Tag: noindex, nofollow
 
-/reel_studio.html
+/reel_studio*
   X-Robots-Tag: noindex, nofollow

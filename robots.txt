@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /carousel_studio.html
-Disallow: /reel_studio.html
+Disallow: /admin
+Disallow: /carousel_studio
+Disallow: /reel_studio
 
 Sitemap: https://ban-tin-attp.pages.dev/sitemap.xml

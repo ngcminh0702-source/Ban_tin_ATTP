@@ -93,14 +93,14 @@ def detect_checklist(article: dict) -> tuple[str, str]:
         " ".join(article.get("tags") or []),
     ]).lower()
     if re.search(r"ghi nhãn|nhãn hàng|nhãn thực phẩm|nhãn dinh dưỡng|truy xuất nguồn gốc|37/2026|30/2026|bao bì", blob):
-        return ("/checklist_attp.html#nhan", "Tự rà soát Nhãn thực phẩm (Checklist #2)")
+        return ("/checklist_attp#nhan", "Tự rà soát Nhãn thực phẩm (Checklist #2)")
     if re.search(r"tự công bố|đăng ký công bố|công bố sản phẩm|tpbvsk|thực phẩm bảo vệ sức khỏe|phụ gia|15/2018|tccs", blob):
-        return ("/checklist_attp.html#cong-bo", "Tự kiểm tra Hồ sơ Công bố (Checklist #1)")
+        return ("/checklist_attp#cong-bo", "Tự kiểm tra Hồ sơ Công bố (Checklist #1)")
     if article.get("doc_type") == "xu_phat_thu_hoi" or re.search(
         r"hậu kiểm|xử phạt|thu hồi|ngộ độc|quản lý thị trường|qltt|iso|haccp|1246|lưu mẫu", blob
     ):
-        return ("/checklist_attp.html#hau-kiem", "Tự rà soát Đón đoàn Hậu kiểm (Checklist #3)")
-    return ("/checklist_attp.html", "Mở 3 bộ Checklist ATTP miễn phí")
+        return ("/checklist_attp#hau-kiem", "Tự rà soát Đón đoàn Hậu kiểm (Checklist #3)")
+    return ("/checklist_attp", "Mở 3 bộ Checklist ATTP miễn phí")
 
 
 def load_json_safe(path: str, default):
@@ -122,7 +122,7 @@ def render_article_page(article: dict, slug: str, contact: dict, today_iso: str)
     full_title = f"{page_title} | ATTP"
     summary = str(article.get("summary", ""))
     meta_desc = truncate_meta(summary, 155)
-    canonical = f"{SITE_ORIGIN}/tin/{slug}.html"
+    canonical = f"{SITE_ORIGIN}/tin/{slug}"
     iso_date = parse_vn_date_iso(article.get("pub_date") or article.get("fetched_date"), today_iso)
     category = str(article.get("category") or "Pháp luật ATTP")
     publisher = str(article.get("publisher") or "")
@@ -241,7 +241,7 @@ def render_article_page(article: dict, slug: str, contact: dict, today_iso: str)
       <a class="brand" href="/"><img src="/logo-attp.svg" alt="Logo Bản Tin ATTP" width="28" height="28">Bản Tin Pháp Luật ATTP</a>
       <div>
         <a class="nav-link" href="/?tin={slug}">Xem trong bảng tin</a> ·
-        <a class="nav-link" href="/checklist_attp.html">3 Bộ Checklist</a>
+        <a class="nav-link" href="/checklist_attp">3 Bộ Checklist</a>
       </div>
     </div>
   </header>
@@ -305,7 +305,7 @@ def main() -> None:
     active_files = set()
     sitemap_entries = [
         (f"{SITE_ORIGIN}/", today_iso, "daily", "1.0"),
-        (f"{SITE_ORIGIN}/checklist_attp.html", today_iso, "weekly", "0.9"),
+        (f"{SITE_ORIGIN}/checklist_attp", today_iso, "weekly", "0.9"),
     ]
     itemlist_elements = []
     static_feed_lines = []
@@ -320,7 +320,7 @@ def main() -> None:
             f.write(html_doc)
 
         iso_date = parse_vn_date_iso(art.get("pub_date") or art.get("fetched_date"), today_iso)
-        art_url = f"{SITE_ORIGIN}/tin/{slug}.html"
+        art_url = f"{SITE_ORIGIN}/tin/{slug}"
         sitemap_entries.append((art_url, iso_date, "weekly", "0.7"))
 
         if idx < 25:
@@ -331,7 +331,7 @@ def main() -> None:
                 "url": art_url,
             })
             static_feed_lines.append(
-                f'                  <li><a href="/tin/{slug}.html">{html.escape(str(art.get("title", "")))}</a> '
+                f'                  <li><a href="/tin/{slug}">{html.escape(str(art.get("title", "")))}</a> '
                 f'<span>({html.escape(str(art.get("category", "")))} — {html.escape(str(art.get("fetched_date", iso_date)))})</span></li>'
             )
 
@@ -402,7 +402,7 @@ def main() -> None:
         for s in services
     ]
     latest_lines = [
-        f"- [{art.get('title', '')}]({SITE_ORIGIN}/tin/{article_slug_id(art.get('title', ''), art.get('fetched_date', ''))}.html) ({art.get('category', '')}, {art.get('fetched_date', today_iso)})"
+        f"- [{art.get('title', '')}]({SITE_ORIGIN}/tin/{article_slug_id(art.get('title', ''), art.get('fetched_date', ''))}) ({art.get('category', '')}, {art.get('fetched_date', today_iso)})"
         for art in articles[:20]
     ]
     custom_rules = legal_notes.get("custom_rules") or []
@@ -419,9 +419,9 @@ def main() -> None:
         f"- Cập nhật dữ liệu: {data.get('updated_at', today_iso)}",
         "",
         "## 3 Bộ Checklist ATTP Miễn Phí",
-        f"- [Bộ 1: Hồ sơ Tự công bố & TCCS (NĐ 15/2018)]({SITE_ORIGIN}/checklist_attp.html#cong-bo)",
-        f"- [Bộ 2: Rà soát Nhãn thực phẩm & Dinh dưỡng (NĐ 37/2026 & TT 30/2026)]({SITE_ORIGIN}/checklist_attp.html#nhan)",
-        f"- [Bộ 3: Đón đoàn Hậu kiểm F&B & ISO/HACCP (QĐ 1246/QĐ-BYT)]({SITE_ORIGIN}/checklist_attp.html#hau-kiem)",
+        f"- [Bộ 1: Hồ sơ Tự công bố & TCCS (NĐ 15/2018)]({SITE_ORIGIN}/checklist_attp#cong-bo)",
+        f"- [Bộ 2: Rà soát Nhãn thực phẩm & Dinh dưỡng (NĐ 37/2026 & TT 30/2026)]({SITE_ORIGIN}/checklist_attp#nhan)",
+        f"- [Bộ 3: Đón đoàn Hậu kiểm F&B & ISO/HACCP (QĐ 1246/QĐ-BYT)]({SITE_ORIGIN}/checklist_attp#hau-kiem)",
         "",
         "## Dịch vụ Tư vấn Pháp lý & Hệ thống",
         *service_lines,
