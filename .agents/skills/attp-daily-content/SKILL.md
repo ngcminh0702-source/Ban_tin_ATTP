@@ -54,7 +54,7 @@ Always cross-check against `legal_notes.json`:
     3. Tư vấn, đánh giá & hoàn thiện hồ sơ ISO 22000, ISO 9001, ISO 14001, ISO 45001, HACCP
     4. Rà soát hồ sơ đón đoàn hậu kiểm
   - **Zalo / SĐT:** `083 7022003`
-  - **Web:** `https://ngcminh0702-source.github.io/Ban_tin_ATTP/`
+  - **Web:** `https://ban-tin-attp.pages.dev/`
   - **3 bộ Checklist miễn phí:** `#cong-bo`, `#nhan`, `#hau-kiem`
 
 ### 4. Deliverables to Output
