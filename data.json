@@ -1,11 +1,80 @@
 {
-  "updated_at": "08:50 ngày 18/12/2026",
+  "updated_at": "13:03 ngày 18/12/2026",
   "models_used": [
-    "gemini-3.1-flash-lite"
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
   ],
   "new_today": 4,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ Y tế",
+      "title": "Traphaco sử dụng phụ gia thực phẩm sản xuất 1.347 lô thuốc",
+      "summary": "Công ty Cổ phần Traphaco đang đối mặt với rủi ro pháp lý nghiêm trọng sau khi thông tin sử dụng phụ gia thực phẩm trong sản xuất 1.347 lô thuốc được công bố.\n\n**Điểm cốt lõi:** Việc sử dụng phụ gia thực phẩm (vốn chỉ được phép trong thực phẩm) vào quy trình sản xuất dược phẩm là hành vi vi phạm nghiêm trọng quy định về tiêu chuẩn kỹ thuật và điều kiện sản xuất thuốc, có thể dẫn đến lệnh thu hồi diện rộng và đình chỉ hoạt động sản xuất đối với các lô hàng liên quan.\n\n**Góc nhìn thực chiến:** Doanh nghiệp dược phẩm cần rà soát ngay danh mục nguyên liệu đầu vào, đối chiếu khắt khe với tiêu chuẩn Dược điển Việt Nam và hồ sơ đăng ký lưu hành đã được phê duyệt. Lỗi phổ biến là sử dụng nguyên liệu không đúng mục đích (food grade thay vì pharma grade). Cần kiểm tra lại toàn bộ hồ sơ kiểm soát chất lượng (QC) và COA của nhà cung cấp để đảm bảo tính pháp lý của thành phần tá dược, tránh rủi ro bị thu hồi sản phẩm do sai lệch tiêu chuẩn sản xuất.",
+      "doc_type": "xu_phat_thu_hoi",
+      "priority": "cao",
+      "tags": [
+        "TPBVSK",
+        "Phụ gia",
+        "Tuân thủ"
+      ],
+      "has_full_text": false,
+      "publisher": "Tin tức 24h",
+      "link": "https://www.24h.com.vn/suc-khoe/traphaco-su-dung-phu-gia-thuc-pham-san-xuat-1347-lo-thuoc-c62a1818464.html",
+      "pub_date": "11/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Siết truy xuất nguồn gốc để minh bạch thị trường nông sản",
+      "summary": "Cơ quan quản lý đẩy mạnh siết chặt truy xuất nguồn gốc nông sản nhằm minh bạch hóa thị trường, yêu cầu doanh nghiệp chuẩn hóa dữ liệu từ vùng trồng đến khâu lưu thông.\n\n**Điểm cốt lõi:** Việc siết chặt truy xuất nguồn gốc tập trung vào tính chính xác của thông tin trên tem nhãn, hồ sơ nhật ký sản xuất và mã số vùng trồng. Doanh nghiệp phải đảm bảo tính liên kết dữ liệu trong toàn bộ chuỗi cung ứng, từ khâu thu hoạch, sơ chế đến đóng gói để đáp ứng các quy định về quản lý chất lượng thực phẩm hiện hành.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát ngay hồ sơ truy xuất nguồn gốc theo Nghị định 37/2026/NĐ-CP. Lỗi phổ biến nhất là dữ liệu nhật ký sản xuất không khớp với hóa đơn đầu vào và thông tin trên nhãn. Bộ phận QA/QC phải kiểm soát chặt chẽ mã số vùng trồng/cơ sở đóng gói và đảm bảo hệ thống lưu trữ hồ sơ điện tử sẵn sàng cho việc hậu kiểm, tránh tình trạng đứt gãy thông tin khi cơ quan chức năng yêu cầu truy vết lô hàng.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Chuỗi cung ứng"
+      ],
+      "has_full_text": false,
+      "publisher": "Laodong.vn",
+      "link": "https://laodong.vn/thi-truong/siet-truy-xuat-nguon-goc-de-minh-bach-thi-truong-nong-san-1818952.ldo",
+      "pub_date": "18/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Lâm Đồng chuẩn hóa dữ liệu vùng trồng, nâng khả năng truy xuất nguồn gốc cà phê",
+      "summary": "Tỉnh Lâm Đồng vừa tiếp nhận Hệ thống cơ sở dữ liệu EUDR ngành cà phê nhằm chuẩn hóa vùng trồng, phục vụ truy xuất nguồn gốc đáp ứng Quy định chống mất rừng của Liên minh Châu Âu.\n\n**Điểm cốt lõi:** Hệ thống số hóa dữ liệu vùng trồng và chuỗi cung ứng cà phê được triển khai theo Kế hoạch 10661/KH-UBND của UBND tỉnh Lâm Đồng phối hợp cùng IDH Việt Nam, làm nền tảng đáp ứng lộ trình áp dụng EUDR từ ngày 30/12/2026 đối với doanh nghiệp vừa và lớn.\n\n**Góc nhìn thực chiến:** Đối với doanh nghiệp xuất khẩu nông sản, rủi ro lớn nhất là đứt gãy chuỗi cung ứng do thiếu minh bạch tọa độ vùng trồng và hồ sơ pháp lý đất đai. QA/QC cần rà soát ngay hệ thống nhật ký canh tác, hợp đồng thu mua nguyên liệu, mã số vùng trồng và bản đồ thửa đất để khớp nối dữ liệu với nền tảng EUDR trước thời hạn.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Xuất khẩu",
+        "Truy xuất nguồn gốc"
+      ],
+      "has_full_text": true,
+      "publisher": "VnEconomy",
+      "link": "https://vneconomy.vn/lam-dong-chuan-hoa-du-lieu-vung-trong-nang-kha-nang-truy-xuat-nguon-goc-ca-phe.htm",
+      "pub_date": "18/12/2026",
+      "fetched_date": "18/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Truy xuất nguồn gốc là 'giấy thông hành số' của nông sản Việt Nam",
+      "summary": "Bộ Nông nghiệp và Môi trường chính thức vận hành hệ thống truy xuất nguồn gốc nông sản toàn trình tại txng.mae.gov.vn từ ngày 01/7/2026, yêu cầu doanh nghiệp minh bạch dữ liệu theo từng lô hàng.\n\n**Điểm cốt lõi:** Hệ thống truy xuất nguồn gốc dùng chung kết nối đa nền tảng, kiểm soát chặt chẽ sản lượng, thời gian cách ly thuốc BVTV và khối lượng thực tế. Các thị trường lớn như EU, Hoa Kỳ, Trung Quốc đã chuyển từ kiểm tra hồ sơ tổng hợp sang đối chiếu dữ liệu chi tiết từng lô hàng, gắn trách nhiệm trực tiếp với từng chủ thể trong chuỗi cung ứng.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần chuyển đổi từ việc chỉ dán tem QR sang quản trị dữ liệu số toàn trình. Lỗi dễ bị từ chối thông quan nhất là dữ liệu nhật ký canh tác (thời gian cách ly thuốc) không khớp với kết quả kiểm nghiệm dư lượng. Cần rà soát ngay hồ sơ truy xuất theo Nghị định 37/2026/NĐ-CP, đảm bảo tính liên kết giữa mã số vùng trồng, cơ sở đóng gói và chứng từ giao dịch điện tử để đáp ứng yêu cầu đối chiếu dữ liệu của cơ quan kiểm soát.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "Xuất khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "Báo Sức khỏe & Đời sống",
+      "link": "https://suckhoedoisong.vn/truy-xuat-nguon-goc-la-giay-thong-hanh-so-cua-nong-san-viet-nam-169261218112604391.htm",
+      "pub_date": "18/12/2026",
+      "fetched_date": "18/12/2026"
+    },
     {
       "category": "Bộ NN & Môi trường",
       "title": "Truy xuất nguồn gốc nông sản: Từ nền tảng công nghệ đến kết nối toàn quốc",
