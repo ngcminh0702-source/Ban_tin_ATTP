@@ -303,9 +303,16 @@ def main() -> None:
 
     os.makedirs(TIN_DIR, exist_ok=True)
     active_files = set()
+    pillar_pages = [
+        (f"{SITE_ORIGIN}/dich-vu/tu-cong-bo-san-pham", "Dịch vụ Hồ sơ Tự công bố & Đăng ký công bố sản phẩm (NĐ 15/2018)"),
+        (f"{SITE_ORIGIN}/dich-vu/ra-soat-nhan-thuc-pham", "Dịch vụ Rà soát Nhãn thực phẩm & Dinh dưỡng (NĐ 37/2026 & TT 30/2026)"),
+        (f"{SITE_ORIGIN}/dich-vu/tu-van-iso-22000-haccp", "Dịch vụ Tư vấn hồ sơ ISO 22000, ISO 9001, ISO 14001, ISO 45001 & HACCP"),
+        (f"{SITE_ORIGIN}/dich-vu/ho-so-don-doan-hau-kiem", "Dịch vụ Rà soát hồ sơ đón đoàn Hậu kiểm ATTP & F&B (QĐ 1246/QĐ-BYT)"),
+    ]
     sitemap_entries = [
         (f"{SITE_ORIGIN}/", today_iso, "daily", "1.0"),
         (f"{SITE_ORIGIN}/checklist_attp", today_iso, "weekly", "0.9"),
+        *[(u, today_iso, "monthly", "0.95") for u, _ in pillar_pages],
     ]
     itemlist_elements = []
     static_feed_lines = []
@@ -396,11 +403,7 @@ def main() -> None:
         f.write(sitemap_xml)
 
     # Write llms.txt
-    services = site_cfg.get("services") or []
-    service_lines = [
-        f"- {s.get('title', '')}" + (f" ({s.get('desc', '')})" if s.get("desc") else "")
-        for s in services
-    ]
+    service_lines = [f"- [{label}]({url})" for url, label in pillar_pages]
     latest_lines = [
         f"- [{art.get('title', '')}]({SITE_ORIGIN}/tin/{article_slug_id(art.get('title', ''), art.get('fetched_date', ''))}) ({art.get('category', '')}, {art.get('fetched_date', today_iso)})"
         for art in articles[:20]
