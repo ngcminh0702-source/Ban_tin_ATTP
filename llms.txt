@@ -5,7 +5,7 @@
 - Website: https://ban-tin-attp.pages.dev/
 - Chuyên gia phụ trách: Nguyễn Công Minh (Pháp lý Hồ sơ Công bố & Hệ thống ISO • HACCP)
 - Zalo / SĐT: 083 7022003
-- Cập nhật dữ liệu: 08:49 ngày 19/12/2026
+- Cập nhật dữ liệu: 13:03 ngày 19/12/2026
 
 ## 3 Bộ Checklist ATTP Miễn Phí
 - [Bộ 1: Hồ sơ Tự công bố & TCCS (NĐ 15/2018)](https://ban-tin-attp.pages.dev/checklist_attp#cong-bo)
@@ -27,6 +27,11 @@
 - Quản lý và sử dụng phụ gia thực phẩm: Căn cứ Thông tư 24/2019/TT-BYT được sửa đổi, bổ sung bởi Thông tư 17/2023/TT-BYT; riêng cách ghi hương liệu trên nhãn tuân thủ Nghị định 37/2026/NĐ-CP.
 
 ## Bản tin Phân tích Mới nhất
+- [Loại trái cây từng bị Mỹ đánh giá là "bẩn nhất" nay đang tràn lan trên thị trường: Có nên ăn?](https://ban-tin-attp.pages.dev/tin/1jjrsrg) (Bộ NN & Môi trường, 19/12/2026)
+- [Nâng chất lượng dữ liệu truy xuất nguồn gốc nông sản](https://ban-tin-attp.pages.dev/tin/a1sfly) (Bộ NN & Môi trường, 19/12/2026)
+- [Truy xuất nguồn gốc để nông sản vươn xa: [Bài 2] Kết nối thị trường](https://ban-tin-attp.pages.dev/tin/1hgf9wl) (Bộ NN & Môi trường, 19/12/2026)
+- [Truy xuất nguồn gốc nông sản giúp doanh nghiệp kiểm soát rủi ro xuất khẩu](https://ban-tin-attp.pages.dev/tin/qmbeut) (Bộ NN & Môi trường, 19/12/2026)
+- [Thủ tục kiểm dịch động vật, sản phẩm động vật thủy sản xuất khẩu không dùng làm thực phẩm như thế nào?](https://ban-tin-attp.pages.dev/tin/n50w70) (Văn bản Pháp luật, 19/12/2026)
 - [Hoàn thiện truy xuất nguồn gốc nông sản để đáp ứng thị trường xuất khẩu](https://ban-tin-attp.pages.dev/tin/lbr378) (Bộ NN & Môi trường, 19/12/2026)
 - [Truy xuất nguồn gốc: Nâng cao sức cạnh tranh cho nông sản xuất khẩu](https://ban-tin-attp.pages.dev/tin/18v9i0m) (Bộ NN & Môi trường, 19/12/2026)
 - [Chuẩn hóa dữ liệu truy xuất, nâng sức cạnh tranh của nông sản Việt](https://ban-tin-attp.pages.dev/tin/i0giu) (Bộ NN & Môi trường, 19/12/2026)
@@ -42,8 +47,3 @@
 - [Traphaco sử dụng phụ gia thực phẩm sản xuất 1.347 lô thuốc](https://ban-tin-attp.pages.dev/tin/ttvbhh) (Bộ Y tế, 18/12/2026)
 - [Siết truy xuất nguồn gốc để minh bạch thị trường nông sản](https://ban-tin-attp.pages.dev/tin/103cvq) (Bộ NN & Môi trường, 18/12/2026)
 - [Lâm Đồng chuẩn hóa dữ liệu vùng trồng, nâng khả năng truy xuất nguồn gốc cà phê](https://ban-tin-attp.pages.dev/tin/1lg0i2x) (Bộ NN & Môi trường, 18/12/2026)
-- [Truy xuất nguồn gốc là 'giấy thông hành số' của nông sản Việt Nam](https://ban-tin-attp.pages.dev/tin/1mm26ew) (Bộ NN & Môi trường, 18/12/2026)
-- [Truy xuất nguồn gốc nông sản: Từ nền tảng công nghệ đến kết nối toàn quốc](https://ban-tin-attp.pages.dev/tin/9vjdoj) (Bộ NN & Môi trường, 18/12/2026)
-- [Ninh Bình cập nhật truy xuất nguồn gốc cho gần 1.000 nông sản](https://ban-tin-attp.pages.dev/tin/2yi3of) (Bộ NN & Môi trường, 18/12/2026)
-- [Nâng sức cạnh tranh nông sản Việt từ minh bạch nguồn gốc](https://ban-tin-attp.pages.dev/tin/vl67oq) (Bộ NN & Môi trường, 18/12/2026)
-- [Tải Mẫu báo cáo kết quả thực hiện truy xuất nguồn gốc thực phẩm không bảo đảm an toàn của cơ sở sản xuất, kinh doanh thực phẩm theo Thông tư 63?](https://ban-tin-attp.pages.dev/tin/1yyrm2d) (Văn bản Pháp luật, 18/12/2026)

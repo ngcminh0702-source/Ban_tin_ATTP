@@ -1,11 +1,96 @@
 {
-  "updated_at": "08:49 ngày 19/12/2026",
+  "updated_at": "13:03 ngày 19/12/2026",
   "models_used": [
     "gemini-3.1-flash-lite"
   ],
-  "new_today": 3,
+  "new_today": 5,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Loại trái cây từng bị Mỹ đánh giá là \"bẩn nhất\" nay đang tràn lan trên thị trường: Có nên ăn?",
+      "summary": "Dâu tây thường xuyên nằm trong nhóm thực phẩm có dư lượng thuốc bảo vệ thực vật (BVTV) cao theo đánh giá của EWG, đặt ra yêu cầu khắt khe về kiểm soát an toàn thực phẩm tại khâu thu mua.\n\n**Điểm cốt lõi:** Danh sách 'Dirty Dozen' không khẳng định sản phẩm vượt ngưỡng gây hại mà phản ánh tần suất và nồng độ tồn dư hóa chất. Đối với doanh nghiệp F&B, rủi ro nằm ở việc kiểm soát dư lượng vượt ngưỡng cho phép theo quy định hiện hành khi thu mua nông sản tươi từ các nguồn không rõ chứng chỉ.\n\n**Góc nhìn thực chiến:** Đối với cơ sở F&B, lỗi dễ bị phạt là không có hồ sơ truy xuất nguồn gốc hoặc COA (Giấy chứng nhận phân tích) cho nguyên liệu tươi. Cần thiết lập chốt kiểm soát (CCP) tại khâu tiếp nhận: yêu cầu nhà cung cấp cung cấp kết quả kiểm nghiệm dư lượng BVTV định kỳ, thực hiện quy trình sơ chế (rửa, ngâm) đúng kỹ thuật để giảm thiểu tồn dư bề mặt và lưu trữ hồ sơ chứng từ mua hàng để giải trình khi cơ quan chức năng hậu kiểm theo Nghị định 115/2018/NĐ-CP.",
+      "doc_type": "canh_bao_an_toan",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Dư lượng BVTV",
+        "Kiểm soát đầu vào"
+      ],
+      "has_full_text": true,
+      "publisher": "CafeF",
+      "link": "https://cafef.vn/loai-trai-cay-tung-bi-my-danh-gia-la-ban-nhat-nay-dang-tran-lan-tren-thi-truong-co-nen-an-188261218141548862.chn",
+      "pub_date": "19/12/2026",
+      "fetched_date": "19/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Nâng chất lượng dữ liệu truy xuất nguồn gốc nông sản",
+      "summary": "Bộ NN&PTNT đẩy mạnh chuẩn hóa dữ liệu truy xuất nguồn gốc nông sản, yêu cầu các đơn vị sản xuất, kinh doanh phải minh bạch hóa thông tin chuỗi cung ứng trên nền tảng số.\n\n**Điểm cốt lõi:** Việc nâng cao chất lượng dữ liệu truy xuất nguồn gốc nhằm mục tiêu kiểm soát chặt chẽ từ vùng trồng đến cơ sở đóng gói. Doanh nghiệp buộc phải cập nhật dữ liệu thời gian thực, đảm bảo tính đồng bộ giữa hồ sơ giấy và hệ thống số, phục vụ công tác hậu kiểm và truy vết sự cố an toàn thực phẩm.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát ngay tính chính xác của mã số vùng trồng và mã số cơ sở đóng gói trên nhãn bao bì theo Nghị định 37/2026/NĐ-CP. Lỗi phổ biến là dữ liệu truy xuất không khớp với thực tế lô hàng nhập kho. Cần thiết lập ma trận kiểm soát nguồn gốc (Traceability Matrix) trong hệ thống ISO 22000, đảm bảo mỗi lô hàng đều có nhật ký canh tác hoặc hồ sơ thu mua đầu vào đầy đủ để tránh rủi ro bị từ chối lưu thông.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Số hóa"
+      ],
+      "has_full_text": false,
+      "publisher": "Laodong.vn",
+      "link": "https://laodong.vn/kinh-doanh/nang-chat-luong-du-lieu-truy-xuat-nguon-goc-nong-san-1819301.ldo",
+      "pub_date": "19/12/2026",
+      "fetched_date": "19/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Truy xuất nguồn gốc để nông sản vươn xa: [Bài 2] Kết nối thị trường",
+      "summary": "Việc chuẩn hóa dữ liệu truy xuất nguồn gốc nông sản đang trở thành yêu cầu bắt buộc để kết nối thị trường và đáp ứng các tiêu chuẩn kỹ thuật khắt khe tại thị trường xuất khẩu.\n\n**Điểm cốt lõi:** Bài viết nhấn mạnh tầm quan trọng của việc số hóa chuỗi cung ứng nông sản, từ mã số vùng trồng đến cơ sở đóng gói. Đây là chìa khóa để minh bạch hóa thông tin sản phẩm, giúp doanh nghiệp vượt qua các rào cản kỹ thuật về ATTP và kiểm dịch thực vật tại các thị trường quốc tế.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát ngay hệ thống nhật ký canh tác và hồ sơ truy xuất nguồn gốc theo thời gian thực. Lỗi phổ biến nhất là dữ liệu đầu vào không khớp với thực tế sản lượng hoặc thiếu hồ sơ chứng minh nguồn gốc nguyên liệu. Cần thiết lập ma trận kiểm soát tại các điểm CCP trong khâu sơ chế, đảm bảo hồ sơ lô hàng đồng bộ với mã số vùng trồng để tránh bị từ chối thông quan hoặc thu hồi khi có cảnh báo từ nước nhập khẩu.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Xuất khẩu"
+      ],
+      "has_full_text": false,
+      "publisher": "Báo Nông nghiệp và Môi trường",
+      "link": "https://nongnghiepmoitruong.vn/truy-xuat-nguon-goc-de-nong-san-vuon-xa-bai-2-ket-noi-thi-truong-d846036.html",
+      "pub_date": "19/12/2026",
+      "fetched_date": "19/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Truy xuất nguồn gốc nông sản giúp doanh nghiệp kiểm soát rủi ro xuất khẩu",
+      "summary": "Bộ Nông nghiệp và Môi trường chính thức vận hành hệ thống truy xuất nguồn gốc nông sản tại txng.mae.gov.vn từ 1/7/2026, yêu cầu doanh nghiệp chuẩn hóa dữ liệu toàn trình cho từng lô hàng xuất khẩu.\n\n**Điểm cốt lõi:** Hệ thống yêu cầu quản lý dữ liệu hai chiều từ hộ sản xuất đến bên nhận, bao gồm 70 trường thông tin đối với sầu riêng. Doanh nghiệp phải lưu vết đầy đủ quá trình chia, gộp lô và thông tin vật tư nông nghiệp để tránh rủi ro bị mở rộng phạm vi kiểm tra khi phát sinh cảnh báo tại thị trường nhập khẩu.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát ngay ma trận truy xuất (Traceability Matrix) trong hệ thống ISO 22000/HACCP. Lỗi phổ biến nhất là mất dấu vết khi gộp lô tại kho sơ chế; cần thiết lập hồ sơ 'Nhật ký lô hàng' (Batch Record) khớp với mã số vùng trồng/cơ sở đóng gói. Phải đảm bảo dữ liệu đầu vào (hóa đơn, biên bản giao nhận, kết quả kiểm nghiệm dư lượng) được số hóa đồng bộ với hệ thống txng.mae.gov.vn để tránh bị đình chỉ xuất khẩu do thiếu bằng chứng minh bạch.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "Xuất khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "Tạp chí Doanh nghiệp và Hội nhập",
+      "link": "https://doanhnghiephoinhap.vn/truy-xuat-nguon-goc-nong-san-giup-doanh-nghiep-kiem-soat-rui-ro-xuat-khau-157040.html",
+      "pub_date": "18/12/2026",
+      "fetched_date": "19/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Thủ tục kiểm dịch động vật, sản phẩm động vật thủy sản xuất khẩu không dùng làm thực phẩm như thế nào?",
+      "summary": "Doanh nghiệp xuất khẩu thủy sản không dùng làm thực phẩm cần tuân thủ quy trình kiểm dịch động vật theo quy định hiện hành của Bộ Nông nghiệp và Phát triển nông thôn.\n\n**Điểm cốt lõi:** Thủ tục kiểm dịch đối với thủy sản xuất khẩu phi thực phẩm (như làm thức ăn chăn nuôi, nguyên liệu công nghiệp) đòi hỏi sự tách biệt hoàn toàn về hồ sơ nguồn gốc và quy trình kiểm soát dịch bệnh so với hàng thực phẩm, đảm bảo không gây nguy cơ lây lan dịch bệnh sang khu vực nhập khẩu.\n\n**Góc nhìn thực chiến:** Đối với hàng phi thực phẩm, rủi ro lớn nhất là nhầm lẫn mã HS và quy chuẩn kiểm dịch giữa hàng thực phẩm và nguyên liệu công nghiệp. Doanh nghiệp cần rà soát ngay hồ sơ truy xuất nguồn gốc (Traceability) và giấy chứng nhận kiểm dịch (Health Certificate) cấp bởi cơ quan thú y địa phương. Hãy kiểm tra lại ma trận rủi ro trong hệ thống HACCP để đảm bảo các chỉ tiêu vi sinh/độc tố đáp ứng đúng yêu cầu kỹ thuật của quốc gia nhập khẩu, tránh bị trả hàng do sai lệch mục đích sử dụng trên nhãn.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Thủy sản",
+        "Xuất khẩu",
+        "Kiểm dịch"
+      ],
+      "has_full_text": false,
+      "publisher": "Thư Viện Pháp Luật",
+      "link": "https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/tu-van-phap-luat/4478/thu-tuc-kiem-dich-dong-vat-san-pham-dong-vat-thuy-san-xuat-khau-khong-dung-lam-thuc-pham-nhu-the-nao",
+      "pub_date": "18/12/2026",
+      "fetched_date": "19/12/2026"
+    },
     {
       "category": "Bộ NN & Môi trường",
       "title": "Hoàn thiện truy xuất nguồn gốc nông sản để đáp ứng thị trường xuất khẩu",
