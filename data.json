@@ -1,11 +1,79 @@
 {
-  "updated_at": "13:03 ngày 19/12/2026",
+  "updated_at": "13:35 ngày 19/12/2026",
   "models_used": [
     "gemini-3.1-flash-lite"
   ],
-  "new_today": 5,
+  "new_today": 4,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Truy xuất nguồn gốc nông sản: Số sản phẩm có dữ liệu truy xuất mới đạt khoảng 12,55%",
+      "summary": "Bộ Nông nghiệp và Phát triển nông thôn định hướng vận hành hệ thống truy xuất nguồn gốc nông sản dùng chung từ 01/01/2027, yêu cầu minh bạch toàn bộ chuỗi sản xuất và kết nối đa nền tảng.\n\n**Điểm cốt lõi:** Hiện chỉ 12,55% sản phẩm có dữ liệu truy xuất; hệ thống mới sẽ kiểm soát chặt chẽ sản lượng, công suất, thời gian cách ly thuốc bảo vệ thực vật và khối lượng từng lô hàng, hướng tới mục tiêu xuất khẩu 80 tỷ USD.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần chuẩn bị hồ sơ số hóa theo nguyên tắc 'khai báo một lần', tập trung vào việc khớp dữ liệu giữa nhật ký canh tác, thời gian cách ly thuốc BVTV và COA của lô hàng. Rủi ro lớn nhất là sự thiếu đồng bộ giữa dữ liệu thực tế tại vùng trồng/cơ sở đóng gói với hệ thống quốc gia, dễ dẫn đến bị từ chối thông quan tại các thị trường khó tính như EU, Nhật Bản. Cần rà soát ngay quy trình lưu trữ hồ sơ lô hàng để sẵn sàng tích hợp vào nền tảng dùng chung.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "Số hóa"
+      ],
+      "has_full_text": true,
+      "publisher": "Thuonghieucongluan.com.vn",
+      "link": "https://thuonghieucongluan.com.vn/truy-xuat-nguon-goc-nong-san-so-san-pham-co-du-lieu-truy-xuat-moi-dat-khoang-12-55-a345721.html",
+      "pub_date": "18/12/2026",
+      "fetched_date": "19/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Lấp khoảng trống dữ liệu trong truy xuất nguồn gốc nông sản",
+      "summary": "Việc lấp khoảng trống dữ liệu trong truy xuất nguồn gốc nông sản đang trở thành yêu cầu bắt buộc để đáp ứng các tiêu chuẩn kỹ thuật số và minh bạch hóa chuỗi cung ứng thực phẩm.\n\n**Điểm cốt lõi:** Hệ thống truy xuất nguồn gốc hiện nay đang thiếu sự kết nối dữ liệu đồng bộ giữa các khâu sản xuất, thu hoạch và phân phối. Việc chuẩn hóa dữ liệu số không chỉ giúp kiểm soát chất lượng mà còn là điều kiện tiên quyết để nông sản đáp ứng các hàng rào kỹ thuật tại thị trường nội địa và xuất khẩu.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát lại ma trận truy xuất nguồn gốc trong hệ thống HACCP/ISO 22000. Lỗi phổ biến nhất là dữ liệu đầu vào (hóa đơn, COA, nhật ký canh tác) không khớp với mã số lô thành phẩm. Hãy kiểm tra ngay tính liên thông của hồ sơ lô hàng: từ nhật ký sản xuất tại vùng trồng đến biên bản giao nhận và mã QR trên bao bì để đảm bảo tính sẵn sàng khi cơ quan quản lý hậu kiểm hoặc truy vết sự cố ATTP.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Số hóa"
+      ],
+      "has_full_text": false,
+      "publisher": "Báo Nông nghiệp và Môi trường",
+      "link": "https://nongnghiepmoitruong.vn/lap-khoang-trong-du-lieu-trong-truy-xuat-nguon-goc-nong-san-d846136.html",
+      "pub_date": "18/12/2026",
+      "fetched_date": "19/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Chuẩn hóa truy xuất nguồn gốc toàn chuỗi để giữ thị trường xuất khẩu nông sản",
+      "summary": "Bộ Nông nghiệp và Môi trường đẩy mạnh chuẩn hóa dữ liệu mã số vùng trồng và cơ sở đóng gói theo thời gian thực để đáp ứng yêu cầu truy xuất nguồn gốc khắt khe từ các thị trường xuất khẩu.\n\n**Điểm cốt lõi:** Hệ thống truy xuất nguồn gốc nông, lâm, thủy sản quốc gia đang được hoàn thiện với trọng tâm là liên kết dữ liệu từ hộ sản xuất, thu gom, chế biến đến xuất khẩu. Việc thiếu chuẩn hóa dữ liệu đến từng hộ sản xuất đang là rào cản lớn trong việc xử lý cảnh báo dư lượng thuốc bảo vệ thực vật và quản lý mã số vùng trồng.\n\n**Góc nhìn thực chiến:** Doanh nghiệp xuất khẩu cần rà soát ngay tính đồng bộ giữa nhật ký sản xuất tại vườn, chứng từ giao nhận và hồ sơ đóng gói để khớp với mã số vùng trồng đã đăng ký. Rủi ro lớn nhất là mất quyền sử dụng mã số nếu không chứng minh được nguồn gốc lô hàng khi bị cảnh báo. Cần thiết lập ma trận truy xuất (Traceability Matrix) theo ISO 22000, đảm bảo mỗi lô hàng thành phẩm có thể truy ngược về đúng mã số vùng trồng và nhật ký sử dụng thuốc BVTV trong vòng 24 giờ.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "Xuất khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "VnEconomy",
+      "link": "https://vneconomy.vn/chuan-hoa-truy-xuat-nguon-goc-toan-chuoi-de-giu-thi-truong-xuat-khau-nong-san.htm",
+      "pub_date": "18/12/2026",
+      "fetched_date": "19/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "QCVN 107:2026/BNNMT Giám sát chất lượng không khí bằng công nghệ viễn thám",
+      "summary": "Bộ Nông nghiệp và Phát triển nông thôn ban hành QCVN 107:2026/BNNMT theo Thông tư 50/2026/TT-BNNMT, quy định kỹ thuật giám sát các thông số khí CO, SO2, NO2 và O3 bằng công nghệ viễn thám.\n\n**Điểm cốt lõi:** Quy chuẩn thiết lập quy trình kỹ thuật chiết xuất thông số, tính toán nồng độ khí tại tầng mặt đất và phương pháp đánh giá độ chính xác dữ liệu. Đây là căn cứ pháp lý mới để giám sát chất lượng không khí, phục vụ quản lý môi trường trong các vùng sản xuất nông nghiệp tập trung.\n\n**Góc nhìn thực chiến:** Doanh nghiệp nông nghiệp quy mô lớn và các cơ sở chế biến cần lưu ý, đây là chỉ dấu cho việc siết chặt kiểm soát phát thải. Cần rà soát lại ma trận đánh giá tác động môi trường (ĐTM) và các báo cáo quan trắc định kỳ. Nếu cơ sở nằm trong vùng giám sát viễn thám, phải đối chiếu ngay dữ liệu khí thải thực tế với các thông số kỹ thuật tại QCVN 107:2026 để tránh rủi ro bị xử phạt vi phạm hành chính về bảo vệ môi trường.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "QCVN",
+        "Môi trường",
+        "Nông sản"
+      ],
+      "has_full_text": true,
+      "publisher": "LuatVietnam",
+      "link": "https://luatvietnam.vn/tai-nguyen/qcvn-1072026-bnnmt-giam-sat-chat-luong-khong-khi-bang-cong-nghe-vien-tham-461207-d3.html",
+      "pub_date": "18/12/2026",
+      "fetched_date": "19/12/2026"
+    },
     {
       "category": "Bộ NN & Môi trường",
       "title": "Loại trái cây từng bị Mỹ đánh giá là \"bẩn nhất\" nay đang tràn lan trên thị trường: Có nên ăn?",
