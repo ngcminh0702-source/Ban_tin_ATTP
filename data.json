@@ -1,12 +1,62 @@
 {
-  "updated_at": "08:03 ngày 19/12/2026",
+  "updated_at": "08:49 ngày 19/12/2026",
   "models_used": [
-    "gemini-3.1-flash-lite",
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
   ],
-  "new_today": 6,
+  "new_today": 3,
   "upcoming_docs": [],
   "articles": [
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Hoàn thiện truy xuất nguồn gốc nông sản để đáp ứng thị trường xuất khẩu",
+      "summary": "Bộ Nông nghiệp và Phát triển nông thôn đẩy mạnh hoàn thiện hệ thống truy xuất nguồn gốc nông sản nhằm đáp ứng các tiêu chuẩn kỹ thuật khắt khe của thị trường xuất khẩu quốc tế.\n\n**Điểm cốt lõi:** Việc chuẩn hóa dữ liệu nông sản từ vùng trồng đến cơ sở đóng gói là yêu cầu bắt buộc để minh bạch hóa chuỗi cung ứng. Hệ thống này giúp kiểm soát dư lượng thuốc bảo vệ thực vật, mã số vùng trồng và đảm bảo tính đồng nhất của sản phẩm khi thông quan.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát ngay hồ sơ nhật ký canh tác và mã số vùng trồng/cơ sở đóng gói theo quy định của nước nhập khẩu. Điểm kiểm soát trọng yếu (CCP) nằm ở việc đồng bộ dữ liệu giữa sổ sách thực tế và hệ thống số hóa. Cần kiểm tra lại tính hợp lệ của chứng từ đầu vào và COA (Certificate of Analysis) cho từng lô hàng để tránh rủi ro bị từ chối nhập khẩu do sai lệch thông tin truy xuất.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Xuất khẩu"
+      ],
+      "has_full_text": false,
+      "publisher": "Laodong.vn",
+      "link": "https://laodong.vn/video/hoan-thien-truy-xuat-nguon-goc-nong-san-de-dap-ung-thi-truong-xuat-khau-1819089.ldo",
+      "pub_date": "18/12/2026",
+      "fetched_date": "19/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Truy xuất nguồn gốc: Nâng cao sức cạnh tranh cho nông sản xuất khẩu",
+      "summary": "Bộ Nông nghiệp và Môi trường đẩy mạnh vận hành hệ thống truy xuất nguồn gốc điện tử toàn trình từ ngày 01/7/2026, tập trung vào các mặt hàng chủ lực như sầu riêng, chè, cá tra và sâm.\n\n**Điểm cốt lõi:** Hiện chỉ 12,55% sản phẩm có dữ liệu truy xuất thực tế. Nguyên nhân chính do thiếu dữ liệu gốc theo đợt sản xuất, mất dấu vết khi chia/gộp lô và thiếu thống nhất kỹ thuật. Năm 2027, trọng tâm là chuẩn hóa mã lô theo Nghị định 372/2026/NĐ-CP và chuyển đổi sang ghi chép điện tử.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát ngay quy trình quản lý lô hàng (batch management) để đảm bảo tính liên tục của dữ liệu từ vùng nguyên liệu đến thành phẩm. Lỗi phổ biến nhất là đứt gãy thông tin khi chia nhỏ lô hàng hoặc nhập liệu thủ công không khớp với thực tế sản xuất. Cần thiết lập hệ thống ghi chép điện tử đồng bộ với mã số vùng trồng/cơ sở đóng gói, đồng thời đối soát chặt chẽ COA đầu vào theo yêu cầu của thị trường nhập khẩu để tránh rủi ro bị từ chối thông quan.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "Xuất khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "Báo Nhân Dân điện tử",
+      "link": "https://nhandan.vn/truy-xuat-nguon-goc-nang-cao-suc-canh-tranh-cho-nong-san-xuat-khau-post1011376.html",
+      "pub_date": "18/12/2026",
+      "fetched_date": "19/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Chuẩn hóa dữ liệu truy xuất, nâng sức cạnh tranh của nông sản Việt",
+      "summary": "Bộ Nông nghiệp và Môi trường chuẩn bị vận hành hệ thống truy xuất nguồn gốc nông sản toàn trình từ ngày 01/7/2026, yêu cầu doanh nghiệp phải minh bạch dữ liệu từng lô hàng xuất khẩu.\n\n**Điểm cốt lõi:** Hệ thống mới tập trung vào việc liên thông dữ liệu từ vùng trồng, cơ sở đóng gói đến kiểm nghiệm, khắc phục tình trạng mất dấu vết khi chia, gộp lô. Các thị trường lớn như EU, Hoa Kỳ, Trung Quốc hiện đã chuyển sang đối chiếu thông tin lô hàng thực tế thay vì kiểm tra hồ sơ tổng hợp.\n\n**Góc nhìn thực chiến:** Doanh nghiệp xuất khẩu cần rà soát ngay tính đồng bộ giữa mã số vùng trồng, nhật ký canh tác và dữ liệu kiểm dịch. Rủi ro lớn nhất là sự đứt gãy thông tin khi chia lô hoặc thay đổi bao bì. Cần thiết lập ma trận truy xuất nội bộ (Traceability Matrix) khớp với 70 trường dữ liệu chuẩn hóa của Bộ, đảm bảo hồ sơ COA và nhật ký sản xuất sẵn sàng cho việc đối chiếu điện tử toàn trình trước thời hạn 01/7/2026.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Truy xuất nguồn gốc",
+        "Nông sản",
+        "Xuất khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "Báo Đại biểu Nhân dân",
+      "link": "https://daibieunhandan.vn/chuan-hoa-du-lieu-truy-xuat-nang-suc-canh-tranh-cua-nong-san-viet-10448354.html",
+      "pub_date": "19/12/2026",
+      "fetched_date": "19/12/2026"
+    },
     {
       "category": "Bộ Công Thương",
       "title": "Lào Cai: Xử phạt 19,5 triệu đồng, buộc tiêu hủy 500 lít rượu nếp không rõ nguồn gốc, xuất xứ",
