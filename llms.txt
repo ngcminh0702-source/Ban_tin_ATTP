@@ -5,7 +5,7 @@
 - Website: https://ban-tin-attp.pages.dev/
 - Chuyên gia phụ trách: Nguyễn Công Minh (Pháp lý Hồ sơ Công bố & Hệ thống ISO • HACCP)
 - Zalo / SĐT: 083 7022003
-- Cập nhật dữ liệu: 13:43 ngày 18/12/2026
+- Cập nhật dữ liệu: 08:03 ngày 19/12/2026
 
 ## 3 Bộ Checklist ATTP Miễn Phí
 - [Bộ 1: Hồ sơ Tự công bố & TCCS (NĐ 15/2018)](https://ban-tin-attp.pages.dev/checklist_attp#cong-bo)
@@ -27,7 +27,12 @@
 - Quản lý và sử dụng phụ gia thực phẩm: Căn cứ Thông tư 24/2019/TT-BYT được sửa đổi, bổ sung bởi Thông tư 17/2023/TT-BYT; riêng cách ghi hương liệu trên nhãn tuân thủ Nghị định 37/2026/NĐ-CP.
 
 ## Bản tin Phân tích Mới nhất
-- [Lào Cai: Xử phạt 19,5 triệu đồng, buộc tiêu hủy 500 lít rượu nếp không rõ nguồn gốc, xuất xứ](https://ban-tin-attp.pages.dev/tin/1kcl9fm) (Bộ Công Thương, 18/12/2026)
+- [Lào Cai: Xử phạt 19,5 triệu đồng, buộc tiêu hủy 500 lít rượu nếp không rõ nguồn gốc, xuất xứ](https://ban-tin-attp.pages.dev/tin/13i6p5) (Bộ Công Thương, 19/12/2026)
+- [Australia: Cho phép ngành cá hồi sử dụng kháng sinh Florfenicol](https://ban-tin-attp.pages.dev/tin/10a9fsq) (Bộ NN & Môi trường, 19/12/2026)
+- [Đứt gãy dữ liệu, rủi ro truy xuất nguồn gốc nông sản xuất khẩu](https://ban-tin-attp.pages.dev/tin/ucepzj) (Bộ NN & Môi trường, 19/12/2026)
+- [Rào cản khi truy xuất nguồn gốc nông sản](https://ban-tin-attp.pages.dev/tin/higxk6) (Bộ NN & Môi trường, 19/12/2026)
+- [Trên 160.000 sản phẩm đã thực hiện truy xuất nguồn gốc nông sản](https://ban-tin-attp.pages.dev/tin/hdecc8) (Bộ NN & Môi trường, 19/12/2026)
+- [Tội sản xuất, buôn bán hàng giả là thực phẩm, phụ gia thực phẩm theo Điều 175 Bộ luật Hình sự 2026?](https://ban-tin-attp.pages.dev/tin/d3qpzo) (Văn bản Pháp luật, 19/12/2026)
 - [Truy xuất nguồn gốc nông sản: Không chỉ đăng ký mà phải có dữ liệu thực - Báo Tin tức và Dân tộc](https://ban-tin-attp.pages.dev/tin/17tq3vu) (Bộ NN & Môi trường, 18/12/2026)
 - [Minh bạch nguồn gốc nông sản để khẳng định uy tín trên thị trường](https://ban-tin-attp.pages.dev/tin/1y79exh) (Bộ NN & Môi trường, 18/12/2026)
 - [Hơn 1,3 triệu sản phẩm nông sản đăng ký truy xuất nguồn gốc trên hệ thống quốc gia](https://ban-tin-attp.pages.dev/tin/h0fg0x) (Bộ NN & Môi trường, 18/12/2026)
@@ -42,8 +47,3 @@
 - [Ngộ độc thực phẩm có thể bắt đầu từ bữa cơm nhà](https://ban-tin-attp.pages.dev/tin/191seef) (Bộ Y tế, 18/12/2026)
 - [Ninh Bình: Tăng cường tuyên truyền, ngăn chặn ngộ độc thực phẩm trong kinh doanh thức ăn đường phố](https://ban-tin-attp.pages.dev/tin/nt386o) (Bộ Y tế, 18/12/2026)
 - [Cảm biến nano vàng kết hợp điện thoại thông minh: Hướng mới phát hiện dư lượng kháng sinh trong thực phẩm](https://ban-tin-attp.pages.dev/tin/9nik6w) (Bộ NN & Môi trường, 18/12/2026)
-- [Kiểm soát toàn chuỗi, nâng chuẩn xuất khẩu nông sản](https://ban-tin-attp.pages.dev/tin/15jn4bb) (Bộ NN & Môi trường, 18/12/2026)
-- [Hơn 840.000 sản phẩm tham gia hệ thống truy xuất nguồn gốc nông sản](https://ban-tin-attp.pages.dev/tin/m3mket) (Bộ NN & Môi trường, 18/12/2026)
-- [Mời tham dự Diễn đàn truy xuất nguồn gốc nông sản đáp ứng yêu cầu xuất khẩu](https://ban-tin-attp.pages.dev/tin/v9indl) (Bộ NN & Môi trường, 18/12/2026)
-- [Thông tư 229/2026/TT-BQP tiêu chuẩn thực phẩm chức năng thường xuyên đối với huấn luyện viên trong Quân đội mới nhất](https://ban-tin-attp.pages.dev/tin/5tyb9l) (Văn bản Pháp luật, 18/12/2026)
-- [Cơ sở dữ liệu thực phẩm thuộc phạm vi quản lý của Bộ Công Thương bao gồm những nội dung chủ yếu ra sao theo TT 63?](https://ban-tin-attp.pages.dev/tin/17a832h) (Văn bản Pháp luật, 18/12/2026)

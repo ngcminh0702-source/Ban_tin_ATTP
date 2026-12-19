@@ -1,15 +1,16 @@
 {
-  "updated_at": "13:43 ngày 18/12/2026",
+  "updated_at": "08:03 ngày 19/12/2026",
   "models_used": [
-    "gemini-3.1-flash-lite"
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
   ],
-  "new_today": 4,
+  "new_today": 6,
   "upcoming_docs": [],
   "articles": [
     {
       "category": "Bộ Công Thương",
       "title": "Lào Cai: Xử phạt 19,5 triệu đồng, buộc tiêu hủy 500 lít rượu nếp không rõ nguồn gốc, xuất xứ",
-      "summary": "Đội Quản lý thị trường số 7 tỉnh Lào Cai vừa xử phạt 19,5 triệu đồng và tiêu hủy 500 lít rượu nếp không nhãn mác, không hóa đơn chứng từ tại cơ sở kinh doanh xã Gia Phú.\n\n**Điểm cốt lõi:** Cơ sở bị xử phạt do kinh doanh rượu thủ công không rõ nguồn gốc, không có nhãn hàng hóa và không chứng minh được tính hợp pháp của nguyên liệu đầu vào. Hành vi này vi phạm nghiêm trọng các quy định về kinh doanh rượu và ATTP, tiềm ẩn nguy cơ ngộ độc methanol cao cho người tiêu dùng trong dịp Tết.\n\n**Góc nhìn thực chiến:** Tử huyệt của cơ sở này là thiếu hóa đơn, chứng từ chứng minh nguồn gốc rượu (hàng trôi nổi). Để tránh rủi ro, chủ cơ sở kinh doanh rượu phải lưu trữ đầy đủ: (1) Giấy phép kinh doanh rượu, (2) Hợp đồng mua bán với đơn vị có tư cách pháp nhân, (3) Bản sao công bố chất lượng/tự công bố của nhà sản xuất, và (4) Hóa đơn VAT đầu vào. Tuyệt đối không nhập hàng 'rượu quê' không nhãn mác vì đây là đối tượng kiểm tra trọng điểm của QLTT.",
+      "summary": "Đội Quản lý thị trường số 7 tỉnh Lào Cai vừa xử phạt 19,5 triệu đồng và tiêu hủy 500 lít rượu nếp không nhãn mác, không hóa đơn chứng từ tại cơ sở kinh doanh xã Gia Phú.\n\n**Điểm cốt lõi:** Cơ sở bị xử phạt do kinh doanh rượu thủ công trôi nổi, không có thông tin nhà sản xuất, không chứng minh được nguồn gốc nguyên liệu. Hành vi này vi phạm nghiêm trọng quy định về truy xuất nguồn gốc và nhãn hàng hóa, tiềm ẩn nguy cơ ngộ độc methanol cao cho người tiêu dùng trong dịp Tết.\n\n**Góc nhìn thực chiến:** Tử huyệt của cơ sở này là thiếu hóa đơn đầu vào và nhãn mác sản phẩm theo Nghị định 37/2026/NĐ-CP. Để tránh rủi ro tương tự, chủ cơ sở kinh doanh rượu phải lưu trữ đầy đủ: (1) Hợp đồng mua bán/Hóa đơn GTGT từ đơn vị có giấy phép sản xuất rượu; (2) Bản sao Giấy phép sản xuất rượu của nhà cung cấp; (3) Hồ sơ công bố sản phẩm hoặc bản tự công bố đối với rượu thủ công. Tuyệt đối không nhập hàng trôi nổi vì đây là điểm kiểm soát đầu vào (CCP) mà đoàn kiểm tra sẽ truy xuất đầu tiên.",
       "doc_type": "xu_phat_thu_hoi",
       "priority": "trung_binh",
       "tags": [
@@ -21,7 +22,92 @@
       "publisher": "Thuonghieucongluan.com.vn",
       "link": "https://thuonghieucongluan.com.vn/lao-cai-xu-phat-19-5-trieu-dong-buoc-tieu-huy-500-lit-ruou-nep-khong-ro-nguon-goc-xuat-xu-a345698.html",
       "pub_date": "18/12/2026",
-      "fetched_date": "18/12/2026"
+      "fetched_date": "19/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Australia: Cho phép ngành cá hồi sử dụng kháng sinh Florfenicol",
+      "summary": "Cơ quan Quản lý Thuốc thú y Australia (APVMA) vừa cấp phép khẩn cấp 7 tháng cho phép sử dụng kháng sinh Florfenicol tại các trang trại cá hồi bang Tasmania để điều trị bệnh trong điều kiện thời tiết khắc nghiệt.\n\n**Điểm cốt lõi:** Việc sử dụng Florfenicol được kiểm soát nghiêm ngặt nhằm tránh rủi ro dư lượng trong thủy sản tự nhiên và đáp ứng các thị trường xuất khẩu khó tính. Quyết định này được đưa ra trong bối cảnh nguy cơ dịch bệnh trên cá hồi tăng cao do hiện tượng nắng nóng biển cực đoan dự báo vào đầu năm 2027.\n\n**Góc nhìn thực chiến:** Doanh nghiệp nhập khẩu thủy sản từ Australia cần đặc biệt lưu ý rủi ro dư lượng Florfenicol vượt ngưỡng cho phép tại các thị trường kiểm soát nghiêm ngặt như Trung Quốc. Bộ phận QA/QC phải yêu cầu nhà cung cấp cung cấp COA (Certificate of Analysis) chi tiết cho từng lô hàng, tập trung vào chỉ tiêu kháng sinh Florfenicol. Cần đối chiếu kết quả kiểm nghiệm với quy định tại Nghị định 15/2018/NĐ-CP về kiểm tra an toàn thực phẩm nhập khẩu để tránh bị từ chối thông quan hoặc thu hồi sản phẩm sau nhập khẩu.",
+      "doc_type": "canh_bao_an_toan",
+      "priority": "cao",
+      "tags": [
+        "Thủy sản",
+        "Kháng sinh",
+        "Xuất khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "Tạp chí Thủy sản Việt Nam",
+      "link": "https://thuysanvietnam.com.vn/australia-cho-phep-nganh-ca-hoi-su-dung-khang-sinh-florfenicol/",
+      "pub_date": "18/12/2026",
+      "fetched_date": "19/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Đứt gãy dữ liệu, rủi ro truy xuất nguồn gốc nông sản xuất khẩu",
+      "summary": "Bộ Nông nghiệp và Phát triển nông thôn cảnh báo tình trạng đứt gãy dữ liệu truy xuất nguồn gốc nông sản xuất khẩu, gây rủi ro lớn khi phát sinh cảnh báo dư lượng thuốc bảo vệ thực vật.\n\n**Điểm cốt lõi:** Hiện có 10.252 mã số vùng trồng và 1.841 mã số cơ sở đóng gói đã cấp, nhưng dữ liệu chưa chuẩn hóa đến từng hộ và bị gián đoạn khi thu gom, chia tách lô hàng. Việc thiếu liên kết giữa nhật ký sản xuất, chứng từ giao nhận và kết quả kiểm nghiệm khiến doanh nghiệp không thể xác định nguồn gốc khi có sự cố.\n\n**Góc nhìn thực chiến:** Doanh nghiệp xuất khẩu cần thiết lập hệ thống truy xuất hai chiều (từ hộ sản xuất đến bên nhận và ngược lại) để khóa rủi ro trách nhiệm. Cần kiểm soát chặt chẽ hồ sơ giao nhận và nhật ký sản xuất tại từng khâu trung gian. Đặc biệt, phải đối chiếu dữ liệu lô hàng với 70 trường thông tin đã thống nhất với GACC (đối với sầu riêng) để tránh tình trạng mã số vùng trồng bị sử dụng trái phép hoặc dữ liệu không đồng nhất khi kiểm tra tại cửa khẩu.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Xuất khẩu"
+      ],
+      "has_full_text": true,
+      "publisher": "Thuonghieucongluan.com.vn",
+      "link": "https://thuonghieucongluan.com.vn/dut-gay-du-lieu-rui-ro-truy-xuat-nguon-goc-nong-san-xuat-khau-a345768.html",
+      "pub_date": "19/12/2026",
+      "fetched_date": "19/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Rào cản khi truy xuất nguồn gốc nông sản",
+      "summary": "Việc thiếu đồng bộ trong số hóa dữ liệu nông sản đang tạo ra rào cản lớn cho doanh nghiệp khi thực hiện truy xuất nguồn gốc theo các quy chuẩn quản lý chất lượng hiện hành.\n\n**Điểm cốt lõi:** Các rào cản chính bao gồm sự phân mảnh dữ liệu giữa các khâu sản xuất, thu hoạch và phân phối, thiếu sự liên thông giữa mã số vùng trồng với cơ sở đóng gói, gây khó khăn cho việc xác thực hồ sơ nguồn gốc nguyên liệu đầu vào theo yêu cầu của các thị trường khó tính và quy định quản lý chất lượng.\n\n**Góc nhìn thực chiến:** Doanh nghiệp cần rà soát ngay hệ thống sổ sách ghi chép nhật ký canh tác và hóa đơn chứng từ đầu vào để khớp với mã số vùng trồng. Điểm kiểm soát trọng yếu (CCP) là hồ sơ truy xuất nguồn gốc (Traceability) trong hệ thống ISO 22000/HACCP phải đảm bảo tính liên thông từ nhà cung cấp đến thành phẩm. Cần chuẩn hóa dữ liệu số hóa theo Thông tư 70/2026/TT-BNNMT để tránh rủi ro bị từ chối lô hàng khi cơ quan chức năng hậu kiểm.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "trung_binh",
+      "tags": [
+        "Nông sản",
+        "Truy xuất nguồn gốc",
+        "Chuỗi cung ứng"
+      ],
+      "has_full_text": false,
+      "publisher": "VnExpress",
+      "link": "https://vnexpress.net/rao-can-khi-truy-xuat-nguon-goc-nong-san-5157668.html",
+      "pub_date": "18/12/2026",
+      "fetched_date": "19/12/2026"
+    },
+    {
+      "category": "Bộ NN & Môi trường",
+      "title": "Trên 160.000 sản phẩm đã thực hiện truy xuất nguồn gốc nông sản",
+      "summary": "Bộ Nông nghiệp và Môi trường đẩy mạnh truy xuất nguồn gốc nông sản toàn trình, hướng tới mục tiêu xuất khẩu 78-80 tỷ USD và đáp ứng tiêu chuẩn khắt khe của các thị trường lớn.\n\n**Điểm cốt lõi:** Việt Nam đã triển khai thí điểm mã số vùng trồng và cơ sở đóng gói cho sầu riêng xuất khẩu sang Trung Quốc, cùng chuỗi liên kết thịt gà tại Tây Ninh, làm cơ sở chuẩn bị cho việc áp dụng Nghị định 372/2026/NĐ-CP về định danh và truy xuất nguồn gốc điện tử toàn trình từ ngày 1/1/2027.\n\n**Góc nhìn thực chiến:** Đối với doanh nghiệp xuất khẩu nông sản, rủi ro lớn nhất là mã số vùng trồng bị sử dụng trái phép hoặc không tra ngược được nhật ký canh tác và COA khi nước nhập khẩu phát hiện dư lượng thuốc bảo vệ thực vật. Doanh nghiệp phải lập tức thiết lập hệ thống số hóa nhật ký sản xuất, kiểm soát chặt chứng từ giao nhận giữa nông hộ và cơ sở đóng gói để đảm bảo dữ liệu minh bạch, sẵn sàng đáp ứng yêu cầu kiểm tra trước thời hạn của Nghị định 372/2026/NĐ-CP.",
+      "doc_type": "tin_chuyen_nganh",
+      "priority": "cao",
+      "tags": [
+        "Nông sản",
+        "Xuất khẩu",
+        "Truy xuất nguồn gốc"
+      ],
+      "has_full_text": true,
+      "publisher": "Báo Dân trí",
+      "link": "https://dantri.com.vn/thoi-su/tren-160000-san-pham-da-thuc-hien-truy-xuat-nguon-goc-nong-san-20261218145359592.htm",
+      "pub_date": "18/12/2026",
+      "fetched_date": "19/12/2026"
+    },
+    {
+      "category": "Văn bản Pháp luật",
+      "title": "Tội sản xuất, buôn bán hàng giả là thực phẩm, phụ gia thực phẩm theo Điều 175 Bộ luật Hình sự 2026?",
+      "summary": "Bộ luật Hình sự năm 2026 quy định cụ thể cấu thành tội phạm và khung hình phạt đối với hành vi sản xuất, buôn bán hàng giả là thực phẩm, phụ gia thực phẩm.\n\n**Điểm cốt lõi:** Quy định pháp lý hình sự nhắm trực tiếp vào các hành vi làm giả sản phẩm ăn uống, phụ gia nhằm trục lợi bất chính với các mức chế tài nghiêm khắc bao gồm phạt tiền và phạt tù tùy theo định lượng và hậu quả thực tế gây ra cho người tiêu dùng.\n\n**Góc nhìn thực chiến:** Đối với doanh nghiệp sản xuất và kinh doanh thực phẩm, rủi ro pháp lý lớn nhất không chỉ nằm ở việc gian lận thương mại cố ý mà còn từ sự thiếu kiểm soát chuỗi cung ứng nguyên liệu đầu vào. Doanh nghiệp bắt buộc phải siết chặt hồ sơ pháp lý nhà cung cấp, lưu giữ đầy đủ hóa đơn VAT, bản công bố sản phẩm hợp pháp theo Nghị định 15/2018/NĐ-CP, phiếu kiểm nghiệm COA của từng lô nguyên liệu, đồng thời duy trì hiệu quả hệ thống truy xuất nguồn gốc để chứng minh tính minh bạch, loại trừ hoàn toàn nguy cơ bị quy kết sản xuất hàng giả do nhầm lẫn nguồn gốc.",
+      "doc_type": "vbqppl",
+      "priority": "cao",
+      "tags": [
+        "Pháp luật",
+        "Sản xuất giả",
+        "Thực phẩm"
+      ],
+      "has_full_text": false,
+      "publisher": "Thư Viện Pháp Luật",
+      "link": "https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/chinh-sach-moi/127358/toi-san-xuat-buon-ban-hang-gia-la-thuc-pham-phu-gia-thuc-pham-theo-dieu-175-bo-luat-hinh-su-2026",
+      "pub_date": "18/12/2026",
+      "fetched_date": "19/12/2026"
     },
     {
       "category": "Bộ NN & Môi trường",
